@@ -180,9 +180,9 @@
               <p class="stat-label">Total Disetujui</p>
               <div class="stat-value-row">
                 <span class="stat-value" id="stat-setuju-count">0</span>
-                <span class="stat-pill primary">Tahun 2026</span>
+                <span class="stat-pill primary" id="stat-setuju-year">Tahun Ini</span>
               </div>
-              <p class="stat-subtext" id="stat-setuju-sub">Tingkat persetujuan 100%</p>
+              <p class="stat-subtext" id="stat-setuju-sub">Belum ada pengajuan diverifikasi</p>
             </div>
             <div class="stat-icon-circle primary" aria-hidden="true">
               <i data-lucide="check-circle-2"></i>
@@ -192,12 +192,12 @@
           <!-- Card 3: Perlu Revisi / Ditolak -->
           <div class="stat-card">
             <div>
-              <p class="stat-label">Perlu Revisi Dokumen</p>
+              <p class="stat-label">Perlu Revisi / Ditolak</p>
               <div class="stat-value-row">
                 <span class="stat-value" id="stat-revisi-count">0</span>
                 <span class="stat-pill danger">Perlu Tindakan</span>
               </div>
-              <p class="stat-subtext" id="stat-revisi-sub">Proposal butuh lampiran TTD</p>
+              <p class="stat-subtext" id="stat-revisi-sub">Tidak ada pengajuan ditolak</p>
             </div>
             <div class="stat-icon-circle danger" aria-hidden="true">
               <i data-lucide="alert-triangle"></i>
@@ -215,7 +215,7 @@
             <div class="content-card-actions">
               <button class="btn-outline-action" id="btn-ekspor-dashboard">
                 <i data-lucide="download"></i>
-                <span>Ekspor Rekap</span>
+                <span>Ekspor Rekap (.xlsx)</span>
               </button>
             </div>
           </div>
@@ -224,13 +224,15 @@
           <div class="filter-search-toolbar">
             <div class="search-input-box">
               <i data-lucide="search"></i>
-              <input type="text" class="search-input" id="search-dashboard" placeholder="Cari berdasarkan nama kegiatan, kode tiket..." />
+              <input type="text" class="search-input" id="search-dashboard" placeholder="Cari berdasarkan nama kegiatan, kode tiket, atau ruang..." />
             </div>
-            <div class="filter-tabs" id="filter-tabs-dashboard">
+            <div class="filter-tabs" id="filter-tabs-dashboard" style="flex-wrap: wrap;">
               <button class="filter-tab-btn active" data-filter="semua">Semua</button>
-              <button class="filter-tab-btn" data-filter="menunggu">Menunggu Verifikasi</button>
+              <button class="filter-tab-btn" data-filter="menunggu_verifikasi">Menunggu Verifikasi</button>
               <button class="filter-tab-btn" data-filter="disetujui">Disetujui</button>
-              <button class="filter-tab-btn" data-filter="ditolak">Ditolak/Revisi</button>
+              <button class="filter-tab-btn" data-filter="selesai">Selesai</button>
+              <button class="filter-tab-btn" data-filter="ditolak">Ditolak</button>
+              <button class="filter-tab-btn" data-filter="dibatalkan">Dibatalkan</button>
             </div>
           </div>
 
@@ -322,8 +324,21 @@
             <div class="content-card-actions">
               <button class="btn-outline-action" id="btn-ekspor-aktif">
                 <i data-lucide="download"></i>
-                <span>Ekspor Rekap</span>
+                <span>Ekspor Rekap (.xlsx)</span>
               </button>
+            </div>
+          </div>
+
+          <!-- Filter & Search Toolbar Pengajuan Aktif -->
+          <div class="filter-search-toolbar">
+            <div class="search-input-box">
+              <i data-lucide="search"></i>
+              <input type="text" class="search-input" id="search-aktif" placeholder="Cari berdasarkan nama kegiatan, kode tiket, atau ruangan..." />
+            </div>
+            <div class="filter-tabs" id="filter-tabs-aktif">
+              <button class="filter-tab-btn active" data-filter="semua">Semua Aktif</button>
+              <button class="filter-tab-btn" data-filter="menunggu_verifikasi">Menunggu Verifikasi</button>
+              <button class="filter-tab-btn" data-filter="disetujui">Siap Digunakan</button>
             </div>
           </div>
 
@@ -555,7 +570,7 @@
             </button>
           </div>
 
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <div class="profile-form-grid">
             <div class="form-group-modal">
               <label class="form-label-modal">Nama Lengkap</label>
               <input type="text" class="form-input-modal" id="set-full-name" />
@@ -695,10 +710,11 @@
         <h3 class="modal-title">E-Pass Akses Ruangan Resmi</h3>
         <button class="modal-close-btn" id="close-modal-epass"><i data-lucide="x"></i></button>
       </div>
-      <div class="modal-body" style="align-items: center; padding: 30px;">
-        <span class="hero-tag" style="background: #EFF6FF; color: #1D4ED8; font-weight: 700;" id="epass-modal-ticket">#REQ-2026-0000</span>
-        <h2 style="font-size: 18px; font-weight: 800; color: #0F172A; margin: 8px 0 4px;" id="epass-modal-activity">Nama Kegiatan</h2>
-        <p style="font-size: 13px; color: #64748B; margin-bottom: 20px;" id="epass-modal-room">Gedung Kampus UIN Walisongo</p>
+      <div class="modal-body" id="epass-printable-card" style="align-items: center; padding: 30px; background: #FFFFFF;">
+        <span class="hero-tag" style="background: #EFF6FF; color: #1D4ED8; font-weight: 700;" id="epass-modal-ticket">-</span>
+        <h2 style="font-size: 18px; font-weight: 800; color: #0F172A; margin: 8px 0 4px;" id="epass-modal-activity">-</h2>
+        <p style="font-size: 13px; color: #64748B; margin-bottom: 4px;" id="epass-modal-room">-</p>
+        <p style="font-size: 12px; color: #2563EB; font-weight: 600; margin-bottom: 20px;" id="epass-modal-schedule">-</p>
 
         <!-- Container QR Code -->
         <div style="background: #FFFFFF; padding: 16px; border-radius: 14px; border: 2px dashed #CBD5E1; display: inline-block;">
@@ -756,7 +772,7 @@
           <!-- Judul Dokumen -->
           <div class="surat-judul-dokumen">
             <h2>SURAT KETERANGAN IZIN PENGGUNAAN SARANA DAN PRASARANA</h2>
-            <p class="surat-nomor" id="surat-no-surat">Nomor: B-1042/Un.10.3/R.3/KS.01/10/2026</p>
+            <p class="surat-nomor" id="surat-no-surat">Nomor: -</p>
           </div>
 
           <p class="surat-body-text">
@@ -790,11 +806,11 @@
             </tr>
             <tr>
               <td>Sarana Pendukung Disetujui</td>
-              <td id="surat-val-sarana">: Sound System, Pendingin Ruangan (AC), Proyektor</td>
+              <td id="surat-val-sarana">: -</td>
             </tr>
             <tr>
               <td>Nomor Tiket Registrasi</td>
-              <td id="surat-val-tiket">: #REQ-2026-0000</td>
+              <td id="surat-val-tiket">: -</td>
             </tr>
           </table>
 
@@ -807,11 +823,11 @@
             <div class="surat-qr-box">
               <div id="surat-qr-code" style="width: 80px; height: 80px;"></div>
               <span>TEREGIS DIGITAL TTE</span>
-              <span style="font-size: 8px;" id="surat-tte-hash">UIN-FAS-VERIFIED</span>
+              <span style="font-size: 8px;" id="surat-tte-hash">-</span>
             </div>
 
             <div class="surat-pejabat-box">
-              <p>Semarang, <span id="surat-tgl-terbit">Oktober 2026</span></p>
+              <p>Semarang, <span id="surat-tgl-terbit">-</span></p>
               <p>Kepala Biro Umum &amp; Keuangan</p>
               <p class="surat-pejabat-nama">M. Syarifuddin, S.Kom., M.Kom.</p>
               <p>NIP. 198504122011011002</p>
@@ -825,6 +841,102 @@
   </div>
 
 
+  <!-- ============================================================
+       MODAL 4: DETAIL PENGAJUAN PEMINJAMAN
+       ============================================================ -->
+  <div class="modal-overlay" id="modal-detail-pengajuan">
+    <div class="modal-box" style="max-width: 640px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="det-title">Detail Pengajuan Peminjaman</h3>
+          <span class="ticket-tag" id="det-ticket">-</span>
+        </div>
+        <button class="modal-close-btn" id="close-modal-detail" aria-label="Tutup"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+          <span class="status-badge neutral" id="det-status-badge">-</span>
+          <span class="booking-time-info" id="det-created-at">-</span>
+        </div>
+
+        <div class="detail-info-grid">
+          <div class="detail-info-item" style="grid-column: span 2;">
+            <label>Nama Kegiatan</label>
+            <strong id="det-activity">-</strong>
+          </div>
+          <div class="detail-info-item">
+            <label>Fasilitas / Ruangan</label>
+            <strong id="det-facility" style="color: #2563EB;">-</strong>
+          </div>
+          <div class="detail-info-item">
+            <label>Organisasi / Pengusul</label>
+            <strong id="det-org">-</strong>
+          </div>
+          <div class="detail-info-item">
+            <label>Penanggung Jawab (PIC)</label>
+            <strong id="det-pic">-</strong>
+          </div>
+          <div class="detail-info-item">
+            <label>Estimasi Peserta</label>
+            <strong id="det-attendees">-</strong>
+          </div>
+          <div class="detail-info-item" style="grid-column: span 2;">
+            <label>Waktu Pelaksanaan</label>
+            <strong id="det-schedule">-</strong>
+          </div>
+          <div class="detail-info-item" style="grid-column: span 2;">
+            <label>Sarana Tambahan</label>
+            <strong id="det-extra">-</strong>
+          </div>
+        </div>
+
+        <div id="det-note-wrap" class="rejection-note-box" style="display: none;">
+          <i data-lucide="alert-circle"></i>
+          <div><strong>Catatan Petugas:</strong> <span id="det-note-text"></span></div>
+        </div>
+
+        <div id="det-proposal-wrap" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: #F8FAFC; border: 1px solid var(--border-subtle); border-radius: 10px;">
+          <span style="font-size: 12.5px; font-weight: 600; color: #334155;">Dokumen Proposal PDF</span>
+          <a href="#" target="_blank" rel="noopener" id="det-proposal-link" class="btn-outline-action" style="text-decoration: none;">
+            <i data-lucide="file-text"></i>
+            <span>Buka Berkas PDF</span>
+          </a>
+        </div>
+      </div>
+      <div class="modal-footer" id="det-footer-actions">
+        <button type="button" class="btn-outline-action" id="btn-close-detail-footer">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       MODAL 5: PUSAT BANTUAN & SOP PEMINJAMAN
+       ============================================================ -->
+  <div class="modal-overlay" id="modal-sop">
+    <div class="modal-box" style="max-width: 620px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Pusat Bantuan &amp; SOP Peminjaman Fasilitas</h3>
+        <button class="modal-close-btn" id="close-modal-sop" aria-label="Tutup"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" style="font-size: 13px; color: #334155; line-height: 1.6;">
+        <div class="form-section-title">Ketentuan Umum Peminjaman</div>
+        <ul style="padding-left: 18px; display: flex; flex-direction: column; gap: 8px;">
+          <li><strong>Batas Waktu Pengajuan (H-3):</strong> Permohonan wajib diajukan paling lambat 3 hari kalender sebelum tanggal pelaksanaan kegiatan.</li>
+          <li><strong>Dokumen Proposal:</strong> Wajib mengunggah proposal/surat permohonan resmi berformat PDF (maks. 5 MB) yang disahkan oleh pimpinan ormawa atau dosen pembina.</li>
+          <li><strong>Jadwal Anti-Bentrok:</strong> Sistem menolak pengajuan jika ruangan sudah dipesan atau sedang dalam antrean verifikasi pada jam yang beririsan.</li>
+          <li><strong>Penggunaan E-Pass &amp; Surat Izin:</strong> Pengajuan yang telah disetujui otomatis menerbitkan E-Pass QR dan Surat Izin Resmi berkop UIN Walisongo. Tunjukkan ke petugas keamanan saat hari pelaksanaan.</li>
+        </ul>
+        <div class="form-section-title">Kontak Layanan Biro Umum &amp; Sarpras</div>
+        <p>Loket Pelayanan: Gedung Rektorat Lt. 1, Kampus 1 &amp; Gedung ISDB Kampus 3 Ngaliyan.<br>WhatsApp Layanan: <strong>0812-3456-7890</strong> (Jam Kerja 08.00 - 16.00 WIB).</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-primary-action" id="btn-ok-sop">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+
   <!-- ── Footer (Footer.png) ─────────────────────────────────── -->
   <footer class="app-footer">
     <div class="footer-copy">
@@ -832,11 +944,11 @@
       <span>© 2026 UIN Walisongo Semarang. All Rights Reserved. Green Campus Excellence.</span>
     </div>
     <div class="footer-links">
-      <a href="#">Kebijakan Privasi</a>
-      <a href="#">Syarat &amp; Ketentuan</a>
-      <a href="#">SOP Peminjaman</a>
-      <a href="#">Pusat Bantuan</a>
-      <a href="#">Kontak Kampus</a>
+      <a href="#sop" class="js-open-sop">Kebijakan Privasi</a>
+      <a href="#sop" class="js-open-sop">Syarat &amp; Ketentuan</a>
+      <a href="#sop" class="js-open-sop">SOP Peminjaman</a>
+      <a href="#sop" class="js-open-sop">Pusat Bantuan</a>
+      <a href="https://wa.me/6281234567890" target="_blank" rel="noopener">Kontak Kampus</a>
     </div>
   </footer>
 
@@ -844,60 +956,90 @@
        LOGIKA CLIENT-SIDE (Vanilla JS Module)
        ============================================================ -->
   <script type="module">
-    import { supabase, getCurrentProfile, formatTanggal, formatJam, getStatusLabel } from './js/supabase-config.js';
+    import { supabase, getCurrentProfile, formatTanggal, formatJam, escapeHtml } from './js/supabase-config.js';
 
-    // State Aplikasi
+    // ── State Aplikasi (100% Sinkron ke Supabase) ──────────────────
     let currentProfile = null;
     let facilitiesList = [];
     let bookingsList = [];
-    let activeFilter = 'semua';
-    let searchQuery = '';
+    let notificationsList = [];
 
-    // Inisialisasi Lucide
+    // Filter & Search State per View
+    let dashFilter = 'semua';
+    let dashSearch = '';
+    let dashPage = 1;
+    const DASH_PAGE_SIZE = 5;
+
+    let aktifFilter = 'semua';
+    let aktifSearch = '';
+
+    let riwayatFilter = 'semua';
+    let riwayatSearch = '';
+
+    let notifFilter = 'semua';
+
+    // Kalender State
+    const todayRef = new Date();
+    let calYear = todayRef.getFullYear();
+    let calMonth = todayRef.getMonth();
+
     function refreshIcons() {
-      if (window.lucide) {
-        window.lucide.createIcons();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function openModal(el) {
+      el.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      refreshIcons();
+    }
+
+    function closeModal(el) {
+      el.classList.remove('active');
+      if (!document.querySelector('.modal-overlay.active')) {
+        document.body.style.overflow = '';
       }
     }
+
+    // Tutup modal saat tekan Escape atau klik backdrop
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-overlay.active').forEach(m => closeModal(m));
+      }
+    });
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeModal(overlay);
+      });
+    });
 
     // ── 1. Bootstrapping & Auth Check ─────────────────────────────
     async function initApp() {
       try {
         currentProfile = await getCurrentProfile();
 
-        // Proteksi Auth Guard: Jika login sebagai admin, arahkan ke dashboard admin
-        if (currentProfile && currentProfile.role === 'admin') {
-          window.location.href = 'dashboard-admin.html';
+        // Auth Guard: Wajib login untuk mengakses dashboard user
+        if (!currentProfile) {
+          window.location.href = 'index.html';
           return;
         }
 
-        if (!currentProfile) {
-          // Jika belum login via Supabase Auth (misal saat pratinjau langsung file di browser),
-          // gunakan data profil default Ahmad Fauzi (sesuai persis referensi dasboard.png) agar tidak mental.
-          console.warn('[SIM-FAS] Sesi auth belum aktif, mengaktifkan mode demo Ahmad Fauzi');
-          currentProfile = {
-            id: 'demo-user-fauzi',
-            full_name: 'Ahmad Fauzi',
-            nim_nip: '2101036049',
-            email: 'ahmad.fauzi@student.walisongo.ac.id',
-            phone: '0812-3456-7890',
-            fakultas: 'Fakultas Ilmu Tarbiyah dan Keguruan (FITK)',
-            jenis_pengguna: 'Mahasiswa',
-            organisasi: 'DEMA FITK',
-            jabatan: 'Ketua DEMA FITK',
-            role: 'user'
-          };
+        // Auth Guard Role: Admin diarahkan ke dashboard-admin.html
+        if (currentProfile.role === 'admin') {
+          window.location.href = 'dashboard-admin.html';
+          return;
         }
 
         // Tampilkan Nama & Unit di Topbar & Sidebar
         const firstName = currentProfile.full_name ? currentProfile.full_name.split(' ')[0] : 'Sivitas';
         document.querySelectorAll('.user-first-name').forEach(el => el.textContent = firstName);
         document.getElementById('topbar-user-name').textContent = currentProfile.full_name || 'Pengguna';
-        document.getElementById('topbar-user-unit').textContent = currentProfile.organisasi || currentProfile.fakultas || 'Mahasiswa';
-        
+        document.getElementById('topbar-user-unit').textContent = currentProfile.organisasi || currentProfile.fakultas || currentProfile.jenis_pengguna || 'Mahasiswa';
+
         document.getElementById('sidebar-user-name').textContent = currentProfile.full_name || 'Pengguna';
-        document.getElementById('sidebar-user-role').textContent = currentProfile.jabatan || currentProfile.jenis_pengguna || 'Mahasiswa Aktif';
-        document.getElementById('sidebar-user-nim').textContent = 'NIM: ' + (currentProfile.nim_nip || '-');
+        document.getElementById('sidebar-user-role').textContent = currentProfile.jabatan || currentProfile.organisasi || currentProfile.jenis_pengguna || 'Pengguna Kampus';
+        document.getElementById('sidebar-user-nim').textContent = 'NIM/NIP: ' + (currentProfile.nim_nip || '-');
+
+        document.getElementById('stat-setuju-year').textContent = `Tahun ${new Date().getFullYear()}`;
 
         // Isi form pengaturan profil
         document.getElementById('set-full-name').value = currentProfile.full_name || '';
@@ -907,50 +1049,42 @@
         document.getElementById('set-fakultas').value = currentProfile.fakultas || '';
         document.getElementById('set-organisasi').value = currentProfile.organisasi || '';
 
-        // Muat data Fasilitas & Booking
-        await loadFacilities();
-        await loadBookings();
-        renderCalendar();
-        await loadNotifications();
-
+        // Muat seluruh data real dari Supabase
+        await Promise.all([
+          loadFacilities(),
+          loadBookings(),
+          loadNotifications()
+        ]);
       } catch (err) {
-        console.error('Error saat inisialisasi app:', err);
+        console.error('[SIM-FAS] Error inisialisasi aplikasi:', err);
       } finally {
         refreshIcons();
       }
     }
 
-    // ── 2. Muat Data Fasilitas ────────────────────────────────────
+    // ── 2. Muat Data Fasilitas (Supabase Only) ────────────────────
     async function loadFacilities() {
-      let data = null;
-      try {
-        const res = await supabase
-          .from('facilities')
-          .select('*')
-          .eq('is_active', true)
-          .order('name');
-        data = res.data;
-      } catch (e) {
-        console.warn('Gagal fetch fasilitas dari Supabase, memakai fallback seed:', e);
-      }
-
-      if (!data || data.length === 0) {
-        data = [
-          { id: 'fac-1', name: 'Auditorium II Prof. Ismail Yaqub', campus: 'Kampus 3', capacity: 1200, location: 'Gedung ISDB Kampus 3', area_m2: 850, description: 'Auditorium modern peredam suara dan videotron utama.' },
-          { id: 'fac-2', name: 'GOR Kampus 1', campus: 'Kampus 1', capacity: 500, location: 'Kompleks Olahraga Kampus 1', area_m2: 1200, description: 'Gedung olahraga indoor multifungsi.' },
-          { id: 'fac-3', name: 'Ruang Teater FST Lt. 4', campus: 'Kampus 3', capacity: 150, location: 'Gedung FST Lt. 4 Kampus 3', area_m2: 280, description: 'Ruang teater kursi bertingkat.' },
-          { id: 'fac-4', name: 'Ruang Sidang Senat ISDB Lt. 2', campus: 'Kampus 3', capacity: 80, location: 'Gedung ISDB Lt. 2 Kampus 3', area_m2: 120, description: 'Ruang rapat senat & pimpinan.' },
-          { id: 'fac-5', name: 'Hall KH. Sholeh Darat', campus: 'Kampus 1', capacity: 350, location: 'Gedung Rektorat Kampus 1', area_m2: 500, description: 'Aula representatif serbaguna.' },
-          { id: 'fac-6', name: 'Gedung Serbaguna (GSG) Kampus 1', campus: 'Kampus 1', capacity: 800, location: 'Kampus 1 Walisongo', area_m2: 1500, description: 'Gedung serbaguna kapasitas besar.' },
-          { id: 'fac-7', name: 'Auditorium Kampus 2', campus: 'Kampus 2', capacity: 300, location: 'Kampus 2 Kalibanteng', area_m2: 450, description: 'Auditorium kegiatan akademik.' },
-          { id: 'fac-8', name: 'Ruang Kuliah F-204', campus: 'Kampus 3', capacity: 60, location: 'Gedung FSH Kampus 3', area_m2: 80, description: 'Ruang kuliah dan diskusi ormawa.' }
-        ];
-      }
-
-      facilitiesList = data;
       const selectEl = document.getElementById('in-facility-id');
+      const { data, error } = await supabase
+        .from('facilities')
+        .select('*')
+        .eq('is_active', true)
+        .order('name');
+
+      if (error) {
+        console.error('[SIM-FAS] Gagal memuat fasilitas:', error.message);
+        selectEl.innerHTML = '<option value="">Gagal memuat daftar fasilitas</option>';
+        return;
+      }
+
+      facilitiesList = data || [];
+      if (facilitiesList.length === 0) {
+        selectEl.innerHTML = '<option value="">Belum ada fasilitas tersedia</option>';
+        return;
+      }
+
       selectEl.innerHTML = '<option value="">-- Pilih Fasilitas Tersedia --</option>';
-      data.forEach(fac => {
+      facilitiesList.forEach(fac => {
         const opt = document.createElement('option');
         opt.value = fac.id;
         opt.textContent = `${fac.name} (${fac.campus} · Kapasitas: ${fac.capacity} orang)`;
@@ -958,94 +1092,37 @@
       });
     }
 
-    // Info detail fasilitas saat dropdown berubah
     document.getElementById('in-facility-id').addEventListener('change', (e) => {
       const fac = facilitiesList.find(f => f.id === e.target.value);
       const hint = document.getElementById('facility-detail-hint');
       if (fac) {
-        hint.textContent = `Lokasi: ${fac.location} · Luas: ${fac.area_m2 || '-'} m² · Deskripsi: ${fac.description ? fac.description.substring(0, 100) + '...' : ''}`;
+        const descShort = fac.description ? (fac.description.length > 100 ? fac.description.substring(0, 100) + '...' : fac.description) : '-';
+        hint.textContent = `Lokasi: ${fac.location} · Luas: ${fac.area_m2 || '-'} m² · ${descShort}`;
       } else {
         hint.textContent = 'Pilih ruangan untuk melihat kapasitas & sarana.';
       }
     });
 
-    // ── 3. Muat Data Bookings ─────────────────────────────────────
+    // ── 3. Muat Data Bookings (Supabase Only, Tanpa Dummy) ────────
     async function loadBookings() {
-      let data = null;
-      try {
-        const res = await supabase
-          .from('bookings')
-          .select('*, facilities(name, location, campus, capacity)')
-          .eq('user_id', currentProfile.id)
-          .order('created_at', { ascending: false });
-        data = res.data;
-      } catch (e) {
-        console.warn('Gagal fetch bookings dari Supabase:', e);
-      }
+      const { data, error } = await supabase
+        .from('bookings')
+        .select('*, facilities(name, location, campus, capacity)')
+        .eq('user_id', currentProfile.id)
+        .order('created_at', { ascending: false });
 
-      // Jika data di DB belum ada atau masih kosong, siapkan 4 item default sesuai gambar dasboard.png
-      if (!data || data.length === 0) {
-        data = [
-          {
-            id: 'bk-1',
-            ticket_id: '#REQ-2025-1012',
-            activity_name: 'Workshop Nasional UI/UX & Green Tech',
-            organization: 'DEMA FITK',
-            pic_name: 'Ahmad Fauzi',
-            facility_id: 'fac-1',
-            facilities: { name: 'Auditorium Kampus 3', location: 'Gedung ISDB Kampus 3', campus: 'Kampus 3', capacity: 1200 },
-            start_time: '2026-10-16T13:00:00+07:00',
-            end_time: '2026-10-16T16:30:00+07:00',
-            attendees: 120,
-            status: 'menunggu_verifikasi',
-            created_at: '2026-10-12T09:00:00+07:00'
-          },
-          {
-            id: 'bk-2',
-            ticket_id: '#REQ-2025-1002',
-            activity_name: 'Rapat Kerja Tahunan Ormawa 2026',
-            organization: 'DEMA FITK',
-            pic_name: 'Ahmad Fauzi',
-            facility_id: 'fac-3',
-            facilities: { name: 'Ruang Teater FST lt.4', location: 'Gedung FST Lt. 4', campus: 'Kampus 3', capacity: 150 },
-            start_time: '2026-10-20T09:00:00+07:00',
-            end_time: '2026-10-20T15:00:00+07:00',
-            attendees: 80,
-            status: 'disetujui',
-            epass_token: 'PASS-ORM-2026-X9',
-            reviewed_at: '2026-10-11T14:30:00+07:00',
-            created_at: '2026-10-10T11:20:00+07:00'
-          },
-          {
-            id: 'bk-3',
-            ticket_id: '#REQ-2025-0988',
-            activity_name: 'Latihan Rutin Futsal',
-            organization: 'UKM Olahraga',
-            pic_name: 'Ahmad Fauzi',
-            facility_id: 'fac-2',
-            facilities: { name: 'GOR Kampus 1', location: 'Kampus 1', campus: 'Kampus 1', capacity: 500 },
-            start_time: '2026-10-08T16:00:00+07:00',
-            end_time: '2026-10-08T18:00:00+07:00',
-            attendees: 30,
-            status: 'selesai',
-            created_at: '2026-10-01T08:15:00+07:00'
-          },
-          {
-            id: 'bk-4',
-            ticket_id: '#REQ-2025-0950',
-            activity_name: 'Malam Keakraban Angkatan 2026',
-            organization: 'Himpunan Mahasiswa',
-            pic_name: 'Ahmad Fauzi',
-            facility_id: 'fac-5',
-            facilities: { name: 'Hall KH. Sholeh Darat', location: 'Kampus 1', campus: 'Kampus 1', capacity: 350 },
-            start_time: '2026-10-04T18:00:00+07:00',
-            end_time: '2026-10-04T22:00:00+07:00',
-            attendees: 200,
-            status: 'ditolak',
-            rejection_reason: 'Jadwal bertabrakan dengan agenda resmi universitas (Dies Natalis UIN Walisongo). Silakan pilih tanggal alternatif.',
-            created_at: '2026-09-28T10:00:00+07:00'
-          }
-        ];
+      if (error) {
+        console.error('[SIM-FAS] Gagal mengambil data pengajuan:', error.message);
+        const errHtml = `
+          <div style="text-align: center; padding: 36px 20px; color: #DC2626; background: #FEF2F2; border-radius: 12px; border: 1px solid #FECACA;">
+            <p style="font-weight: 700;">Gagal memuat data pengajuan dari server</p>
+            <p style="font-size: 12px; margin-top: 4px;">${escapeHtml(error.message)}</p>
+          </div>
+        `;
+        document.getElementById('list-pengajuan-dashboard').innerHTML = errHtml;
+        document.getElementById('list-pengajuan-aktif').innerHTML = errHtml;
+        document.getElementById('list-riwayat-container').innerHTML = errHtml;
+        return;
       }
 
       bookingsList = data || [];
@@ -1053,27 +1130,38 @@
       renderDashboardList();
       renderPengajuanAktifList();
       renderRiwayatList();
+      renderCalendar();
       refreshIcons();
     }
 
-    // ── 4. Update Angka Statistik ─────────────────────────────────
+    // ── 4. Update Angka Statistik Real-Time ───────────────────────
     function updateDashboardStats() {
       const aktif = bookingsList.filter(b => b.status === 'menunggu_verifikasi');
       const disetujui = bookingsList.filter(b => b.status === 'disetujui');
       const ditolak = bookingsList.filter(b => b.status === 'ditolak');
       const selesai = bookingsList.filter(b => b.status === 'selesai');
+      const dibatalkan = bookingsList.filter(b => b.status === 'dibatalkan');
 
       // Dashboard
       document.getElementById('stat-aktif-count').textContent = aktif.length;
-      document.getElementById('stat-aktif-sub').textContent = `${aktif.length} ruang sedang diverifikasi`;
+      document.getElementById('stat-aktif-sub').textContent = aktif.length > 0
+        ? `${aktif.length} pengajuan sedang diverifikasi`
+        : 'Tidak ada pengajuan menunggu verifikasi';
 
-      document.getElementById('stat-setuju-count').textContent = disetujui.length + selesai.length;
-      const totalVerif = disetujui.length + selesai.length + ditolak.length;
-      const rate = totalVerif > 0 ? Math.round(((disetujui.length + selesai.length) / totalVerif) * 100) : 100;
-      document.getElementById('stat-setuju-sub').textContent = `Tingkat persetujuan ${rate}%`;
+      const totalApprovedAll = disetujui.length + selesai.length;
+      document.getElementById('stat-setuju-count').textContent = totalApprovedAll;
+      const totalVerif = totalApprovedAll + ditolak.length;
+      if (totalVerif === 0) {
+        document.getElementById('stat-setuju-sub').textContent = 'Belum ada pengajuan diverifikasi';
+      } else {
+        const rate = Math.round((totalApprovedAll / totalVerif) * 100);
+        document.getElementById('stat-setuju-sub').textContent = `Tingkat persetujuan ${rate}%`;
+      }
 
       document.getElementById('stat-revisi-count').textContent = ditolak.length;
-      document.getElementById('stat-revisi-sub').textContent = ditolak.length > 0 ? `${ditolak.length} pengajuan butuh tindakan` : 'Tidak ada revisi dokumen';
+      document.getElementById('stat-revisi-sub').textContent = ditolak.length > 0
+        ? `${ditolak.length} pengajuan ditolak / perlu revisi`
+        : 'Tidak ada pengajuan ditolak';
 
       // Pengajuan Aktif
       document.getElementById('stat-pa-total').textContent = aktif.length + disetujui.length;
@@ -1082,102 +1170,153 @@
       document.getElementById('stat-pa-ready').textContent = disetujui.length;
 
       // Riwayat
-      const totalHist = selesai.length + ditolak.length + bookingsList.filter(b => b.status === 'dibatalkan').length;
+      const totalHist = selesai.length + ditolak.length + dibatalkan.length;
+      const totalRejectedOrCancelled = ditolak.length + dibatalkan.length;
       document.getElementById('stat-rw-total').textContent = totalHist;
       document.getElementById('stat-rw-selesai').textContent = selesai.length;
-      const suksesRate = totalHist > 0 ? Math.round((selesai.length / totalHist) * 100) : 100;
+      const suksesRate = totalHist > 0 ? Math.round((selesai.length / totalHist) * 100) : 0;
       document.getElementById('stat-rw-persen').textContent = `${suksesRate}% Sukses`;
-      document.getElementById('stat-rw-batal').textContent = ditolak.length;
-      const batalRate = totalHist > 0 ? Math.round((ditolak.length / totalHist) * 100) : 0;
+      document.getElementById('stat-rw-batal').textContent = totalRejectedOrCancelled;
+      const batalRate = totalHist > 0 ? Math.round((totalRejectedOrCancelled / totalHist) * 100) : 0;
       document.getElementById('stat-rw-batal-persen').textContent = `${batalRate}% Batal`;
     }
 
-    // ── 5. Render Daftar Pengajuan (Dashboard) ─────────────────────
+    // ── Helper: Status Metadata Kartu ─────────────────────────────
+    function getCardMeta(status) {
+      switch (status) {
+        case 'disetujui':
+          return { borderClass: 'border-success', badgeClass: 'success', text: 'Disetujui (Surat Izin Terbit)' };
+        case 'ditolak':
+          return { borderClass: 'border-danger', badgeClass: 'danger', text: 'Ditolak / Perlu Revisi' };
+        case 'selesai':
+          return { borderClass: 'border-neutral', badgeClass: 'neutral', text: 'Selesai Digunakan' };
+        case 'dibatalkan':
+          return { borderClass: 'border-neutral', badgeClass: 'neutral', text: 'Dibatalkan' };
+        default:
+          return { borderClass: 'border-warning', badgeClass: 'warning', text: 'Menunggu Verifikasi Bag. Umum' };
+      }
+    }
+
+    function matchesSearchQuery(item, q) {
+      if (!q) return true;
+      const term = q.toLowerCase();
+      const facName = item.facilities ? item.facilities.name : '';
+      return (item.activity_name || '').toLowerCase().includes(term) ||
+             (item.ticket_id || '').toLowerCase().includes(term) ||
+             (item.organization || '').toLowerCase().includes(term) ||
+             facName.toLowerCase().includes(term);
+    }
+
+    // ── 5. Render Daftar Pengajuan (Dashboard + Pagination) ───────
+    function getFilteredDashboardBookings() {
+      return bookingsList.filter(item => {
+        if (!matchesSearchQuery(item, dashSearch)) return false;
+        if (dashFilter === 'semua') return true;
+        return item.status === dashFilter;
+      });
+    }
+
     function renderDashboardList() {
       const container = document.getElementById('list-pengajuan-dashboard');
-      let filtered = bookingsList.filter(item => {
-        const matchSearch = item.activity_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                            (item.ticket_id && item.ticket_id.toLowerCase().includes(searchQuery.toLowerCase()));
-        if (!matchSearch) return false;
+      const filtered = getFilteredDashboardBookings();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / DASH_PAGE_SIZE));
+      if (dashPage > totalPages) dashPage = totalPages;
 
-        if (activeFilter === 'semua') return true;
-        if (activeFilter === 'menunggu') return item.status === 'menunggu_verifikasi';
-        if (activeFilter === 'disetujui') return item.status === 'disetujui';
-        if (activeFilter === 'ditolak') return item.status === 'ditolak';
-        return true;
-      });
+      const startIdx = (dashPage - 1) * DASH_PAGE_SIZE;
+      const paged = filtered.slice(startIdx, startIdx + DASH_PAGE_SIZE);
 
-      document.getElementById('pagination-info-dash').textContent = `Menampilkan ${filtered.length} dari total ${bookingsList.length} pengajuan`;
+      document.getElementById('pagination-info-dash').textContent = filtered.length === 0
+        ? `Menampilkan 0 dari total ${bookingsList.length} pengajuan`
+        : `Menampilkan ${startIdx + 1} - ${startIdx + paged.length} dari ${filtered.length} pengajuan`;
+
+      renderDashboardPagination(totalPages, filtered.length);
 
       if (filtered.length === 0) {
+        const msg = bookingsList.length === 0
+          ? 'Belum ada data pengajuan peminjaman'
+          : 'Tidak ada pengajuan yang sesuai filter atau kata kunci';
+        const sub = bookingsList.length === 0
+          ? 'Gunakan tombol "Ajukan Peminjaman Baru" untuk memulai reservasi fasilitas.'
+          : 'Coba ubah filter status atau kata kunci pencarian Anda.';
         container.innerHTML = `
           <div style="text-align: center; padding: 48px 24px; color: #94A3B8;">
             <i data-lucide="inbox" style="width: 48px; height: 48px; margin: 0 auto 12px; stroke-width: 1.5;"></i>
-            <p style="font-weight: 600; color: #475569;">Belum ada pengajuan peminjaman</p>
-            <p style="font-size: 12px;">Gunakan tombol "Ajukan Peminjaman Baru" untuk memulai reservasi fasilitas.</p>
+            <p style="font-weight: 600; color: #475569;">${msg}</p>
+            <p style="font-size: 12px; margin-top: 4px;">${sub}</p>
           </div>
         `;
         refreshIcons();
         return;
       }
 
-      container.innerHTML = filtered.map(item => {
-        let borderClass = 'border-warning';
-        let statusBadgeClass = 'warning';
-        let statusText = 'Sedang Diproses Bag. Umum';
-        let actionBtnHtml = `<button class="btn-card-detail btn-view-detail" data-id="${item.id}">Lihat Detail <i data-lucide="chevron-right"></i></button>`;
-
-        if (item.status === 'disetujui') {
-          borderClass = 'border-success';
-          statusBadgeClass = 'success';
-          statusText = 'Disetujui (Surat Izin Terbit)';
-          actionBtnHtml = `
-            <button class="btn-primary-action btn-open-surat" data-id="${item.id}">
-              <i data-lucide="download"></i>
-              <span>Unduh E-Pass / Surat Izin (PDF)</span>
-            </button>
-            <button class="btn-card-detail btn-open-epass" data-id="${item.id}">
-              <i data-lucide="qr-code"></i>
-              <span>E-Pass QR</span>
-            </button>
-          `;
-        } else if (item.status === 'ditolak') {
-          borderClass = 'border-danger';
-          statusBadgeClass = 'danger';
-          statusText = 'Ditolak (Bentrok / Syarat Belum Lengkap)';
-          actionBtnHtml = `
-            <button class="btn-primary-action btn-ajukan-ulang" data-id="${item.id}" style="background: #0F172A;">
-              <i data-lucide="rotate-ccw"></i>
-              <span>Ajukan Ulang Jadwal Lain</span>
-            </button>
-          `;
-        } else if (item.status === 'selesai') {
-          borderClass = 'border-neutral';
-          statusBadgeClass = 'neutral';
-          statusText = 'Selesai Digunakan';
-        }
-
+      container.innerHTML = paged.map(item => {
+        const meta = getCardMeta(item.status);
         const facName = item.facilities ? item.facilities.name : 'Ruangan Kampus';
         const tglText = `${formatTanggal(item.start_time)} (${formatJam(item.start_time)} - ${formatJam(item.end_time)})`;
 
+        let actionBtnHtml = `
+          <button type="button" class="btn-card-detail btn-view-detail" data-id="${item.id}">
+            <span>Lihat Detail</span>
+            <i data-lucide="chevron-right"></i>
+          </button>
+        `;
+
+        if (item.status === 'disetujui') {
+          actionBtnHtml = `
+            <button type="button" class="btn-primary-action btn-open-surat" data-id="${item.id}">
+              <i data-lucide="file-text"></i>
+              <span>Lihat Surat Izin</span>
+            </button>
+            <button type="button" class="btn-card-detail btn-open-epass" data-id="${item.id}">
+              <i data-lucide="qr-code"></i>
+              <span>E-Pass QR</span>
+            </button>
+            <button type="button" class="btn-card-detail btn-view-detail" data-id="${item.id}">
+              <span>Detail</span>
+            </button>
+          `;
+        } else if (item.status === 'ditolak') {
+          actionBtnHtml = `
+            <button type="button" class="btn-primary-action btn-ajukan-ulang" data-id="${item.id}" style="background: #0F172A;">
+              <i data-lucide="rotate-ccw"></i>
+              <span>Ajukan Ulang</span>
+            </button>
+            <button type="button" class="btn-card-detail btn-view-detail" data-id="${item.id}">
+              <span>Detail</span>
+            </button>
+          `;
+        } else if (item.status === 'selesai') {
+          actionBtnHtml = `
+            <button type="button" class="btn-card-detail btn-open-surat" data-id="${item.id}">
+              <i data-lucide="file-check"></i>
+              <span>Arsip Berkas Izin</span>
+            </button>
+            <button type="button" class="btn-card-detail btn-view-detail" data-id="${item.id}">
+              <span>Detail</span>
+            </button>
+          `;
+        }
+
+        const reasonText = item.rejection_reason || item.admin_note;
+
         return `
-          <div class="booking-item-card ${borderClass}">
+          <div class="booking-item-card ${meta.borderClass}">
             <div class="booking-card-top">
-              <div style="display: flex; align-items: center; gap: 10px;">
-                <span class="status-badge ${statusBadgeClass}">
+              <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <span class="status-badge ${meta.badgeClass}">
                   <span class="status-badge-dot"></span>
-                  <span>${statusText}</span>
+                  <span>${meta.text}</span>
                 </span>
-                <span class="ticket-tag">Tiket: ${item.ticket_id || '-'}</span>
+                <span class="ticket-tag">Tiket: ${escapeHtml(item.ticket_id || '-')}</span>
               </div>
               <span class="booking-time-info">Diajukan: ${formatTanggal(item.created_at)}</span>
             </div>
 
             <div class="booking-card-middle">
               <div>
-                <h3 class="booking-activity-name">${item.activity_name}</h3>
+                <h3 class="booking-activity-name">${escapeHtml(item.activity_name)}</h3>
                 <div class="booking-meta-row">
-                  <span class="booking-meta-item"><i data-lucide="building"></i> Ruang: <strong>${facName}</strong></span>
+                  <span class="booking-meta-item"><i data-lucide="building"></i> Ruang: <strong>${escapeHtml(facName)}</strong></span>
                   <span class="booking-meta-item"><i data-lucide="calendar"></i> Jadwal: ${tglText}</span>
                   <span class="booking-meta-item"><i data-lucide="users"></i> Estimasi: ${item.attendees || 0} Peserta</span>
                 </div>
@@ -1187,11 +1326,11 @@
               </div>
             </div>
 
-            ${item.status === 'ditolak' && item.rejection_reason ? `
+            ${item.status === 'ditolak' && reasonText ? `
               <div class="rejection-note-box">
                 <i data-lucide="alert-circle"></i>
                 <div>
-                  <strong>Catatan Petugas:</strong> ${item.rejection_reason}
+                  <strong>Catatan Petugas:</strong> ${escapeHtml(reasonText)}
                 </div>
               </div>
             ` : ''}
@@ -1203,23 +1342,55 @@
       refreshIcons();
     }
 
-    // ── 6. Render Pengajuan Aktif (Dengan Stepper 4 Tahap) ────────
+    function renderDashboardPagination(totalPages, totalItems) {
+      const controls = document.getElementById('pagination-controls-dash');
+      if (totalItems === 0) {
+        controls.innerHTML = '';
+        return;
+      }
+
+      let html = `<button type="button" class="btn-page" id="dash-prev-page" ${dashPage <= 1 ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : ''} aria-label="Halaman sebelumnya">&lt;</button>`;
+      for (let p = 1; p <= totalPages; p++) {
+        html += `<button type="button" class="btn-page ${p === dashPage ? 'active' : ''}" data-page="${p}">${p}</button>`;
+      }
+      html += `<button type="button" class="btn-page" id="dash-next-page" ${dashPage >= totalPages ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : ''} aria-label="Halaman berikutnya">&gt;</button>`;
+
+      controls.innerHTML = html;
+
+      const prevBtn = document.getElementById('dash-prev-page');
+      const nextBtn = document.getElementById('dash-next-page');
+      if (prevBtn) prevBtn.onclick = () => { if (dashPage > 1) { dashPage--; renderDashboardList(); } };
+      if (nextBtn) nextBtn.onclick = () => { if (dashPage < totalPages) { dashPage++; renderDashboardList(); } };
+      controls.querySelectorAll('[data-page]').forEach(btn => {
+        btn.onclick = () => { dashPage = parseInt(btn.dataset.page, 10); renderDashboardList(); };
+      });
+    }
+
+    // ── 6. Render Pengajuan Aktif (Dengan Filter, Search & Stepper 4 Tahap) ──
     function renderPengajuanAktifList() {
       const container = document.getElementById('list-pengajuan-aktif');
-      const aktifList = bookingsList.filter(b => b.status === 'menunggu_verifikasi' || b.status === 'disetujui');
+      const activePool = bookingsList.filter(b => b.status === 'menunggu_verifikasi' || b.status === 'disetujui');
+      const filtered = activePool.filter(item => {
+        if (!matchesSearchQuery(item, aktifSearch)) return false;
+        if (aktifFilter === 'semua') return true;
+        return item.status === aktifFilter;
+      });
 
-      if (aktifList.length === 0) {
+      if (filtered.length === 0) {
+        const msg = activePool.length === 0
+          ? 'Belum ada data pengajuan aktif saat ini'
+          : 'Tidak ada pengajuan aktif yang sesuai pencarian/filter';
         container.innerHTML = `
           <div style="text-align: center; padding: 48px; color: #94A3B8;">
-            <i data-lucide="check-circle" style="width: 44px; height: 44px; margin-bottom: 8px;"></i>
-            <p style="font-weight: 600; color: #475569;">Tidak ada pengajuan aktif saat ini</p>
+            <i data-lucide="inbox" style="width: 44px; height: 44px; margin: 0 auto 8px;"></i>
+            <p style="font-weight: 600; color: #475569;">${msg}</p>
           </div>
         `;
         refreshIcons();
         return;
       }
 
-      container.innerHTML = aktifList.map(item => {
+      container.innerHTML = filtered.map(item => {
         const isApproved = item.status === 'disetujui';
         const facName = item.facilities ? item.facilities.name : 'Ruangan Kampus';
         const tglText = `${formatTanggal(item.start_time)} (${formatJam(item.start_time)} - ${formatJam(item.end_time)})`;
@@ -1227,39 +1398,44 @@
         return `
           <div class="booking-item-card ${isApproved ? 'border-success' : 'border-warning'}">
             <div class="booking-card-top">
-              <span class="status-badge ${isApproved ? 'success' : 'warning'}">
-                <span class="status-badge-dot"></span>
-                <span>${isApproved ? 'Disetujui (Surat Izin & E-Pass Terbit)' : 'Sedang Diproses Biro Sarpas'}</span>
-              </span>
-              <span class="ticket-tag">Tiket: ${item.ticket_id}</span>
+              <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <span class="status-badge ${isApproved ? 'success' : 'warning'}">
+                  <span class="status-badge-dot"></span>
+                  <span>${isApproved ? 'Disetujui (Surat Izin & E-Pass Terbit)' : 'Sedang Diproses Biro Sarpas'}</span>
+                </span>
+                <span class="ticket-tag">Tiket: ${escapeHtml(item.ticket_id || '-')}</span>
+              </div>
               <span class="booking-time-info">Diajukan: ${formatTanggal(item.created_at)}</span>
             </div>
 
             <div class="booking-card-middle">
               <div>
-                <h3 class="booking-activity-name">${item.activity_name}</h3>
+                <h3 class="booking-activity-name">${escapeHtml(item.activity_name)}</h3>
                 <div class="booking-meta-row">
-                  <span class="booking-meta-item"><i data-lucide="building"></i> Ruang: <strong>${facName}</strong></span>
+                  <span class="booking-meta-item"><i data-lucide="building"></i> Ruang: <strong>${escapeHtml(facName)}</strong></span>
                   <span class="booking-meta-item"><i data-lucide="calendar"></i> Jadwal: ${tglText}</span>
-                  <span class="booking-meta-item"><i data-lucide="users"></i> ${item.attendees} Peserta</span>
+                  <span class="booking-meta-item"><i data-lucide="users"></i> ${item.attendees || 0} Peserta</span>
                 </div>
               </div>
               <div class="booking-actions-group">
                 ${isApproved ? `
-                  <button class="btn-primary-action btn-open-epass" data-id="${item.id}">
+                  <button type="button" class="btn-primary-action btn-open-epass" data-id="${item.id}">
                     <i data-lucide="qr-code"></i>
                     <span>Tampilkan E-Pass QR</span>
                   </button>
-                  <button class="btn-card-detail btn-open-surat" data-id="${item.id}">
+                  <button type="button" class="btn-card-detail btn-open-surat" data-id="${item.id}">
                     <i data-lucide="file-text"></i>
-                    <span>Unduh Surat Izin (PDF)</span>
+                    <span>Lihat Surat Izin</span>
                   </button>
                 ` : `
-                  <a href="https://wa.me/6281234567890" target="_blank" class="btn-card-detail" style="text-decoration:none;">
+                  <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" class="btn-card-detail" style="text-decoration:none;">
                     <i data-lucide="message-circle"></i>
                     <span>Hubungi Verifikator</span>
                   </a>
                 `}
+                <button type="button" class="btn-card-detail btn-view-detail" data-id="${item.id}">
+                  <span>Lihat Detail</span>
+                </button>
               </div>
             </div>
 
@@ -1272,11 +1448,11 @@
               </div>
               <div class="step-box completed">
                 <span class="step-num">✓</span>
-                <span>2. Validasi Fakultas</span>
+                <span>2. Validasi Administrasi</span>
               </div>
               <div class="step-box ${isApproved ? 'completed' : 'active'}">
                 <span class="step-num">${isApproved ? '✓' : '3'}</span>
-                <span>3. Biro Sarpras</span>
+                <span>3. Verifikasi Biro Sarpras</span>
               </div>
               <div class="step-box ${isApproved ? 'completed' : ''}">
                 <span class="step-num">${isApproved ? '✓' : '4'}</span>
@@ -1291,65 +1467,88 @@
       refreshIcons();
     }
 
-    // ── 7. Render Riwayat & Arsip ─────────────────────────────────
+    // ── 7. Render Riwayat & Arsip (Dengan Filter & Pencarian) ─────
+    function getFilteredRiwayatBookings() {
+      const historyPool = bookingsList.filter(b => b.status === 'selesai' || b.status === 'ditolak' || b.status === 'dibatalkan');
+      return historyPool.filter(item => {
+        if (!matchesSearchQuery(item, riwayatSearch)) return false;
+        if (riwayatFilter === 'semua') return true;
+        return item.status === riwayatFilter;
+      });
+    }
+
     function renderRiwayatList() {
       const container = document.getElementById('list-riwayat-container');
-      const riwayatList = bookingsList.filter(b => b.status === 'selesai' || b.status === 'ditolak' || b.status === 'dibatalkan');
+      const historyPool = bookingsList.filter(b => b.status === 'selesai' || b.status === 'ditolak' || b.status === 'dibatalkan');
+      const filtered = getFilteredRiwayatBookings();
 
-      if (riwayatList.length === 0) {
+      if (filtered.length === 0) {
+        const msg = historyPool.length === 0
+          ? 'Belum ada data arsip riwayat peminjaman'
+          : 'Tidak ada arsip yang sesuai filter atau pencarian';
         container.innerHTML = `
           <div style="text-align: center; padding: 48px; color: #94A3B8;">
-            <p>Belum ada arsip riwayat peminjaman.</p>
+            <i data-lucide="archive" style="width: 44px; height: 44px; margin: 0 auto 8px;"></i>
+            <p style="font-weight: 600; color: #475569;">${msg}</p>
           </div>
         `;
         refreshIcons();
         return;
       }
 
-      container.innerHTML = riwayatList.map(item => {
+      container.innerHTML = filtered.map(item => {
+        const meta = getCardMeta(item.status);
         const isSelesai = item.status === 'selesai';
+        const isDitolak = item.status === 'ditolak';
         const facName = item.facilities ? item.facilities.name : 'Ruangan Kampus';
         const tglText = `${formatTanggal(item.start_time)} (${formatJam(item.start_time)} - ${formatJam(item.end_time)})`;
+        const reasonText = item.rejection_reason || item.admin_note;
 
         return `
-          <div class="booking-item-card ${isSelesai ? 'border-neutral' : 'border-danger'}">
+          <div class="booking-item-card ${meta.borderClass}">
             <div class="booking-card-top">
-              <span class="status-badge ${isSelesai ? 'neutral' : 'danger'}">
-                <span class="status-badge-dot"></span>
-                <span>${isSelesai ? 'Selesai Digunakan' : 'Ditolak (Bentrok Jadwal / Revisi)'}</span>
-              </span>
-              <span class="ticket-tag">Tiket: ${item.ticket_id}</span>
+              <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <span class="status-badge ${meta.badgeClass}">
+                  <span class="status-badge-dot"></span>
+                  <span>${meta.text}</span>
+                </span>
+                <span class="ticket-tag">Tiket: ${escapeHtml(item.ticket_id || '-')}</span>
+              </div>
               <span class="booking-time-info">Diajukan: ${formatTanggal(item.created_at)}</span>
             </div>
 
             <div class="booking-card-middle">
               <div>
-                <h3 class="booking-activity-name">${item.activity_name}</h3>
+                <h3 class="booking-activity-name">${escapeHtml(item.activity_name)}</h3>
                 <div class="booking-meta-row">
-                  <span class="booking-meta-item"><i data-lucide="building"></i> Ruang: <strong>${facName}</strong></span>
+                  <span class="booking-meta-item"><i data-lucide="building"></i> Ruang: <strong>${escapeHtml(facName)}</strong></span>
                   <span class="booking-meta-item"><i data-lucide="calendar"></i> Jadwal: ${tglText}</span>
-                  <span class="booking-meta-item"><i data-lucide="check"></i> Status: ${isSelesai ? 'Selesai ✓' : 'Tidak terlaksana'}</span>
+                  <span class="booking-meta-item"><i data-lucide="users"></i> ${item.attendees || 0} Peserta</span>
                 </div>
               </div>
               <div class="booking-actions-group">
                 ${isSelesai ? `
-                  <button class="btn-card-detail btn-open-surat" data-id="${item.id}">
+                  <button type="button" class="btn-card-detail btn-open-surat" data-id="${item.id}">
                     <i data-lucide="file-check"></i>
                     <span>Arsip Berkas Izin</span>
                   </button>
-                ` : `
-                  <button class="btn-primary-action btn-ajukan-ulang" data-id="${item.id}" style="background: #0F172A;">
+                ` : ''}
+                ${isDitolak ? `
+                  <button type="button" class="btn-primary-action btn-ajukan-ulang" data-id="${item.id}" style="background: #0F172A;">
                     <i data-lucide="rotate-ccw"></i>
                     <span>Ajukan Ulang</span>
                   </button>
-                `}
+                ` : ''}
+                <button type="button" class="btn-card-detail btn-view-detail" data-id="${item.id}">
+                  <span>Lihat Detail</span>
+                </button>
               </div>
             </div>
 
-            ${item.rejection_reason ? `
+            ${isDitolak && reasonText ? `
               <div class="rejection-note-box">
                 <i data-lucide="alert-circle"></i>
-                <div><strong>Alasan Penolakan:</strong> ${item.rejection_reason}</div>
+                <div><strong>Alasan Penolakan:</strong> ${escapeHtml(reasonText)}</div>
               </div>
             ` : ''}
           </div>
@@ -1360,49 +1559,45 @@
       refreshIcons();
     }
 
-    // ── 8. Render Jadwal Saya (Kalender) ──────────────────────────
+    // ── 8. Render Jadwal Saya (Kalender Dinamis + Navigasi Bulan) ──
     function renderCalendar() {
       const container = document.getElementById('calendar-cells-container');
       const now = new Date();
-      const currentYear = now.getFullYear();
-      const currentMonth = now.getMonth();
 
       const monthNames = [
         'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
         'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
       ];
-      document.getElementById('cal-month-title').textContent = `${monthNames[currentMonth]} ${currentYear}`;
+      document.getElementById('cal-month-title').textContent = `${monthNames[calMonth]} ${calYear}`;
 
-      // Hitung hari awal dan jumlah hari
-      const firstDay = new Date(currentYear, currentMonth, 1).getDay();
-      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
 
       let cellsHtml = '';
 
-      // Blank cells untuk padding awal bulan
       for (let i = 0; i < firstDay; i++) {
         cellsHtml += `<div class="calendar-cell different-month"></div>`;
       }
 
-      // Cells hari
       for (let day = 1; day <= daysInMonth; day++) {
-        const isToday = day === now.getDate();
-        
-        // Cek apakah ada booking user di tanggal ini
+        const isToday = day === now.getDate() && calMonth === now.getMonth() && calYear === now.getFullYear();
+
         const thisDateBookings = bookingsList.filter(b => {
-          if (!b.start_time) return false;
+          if (!b.start_time || b.status === 'dibatalkan') return false;
           const bDate = new Date(b.start_time);
-          return bDate.getFullYear() === currentYear &&
-                 bDate.getMonth() === currentMonth &&
+          return bDate.getFullYear() === calYear &&
+                 bDate.getMonth() === calMonth &&
                  bDate.getDate() === day;
         });
 
         let eventPills = '';
         thisDateBookings.forEach(ev => {
-          const isAppr = ev.status === 'disetujui';
+          const isAppr = ev.status === 'disetujui' || ev.status === 'selesai';
+          const pillClass = isAppr ? 'event-primary' : 'event-warning';
+          const jamLabel = formatJam(ev.start_time).replace(' WIB', '');
           eventPills += `
-            <div class="calendar-event-pill ${isAppr ? 'event-primary' : 'event-warning'} btn-view-detail" data-id="${ev.id}" title="${ev.activity_name}">
-              ${formatJam(ev.start_time).split(' ')[0]} ${ev.activity_name}
+            <div class="calendar-event-pill ${pillClass} btn-view-detail" data-id="${ev.id}" title="${escapeHtml(ev.activity_name)} (${ev.status})">
+              ${jamLabel} ${escapeHtml(ev.activity_name)}
             </div>
           `;
         });
@@ -1420,7 +1615,32 @@
       refreshIcons();
     }
 
-    // ── 9. Notifikasi Digital ─────────────────────────────────────
+    document.getElementById('cal-prev-btn').addEventListener('click', () => {
+      calMonth--;
+      if (calMonth < 0) {
+        calMonth = 11;
+        calYear--;
+      }
+      renderCalendar();
+    });
+
+    document.getElementById('cal-next-btn').addEventListener('click', () => {
+      calMonth++;
+      if (calMonth > 11) {
+        calMonth = 0;
+        calYear++;
+      }
+      renderCalendar();
+    });
+
+    document.getElementById('cal-today-btn').addEventListener('click', () => {
+      const n = new Date();
+      calYear = n.getFullYear();
+      calMonth = n.getMonth();
+      renderCalendar();
+    });
+
+    // ── 9. Notifikasi Digital (Filter & Tandai Semua Dibaca) ──────
     async function loadNotifications() {
       const { data, error } = await supabase
         .from('notifications')
@@ -1428,28 +1648,46 @@
         .eq('user_id', currentProfile.id)
         .order('created_at', { ascending: false });
 
+      if (error) {
+        console.error('[SIM-FAS] Gagal memuat notifikasi:', error.message);
+        notificationsList = [];
+      } else {
+        notificationsList = data || [];
+      }
+
+      renderNotifications();
+    }
+
+    function renderNotifications() {
       const container = document.getElementById('list-notifikasi-container');
       const badge = document.getElementById('topbar-notif-badge');
 
-      if (!data || data.length === 0) {
-        badge.style.display = 'none';
+      const unreadCount = notificationsList.filter(n => !n.is_read).length;
+      badge.style.display = unreadCount > 0 ? 'block' : 'none';
+
+      const filtered = notificationsList.filter(n => {
+        if (notifFilter === 'semua') return true;
+        if (notifFilter === 'surat_izin_terbit') return n.type === 'surat_izin_terbit';
+        if (notifFilter === 'verifikasi_selesai') return n.type === 'verifikasi_selesai' || n.type === 'pengajuan_ditolak';
+        if (notifFilter === 'info_sarpas') return n.type === 'info_sarpas' || n.type === 'pengingat_operasional';
+        return true;
+      });
+
+      if (filtered.length === 0) {
         container.innerHTML = `
           <div style="text-align: center; padding: 48px; color: #94A3B8;">
-            <i data-lucide="bell-off" style="width: 44px; height: 44px; margin-bottom: 8px;"></i>
-            <p>Tidak ada notifikasi baru.</p>
+            <i data-lucide="bell-off" style="width: 44px; height: 44px; margin: 0 auto 8px;"></i>
+            <p style="font-weight: 600; color: #475569;">${notificationsList.length === 0 ? 'Belum ada notifikasi' : 'Tidak ada notifikasi pada kategori ini'}</p>
           </div>
         `;
         refreshIcons();
         return;
       }
 
-      const unreadCount = data.filter(n => !n.is_read).length;
-      badge.style.display = unreadCount > 0 ? 'block' : 'none';
-
-      container.innerHTML = data.map(n => {
+      container.innerHTML = filtered.map(n => {
         let iconType = 'info';
         let lucideIcon = 'info';
-        let tagText = 'Pemberitahuan';
+        let tagText = 'Pemberitahuan Sistem';
 
         if (n.type === 'surat_izin_terbit') {
           iconType = 'success';
@@ -1458,8 +1696,15 @@
         } else if (n.type === 'pengajuan_ditolak') {
           iconType = 'warning';
           lucideIcon = 'alert-triangle';
-          tagText = 'Verifikasi Catatan';
+          tagText = 'Perlu Revisi / Ditolak';
+        } else if (n.type === 'verifikasi_selesai') {
+          iconType = 'info';
+          lucideIcon = 'check-circle';
+          tagText = 'Verifikasi Selesai';
         }
+
+        const relatedBooking = n.booking_id ? bookingsList.find(b => b.id === n.booking_id) : null;
+        const canOpenSurat = relatedBooking && (relatedBooking.status === 'disetujui' || relatedBooking.status === 'selesai');
 
         return `
           <div class="notif-item-card ${n.is_read ? '' : 'unread'}">
@@ -1471,14 +1716,19 @@
                 <span class="notif-tag ${iconType}">${tagText}</span>
                 <span class="notif-time">${formatTanggal(n.created_at)}</span>
               </div>
-              <h4 class="notif-title">${n.title}</h4>
-              <p class="notif-desc">${n.body || ''}</p>
-              ${n.booking_id ? `
-                <button class="btn-outline-action btn-open-surat" data-id="${n.booking_id}">
+              <h4 class="notif-title">${escapeHtml(n.title)}</h4>
+              <p class="notif-desc">${escapeHtml(n.body || '')}</p>
+              ${canOpenSurat ? `
+                <button type="button" class="btn-outline-action btn-open-surat" data-id="${n.booking_id}">
                   <i data-lucide="eye"></i>
                   <span>Buka Lembar Surat Izin</span>
                 </button>
-              ` : ''}
+              ` : (n.booking_id && relatedBooking ? `
+                <button type="button" class="btn-outline-action btn-view-detail" data-id="${n.booking_id}">
+                  <i data-lucide="eye"></i>
+                  <span>Lihat Detail Pengajuan</span>
+                </button>
+              ` : '')}
             </div>
           </div>
         `;
@@ -1488,7 +1738,35 @@
       refreshIcons();
     }
 
-    // ── 10. Logika Form Ajukan Peminjaman & Anti-Bentrok ───────────
+    document.querySelectorAll('#filter-tabs-notif .filter-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#filter-tabs-notif .filter-tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        notifFilter = btn.dataset.filter;
+        renderNotifications();
+      });
+    });
+
+    document.getElementById('btn-read-all-notif').addEventListener('click', async () => {
+      const unreadIds = notificationsList.filter(n => !n.is_read).map(n => n.id);
+      if (unreadIds.length === 0) return;
+
+      const { error } = await supabase
+        .from('notifications')
+        .update({ is_read: true })
+        .eq('user_id', currentProfile.id)
+        .eq('is_read', false);
+
+      if (error) {
+        alert('Gagal memperbarui status notifikasi: ' + error.message);
+        return;
+      }
+
+      notificationsList = notificationsList.map(n => ({ ...n, is_read: true }));
+      renderNotifications();
+    });
+
+    // ── 10. Logika Form Ajukan Peminjaman & Anti-Bentrok ──────────
     const modalAjukan = document.getElementById('modal-ajukan');
     const formAjukan = document.getElementById('form-ajukan-peminjaman');
     const conflictAlert = document.getElementById('form-conflict-alert');
@@ -1498,43 +1776,66 @@
       conflictAlert.classList.remove('active');
       formAjukan.reset();
       document.getElementById('file-chosen-text').textContent = 'Klik atau tarik file proposal PDF ke sini';
+      document.getElementById('facility-detail-hint').textContent = 'Pilih ruangan untuk melihat kapasitas & sarana.';
 
       if (prefill.activity_name) document.getElementById('in-activity-name').value = prefill.activity_name;
-      if (prefill.facility_id) document.getElementById('in-facility-id').value = prefill.facility_id;
-      if (currentProfile) {
-        document.getElementById('in-organization').value = currentProfile.organisasi || '';
-        document.getElementById('in-pic-name').value = currentProfile.full_name || '';
+      if (prefill.facility_id) {
+        document.getElementById('in-facility-id').value = prefill.facility_id;
+        document.getElementById('in-facility-id').dispatchEvent(new Event('change'));
       }
+      if (prefill.attendees) document.getElementById('in-attendees').value = prefill.attendees;
+      if (prefill.extra) document.getElementById('in-extra').value = prefill.extra;
 
-      modalAjukan.classList.add('active');
-      refreshIcons();
+      document.getElementById('in-organization').value = prefill.organization || (currentProfile ? (currentProfile.organisasi || '') : '');
+      document.getElementById('in-pic-name').value = prefill.pic_name || (currentProfile ? (currentProfile.full_name || '') : '');
+
+      openModal(modalAjukan);
     }
 
     document.getElementById('btn-open-ajukan-dash').addEventListener('click', () => openModalAjukan());
     document.getElementById('btn-open-ajukan-aktif').addEventListener('click', () => openModalAjukan());
     document.getElementById('btn-ajukan-dari-jadwal').addEventListener('click', () => openModalAjukan());
-    document.getElementById('close-modal-ajukan').addEventListener('click', () => modalAjukan.classList.remove('active'));
-    document.getElementById('cancel-ajukan-btn').addEventListener('click', () => modalAjukan.classList.remove('active'));
+    document.getElementById('close-modal-ajukan').addEventListener('click', () => closeModal(modalAjukan));
+    document.getElementById('cancel-ajukan-btn').addEventListener('click', () => closeModal(modalAjukan));
 
-    // Handle File Dropzone & Pick
     const dropzone = document.getElementById('dropzone-proposal');
     const fileInput = document.getElementById('in-proposal-file');
 
     dropzone.addEventListener('click', () => fileInput.click());
-    fileInput.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (file) {
-        if (file.size > 5 * 1024 * 1024) {
-          alert('Ukuran file melebihi batas maksimal 5 MB.');
-          fileInput.value = '';
-          document.getElementById('file-chosen-text').textContent = 'Klik atau tarik file proposal PDF ke sini';
-          return;
-        }
-        document.getElementById('file-chosen-text').textContent = `File terpilih: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.style.borderColor = '#2563EB';
+    });
+    dropzone.addEventListener('dragleave', () => {
+      dropzone.style.borderColor = '#CBD5E1';
+    });
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.style.borderColor = '#CBD5E1';
+      if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+        fileInput.files = e.dataTransfer.files;
+        fileInput.dispatchEvent(new Event('change'));
       }
     });
 
-    // SUBMIT PENGAJUAN DENGAN VALIDASI H-3 & CEK BENTROK
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+        alert('Hanya dokumen berformat PDF yang diperbolehkan.');
+        fileInput.value = '';
+        document.getElementById('file-chosen-text').textContent = 'Klik atau tarik file proposal PDF ke sini';
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        alert('Ukuran file melebihi batas maksimal 5 MB.');
+        fileInput.value = '';
+        document.getElementById('file-chosen-text').textContent = 'Klik atau tarik file proposal PDF ke sini';
+        return;
+      }
+      document.getElementById('file-chosen-text').textContent = `File terpilih: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+    });
+
     formAjukan.addEventListener('submit', async (e) => {
       e.preventDefault();
       conflictAlert.classList.remove('active');
@@ -1547,106 +1848,123 @@
         const facilityId = document.getElementById('in-facility-id').value;
         const startTimeStr = document.getElementById('in-start-time').value;
         const endTimeStr = document.getElementById('in-end-time').value;
+        const file = fileInput.files[0];
+
+        if (!facilityId) {
+          throw new Error('Silakan pilih fasilitas / ruangan kampus terlebih dahulu.');
+        }
 
         const startTime = new Date(startTimeStr);
         const endTime = new Date(endTimeStr);
         const now = new Date();
 
-        // Validasi 1: End time harus setelah start time
+        if (isNaN(startTime.getTime()) || isNaN(endTime.getTime())) {
+          throw new Error('Tanggal dan waktu pelaksanaan wajib diisi dengan lengkap.');
+        }
+
+        // Validasi 1: Waktu selesai harus setelah waktu mulai
         if (endTime <= startTime) {
-          conflictMsg.textContent = 'Waktu selesai harus lebih lambat daripada waktu mulai kegiatan.';
-          conflictAlert.classList.add('active');
-          return;
+          throw new Error('Waktu selesai harus lebih lambat daripada waktu mulai kegiatan.');
         }
 
-        // Validasi 2: H-3 (minimal 3 hari dari sekarang)
-        const diffDays = (startTime - now) / (1000 * 60 * 60 * 24);
-        if (diffDays < 2.9) {
-          conflictMsg.textContent = 'Sesuai SOP SIM-FAS UIN Walisongo, pengajuan ruangan wajib diajukan minimal H-3 sebelum pelaksanaan.';
-          conflictAlert.classList.add('active');
-          return;
+        // Validasi 2: H-3 (berdasarkan selisih hari kalender minimal 3 hari)
+        const startDay = new Date(startTime.getFullYear(), startTime.getMonth(), startTime.getDate());
+        const todayDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const diffCalendarDays = (startDay - todayDay) / (1000 * 60 * 60 * 24);
+        if (diffCalendarDays < 3) {
+          throw new Error('Sesuai SOP SIM-FAS UIN Walisongo, pengajuan ruangan wajib diajukan minimal H-3 sebelum tanggal pelaksanaan.');
         }
 
-        // Validasi 3: Cek Bentrok Jadwal secara real-time di Database
-        const { data: existingBookings, error: checkErr } = await supabase
+        // Validasi 3: Proposal PDF wajib ada & maks 5 MB
+        if (!file) {
+          throw new Error('Silakan unggah dokumen proposal / surat permohonan resmi berformat PDF (maks. 5 MB).');
+        }
+        if (file.size > 5 * 1024 * 1024) {
+          throw new Error('Ukuran file proposal melebihi batas maksimal 5 MB.');
+        }
+
+        // Validasi 4: Cek bentrok jadwal di Database (interval overlap: existing.start < new.end AND existing.end > new.start)
+        const { data: existingBookings } = await supabase
           .from('bookings')
           .select('id, activity_name, start_time, end_time')
           .eq('facility_id', facilityId)
           .in('status', ['disetujui', 'menunggu_verifikasi'])
-          .lte('start_time', endTime.toISOString())
-          .gte('end_time', startTime.toISOString());
+          .lt('start_time', endTime.toISOString())
+          .gt('end_time', startTime.toISOString());
 
         if (existingBookings && existingBookings.length > 0) {
           const bnt = existingBookings[0];
-          conflictMsg.textContent = `BENTROK JADWAL: Ruangan ini sudah dibooking untuk kegiatan "${bnt.activity_name}" pada rentang jam tersebut. Silakan pilih ruangan atau jam lain.`;
-          conflictAlert.classList.add('active');
-          return;
+          throw new Error(`BENTROK JADWAL: Ruangan ini sudah dibooking untuk kegiatan "${bnt.activity_name}" pada rentang jam tersebut. Silakan pilih ruangan atau jam lain.`);
         }
 
         // Upload Proposal ke Bucket 'dokumen-pengajuan'
-        let uploadedUrl = null;
-        const file = fileInput.files[0];
-        if (file) {
-          const fileExt = file.name.split('.').pop();
-          const fileName = `${currentProfile.id}/${Date.now()}_proposal.${fileExt}`;
-          
-          const { data: uploadData, error: uploadErr } = await supabase
-            .storage
-            .from('dokumen-pengajuan')
-            .upload(fileName, file, { upsert: true });
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+        const fileName = `${currentProfile.id}/${Date.now()}_${safeName}`;
+        const { data: uploadData, error: uploadErr } = await supabase
+          .storage
+          .from('dokumen-pengajuan')
+          .upload(fileName, file, { upsert: true, contentType: 'application/pdf' });
 
-          if (!uploadErr && uploadData) {
-            const { data: publicUrlData } = supabase
-              .storage
-              .from('dokumen-pengajuan')
-              .getPublicUrl(fileName);
-            uploadedUrl = publicUrlData ? publicUrlData.publicUrl : null;
-          }
+        if (uploadErr || !uploadData) {
+          throw new Error('Gagal mengunggah berkas PDF proposal: ' + (uploadErr ? uploadErr.message : 'Pastikan bucket dokumen-pengajuan sudah aktif di Supabase.'));
         }
 
-        // Simpan Record Pengajuan ke Supabase
+        const { data: publicUrlData } = supabase
+          .storage
+          .from('dokumen-pengajuan')
+          .getPublicUrl(fileName);
+        const uploadedUrl = publicUrlData ? publicUrlData.publicUrl : null;
+
+        const extraRaw = document.getElementById('in-extra').value.trim();
+        const extraArr = extraRaw
+          ? extraRaw.split(',').map(s => s.trim()).filter(Boolean)
+          : [];
+
         const newBooking = {
           user_id: currentProfile.id,
           facility_id: facilityId,
-          activity_name: document.getElementById('in-activity-name').value,
-          organization: document.getElementById('in-organization').value,
-          pic_name: document.getElementById('in-pic-name').value,
+          activity_name: document.getElementById('in-activity-name').value.trim(),
+          organization: document.getElementById('in-organization').value.trim(),
+          pic_name: document.getElementById('in-pic-name').value.trim(),
           start_time: startTime.toISOString(),
           end_time: endTime.toISOString(),
           attendees: parseInt(document.getElementById('in-attendees').value, 10) || 1,
-          extra_facilities: document.getElementById('in-extra').value ? [document.getElementById('in-extra').value] : [],
+          extra_facilities: extraArr,
           proposal_url: uploadedUrl,
           status: 'menunggu_verifikasi',
           epass_token: 'PASS-' + Math.random().toString(36).substring(2, 9).toUpperCase()
         };
 
-        const { data: insertData, error: insertErr } = await supabase
+        const { data: insertedBooking, error: insertErr } = await supabase
           .from('bookings')
           .insert([newBooking])
-          .select();
+          .select()
+          .single();
 
         if (insertErr) {
+          if (insertErr.message && insertErr.message.includes('BOOKING_CONFLICT')) {
+            throw new Error('BENTROK JADWAL: Ruangan ini sudah memiliki pengajuan pada jam yang dipilih. Silakan pilih jadwal atau ruangan lain.');
+          }
           throw insertErr;
         }
 
-        // Buat Notifikasi Konfirmasi
+        // Buat Notifikasi Konfirmasi ke User
         await supabase.from('notifications').insert([{
           user_id: currentProfile.id,
+          booking_id: insertedBooking ? insertedBooking.id : null,
           type: 'info_sarpas',
           title: 'Pengajuan Berhasil Dikirim',
-          body: `Permohonan untuk kegiatan "${newBooking.activity_name}" telah kami terima dan diteruskan ke Biro Sarpras.`
+          body: `Permohonan untuk kegiatan "${newBooking.activity_name}" telah kami terima (${insertedBooking?.ticket_id || ''}) dan diteruskan ke Biro Sarpras.`
         }]);
 
-        // Berhasil!
-        modalAjukan.classList.remove('active');
-        await loadBookings();
-        await loadNotifications();
+        closeModal(modalAjukan);
+        await Promise.all([loadBookings(), loadNotifications()]);
         alert('Pengajuan peminjaman ruangan berhasil dikirim! Anda dapat memantau statusnya di Pengajuan Aktif.');
-
       } catch (err) {
-        console.error('Error saat submit:', err);
-        conflictMsg.textContent = 'Terjadi kesalahan sistem: ' + (err.message || err);
+        console.error('[SIM-FAS] Error saat submit:', err);
+        conflictMsg.textContent = err.message || 'Terjadi kesalahan saat mengirim pengajuan.';
         conflictAlert.classList.add('active');
+        modalAjukan.querySelector('.modal-body').scrollTop = 0;
       } finally {
         submitBtn.disabled = false;
         submitBtn.innerHTML = '<i data-lucide="send"></i><span>Kirim Pengajuan</span>';
@@ -1657,116 +1975,264 @@
     // ── 11. Modal E-Pass QR Code (QRCode.js) ──────────────────────
     const modalEpass = document.getElementById('modal-epass');
     const qrcodeCanvas = document.getElementById('epass-qrcode-canvas');
-    let qrInstance = null;
+    let activeEpassBooking = null;
 
     function openModalEpass(bookingId) {
       const booking = bookingsList.find(b => b.id === bookingId);
       if (!booking) return;
+      activeEpassBooking = booking;
 
-      document.getElementById('epass-modal-ticket').textContent = booking.ticket_id || 'REQ-UIN';
+      const facName = booking.facilities ? booking.facilities.name : 'Ruangan Kampus';
+      document.getElementById('epass-modal-ticket').textContent = booking.ticket_id || '-';
       document.getElementById('epass-modal-activity').textContent = booking.activity_name;
-      document.getElementById('epass-modal-room').textContent = booking.facilities ? booking.facilities.name : 'Ruangan Kampus';
+      document.getElementById('epass-modal-room').textContent = facName;
+      document.getElementById('epass-modal-schedule').textContent =
+        `${formatTanggal(booking.start_time)} · ${formatJam(booking.start_time)} - ${formatJam(booking.end_time)}`;
 
-      // Hasilkan QR Code via QRCode.js
       qrcodeCanvas.innerHTML = '';
       const qrData = JSON.stringify({
         ticket: booking.ticket_id,
+        permit: booking.permit_number || null,
         activity: booking.activity_name,
-        room: booking.facilities ? booking.facilities.name : '',
-        time: booking.start_time,
+        room: facName,
+        start: booking.start_time,
+        end: booking.end_time,
+        pic: booking.pic_name || currentProfile.full_name,
         token: booking.epass_token,
         uin_auth: 'VERIFIED_SARPRAS_UIN_WALISONGO'
       });
 
-      qrInstance = new QRCode(qrcodeCanvas, {
+      new QRCode(qrcodeCanvas, {
         text: qrData,
         width: 190,
         height: 190,
-        colorDark: "#0F172A",
-        colorLight: "#FFFFFF",
+        colorDark: '#0F172A',
+        colorLight: '#FFFFFF',
         correctLevel: QRCode.CorrectLevel.H
       });
 
-      modalEpass.classList.add('active');
-      refreshIcons();
+      openModal(modalEpass);
     }
 
-    document.getElementById('close-modal-epass').addEventListener('click', () => modalEpass.classList.remove('active'));
+    document.getElementById('close-modal-epass').addEventListener('click', () => closeModal(modalEpass));
 
-    // ── 12. Modal Surat Izin Resmi & Download PDF (html2pdf.js) ────
+    document.getElementById('btn-download-epass-card').addEventListener('click', () => {
+      const cardEl = document.getElementById('epass-printable-card');
+      const ticketLabel = activeEpassBooking ? (activeEpassBooking.ticket_id || 'EPASS').replace('#', '') : 'EPASS';
+      const opt = {
+        margin: [10, 10, 10, 10],
+        filename: `E-Pass_${ticketLabel}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+        jsPDF: { unit: 'mm', format: 'a5', orientation: 'portrait' }
+      };
+      html2pdf().set(opt).from(cardEl).save();
+    });
+
+    // ── 12. Modal Surat Izin Resmi (100% Dinamis) & Download PDF ──
     const modalSurat = document.getElementById('modal-surat');
+    let activeSuratBooking = null;
 
     function openModalSurat(bookingId) {
       const booking = bookingsList.find(b => b.id === bookingId);
       if (!booking) return;
+      activeSuratBooking = booking;
 
-      const facName = booking.facilities ? booking.facilities.name : 'Ruang Kampus';
+      const facName = booking.facilities ? booking.facilities.name : 'Ruangan Kampus';
+      const facLoc = booking.facilities && booking.facilities.location ? `, ${booking.facilities.location}` : '';
       const jadwalStr = `${formatTanggal(booking.start_time)}, Pukul ${formatJam(booking.start_time)} - ${formatJam(booking.end_time)}`;
 
-      document.getElementById('surat-no-surat').textContent = `Nomor: B-${(booking.ticket_id || '1042').replace('#REQ-', '')}/Un.10.3/R.3/KS.01/10/2026`;
+      const refDate = new Date(booking.reviewed_at || booking.created_at);
+      const bln = String(refDate.getMonth() + 1).padStart(2, '0');
+      const thn = refDate.getFullYear();
+      const ticketSuffix = (booking.ticket_id || '0001').replace('#REQ-', '');
+      const nomorSurat = booking.permit_number || `B-${ticketSuffix}/Un.10.3/R.3/KS.01/${bln}/${thn}`;
+
+      const extraText = Array.isArray(booking.extra_facilities) && booking.extra_facilities.length > 0
+        ? booking.extra_facilities.join(', ')
+        : 'Sesuai standar fasilitas ruangan';
+
+      document.getElementById('surat-no-surat').textContent = `Nomor: ${nomorSurat}`;
       document.getElementById('surat-val-pemohon').textContent = `: ${booking.organization || currentProfile.organisasi || currentProfile.full_name}`;
-      document.getElementById('surat-val-pic').textContent = `: ${booking.pic_name || currentProfile.full_name} (NIM: ${currentProfile.nim_nip || '-'})`;
+      document.getElementById('surat-val-pic').textContent = `: ${booking.pic_name || currentProfile.full_name} (NIM/NIP: ${currentProfile.nim_nip || '-'})`;
       document.getElementById('surat-val-kegiatan').textContent = `: ${booking.activity_name}`;
-      document.getElementById('surat-val-ruangan').textContent = `: ${facName}`;
+      document.getElementById('surat-val-ruangan').textContent = `: ${facName}${facLoc}`;
       document.getElementById('surat-val-jadwal').textContent = `: ${jadwalStr}`;
-      document.getElementById('surat-val-peserta').textContent = `: ${booking.attendees} Orang`;
+      document.getElementById('surat-val-peserta').textContent = `: ${booking.attendees || 0} Orang`;
+      document.getElementById('surat-val-sarana').textContent = `: ${extraText}`;
       document.getElementById('surat-val-tiket').textContent = `: ${booking.ticket_id || '-'}`;
       document.getElementById('surat-tgl-terbit').textContent = formatTanggal(booking.reviewed_at || booking.created_at);
+      document.getElementById('surat-tte-hash').textContent = booking.epass_token || booking.ticket_id || 'TTE-UIN-WS';
 
-      // QR Tanda Tangan Digital pada Surat
       const suratQrContainer = document.getElementById('surat-qr-code');
       suratQrContainer.innerHTML = '';
       new QRCode(suratQrContainer, {
-        text: `TTE-UIN-WALISONGO:${booking.ticket_id}:VERIFIED:KABAG-SARPRAS`,
+        text: `TTE-UIN-WALISONGO|${nomorSurat}|${booking.ticket_id}|${booking.epass_token || ''}|${booking.activity_name}`,
         width: 76,
         height: 76,
-        colorDark: "#000000",
-        colorLight: "#FFFFFF",
+        colorDark: '#000000',
+        colorLight: '#FFFFFF',
         correctLevel: QRCode.CorrectLevel.M
       });
 
-      modalSurat.classList.add('active');
-      refreshIcons();
+      openModal(modalSurat);
     }
 
-    document.getElementById('close-modal-surat').addEventListener('click', () => modalSurat.classList.remove('active'));
+    document.getElementById('close-modal-surat').addEventListener('click', () => closeModal(modalSurat));
 
-    // Cetak Surat
     document.getElementById('btn-print-surat').addEventListener('click', () => {
       window.print();
     });
 
-    // Unduh Surat Izin PDF via html2pdf.js
     document.getElementById('btn-download-pdf-surat').addEventListener('click', () => {
       const element = document.getElementById('surat-dokumen-cetak');
+      const ticketClean = activeSuratBooking && activeSuratBooking.ticket_id
+        ? activeSuratBooking.ticket_id.replace('#', '')
+        : Date.now();
       const opt = {
-        margin:       [10, 10, 10, 10],
-        filename:     `Surat_Izin_SIMFAS_${Date.now()}.pdf`,
-        image:        { type: 'jpeg', quality: 0.98 },
-        html2canvas:  { scale: 2 },
-        jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        margin: [10, 10, 10, 10],
+        filename: `Surat_Izin_SIMFAS_${ticketClean}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
       };
       html2pdf().set(opt).from(element).save();
     });
 
-    // ── 13. Ekspor Data ke Excel & CSV (SheetJS) ───────────────────
-    function exportBookingsToExcel(filename) {
-      if (bookingsList.length === 0) {
+    // ── 13. Modal Detail Pengajuan ────────────────────────────────
+    const modalDetail = document.getElementById('modal-detail-pengajuan');
+
+    function openModalDetail(bookingId) {
+      const item = bookingsList.find(b => b.id === bookingId);
+      if (!item) return;
+
+      const meta = getCardMeta(item.status);
+      const facName = item.facilities ? `${item.facilities.name} (${item.facilities.campus || ''})` : 'Ruangan Kampus';
+      const extraText = Array.isArray(item.extra_facilities) && item.extra_facilities.length > 0
+        ? item.extra_facilities.join(', ')
+        : '-';
+
+      document.getElementById('det-ticket').textContent = `Tiket: ${item.ticket_id || '-'}`;
+      const badge = document.getElementById('det-status-badge');
+      badge.className = `status-badge ${meta.badgeClass}`;
+      badge.innerHTML = `<span class="status-badge-dot"></span><span>${meta.text}</span>`;
+
+      document.getElementById('det-created-at').textContent = `Diajukan: ${formatTanggal(item.created_at)}`;
+      document.getElementById('det-activity').textContent = item.activity_name;
+      document.getElementById('det-facility').textContent = facName;
+      document.getElementById('det-org').textContent = item.organization || '-';
+      document.getElementById('det-pic').textContent = item.pic_name || '-';
+      document.getElementById('det-attendees').textContent = `${item.attendees || 0} Orang`;
+      document.getElementById('det-schedule').textContent = `${formatTanggal(item.start_time)} (${formatJam(item.start_time)} - ${formatJam(item.end_time)})`;
+      document.getElementById('det-extra').textContent = extraText;
+
+      const noteWrap = document.getElementById('det-note-wrap');
+      const noteMsg = item.rejection_reason || item.admin_note;
+      if (noteMsg) {
+        noteWrap.style.display = 'flex';
+        document.getElementById('det-note-text').textContent = noteMsg;
+      } else {
+        noteWrap.style.display = 'none';
+      }
+
+      const propWrap = document.getElementById('det-proposal-wrap');
+      const propLink = document.getElementById('det-proposal-link');
+      if (item.proposal_url) {
+        propWrap.style.display = 'flex';
+        propLink.href = item.proposal_url;
+      } else {
+        propWrap.style.display = 'none';
+      }
+
+      const footer = document.getElementById('det-footer-actions');
+      let footerHtml = `<button type="button" class="btn-outline-action" id="btn-close-detail-dyn">Tutup</button>`;
+      if (item.status === 'menunggu_verifikasi') {
+        footerHtml = `
+          <button type="button" class="btn-outline-action" id="btn-cancel-booking-dyn" style="color: #DC2626; border-color: #FECACA; background: #FEF2F2;">
+            <i data-lucide="x-circle"></i>
+            <span>Batalkan Pengajuan</span>
+          </button>
+          ${footerHtml}
+        `;
+      } else if (item.status === 'disetujui') {
+        footerHtml = `
+          <button type="button" class="btn-card-detail" id="btn-det-epass">
+            <i data-lucide="qr-code"></i><span>E-Pass QR</span>
+          </button>
+          <button type="button" class="btn-primary-action" id="btn-det-surat">
+            <i data-lucide="file-text"></i><span>Lihat Surat Izin</span>
+          </button>
+          ${footerHtml}
+        `;
+      } else if (item.status === 'ditolak') {
+        footerHtml = `
+          <button type="button" class="btn-primary-action" id="btn-det-resubmit" style="background: #0F172A;">
+            <i data-lucide="rotate-ccw"></i><span>Ajukan Ulang</span>
+          </button>
+          ${footerHtml}
+        `;
+      }
+      footer.innerHTML = footerHtml;
+
+      document.getElementById('btn-close-detail-dyn').onclick = () => closeModal(modalDetail);
+      const cancelBtn = document.getElementById('btn-cancel-booking-dyn');
+      if (cancelBtn) {
+        cancelBtn.onclick = async () => {
+          if (!confirm(`Batalkan pengajuan "${item.activity_name}"?`)) return;
+          const { error } = await supabase
+            .from('bookings')
+            .update({ status: 'dibatalkan' })
+            .eq('id', item.id)
+            .eq('user_id', currentProfile.id);
+          if (error) {
+            alert('Gagal membatalkan pengajuan: ' + error.message);
+            return;
+          }
+          closeModal(modalDetail);
+          await loadBookings();
+        };
+      }
+      const detEpass = document.getElementById('btn-det-epass');
+      if (detEpass) detEpass.onclick = () => { closeModal(modalDetail); openModalEpass(item.id); };
+      const detSurat = document.getElementById('btn-det-surat');
+      if (detSurat) detSurat.onclick = () => { closeModal(modalDetail); openModalSurat(item.id); };
+      const detResub = document.getElementById('btn-det-resubmit');
+      if (detResub) detResub.onclick = () => {
+        closeModal(modalDetail);
+        openModalAjukan({
+          activity_name: item.activity_name,
+          facility_id: item.facility_id,
+          organization: item.organization,
+          pic_name: item.pic_name,
+          attendees: item.attendees,
+          extra: Array.isArray(item.extra_facilities) ? item.extra_facilities.join(', ') : ''
+        });
+      };
+
+      openModal(modalDetail);
+    }
+
+    document.getElementById('close-modal-detail').addEventListener('click', () => closeModal(modalDetail));
+
+    // ── 14. Ekspor Data ke Excel (.xlsx) via SheetJS ──────────────
+    function exportBookingsToExcel(list, filename) {
+      if (!list || list.length === 0) {
         alert('Tidak ada data pengajuan untuk diekspor.');
         return;
       }
 
-      const rows = bookingsList.map((b, idx) => ({
+      const rows = list.map((b, idx) => ({
         'No': idx + 1,
         'Nomor Tiket': b.ticket_id || '-',
+        'Nomor Surat Izin': b.permit_number || '-',
         'Nama Kegiatan': b.activity_name,
         'Organisasi': b.organization || '-',
         'Penanggung Jawab': b.pic_name || '-',
         'Ruangan / Gedung': b.facilities ? b.facilities.name : '-',
         'Kampus': b.facilities ? b.facilities.campus : '-',
-        'Waktu Mulai': b.start_time,
-        'Waktu Selesai': b.end_time,
-        'Estimasi Peserta': b.attendees,
+        'Waktu Mulai': formatTanggal(b.start_time) + ' ' + formatJam(b.start_time),
+        'Waktu Selesai': formatTanggal(b.end_time) + ' ' + formatJam(b.end_time),
+        'Estimasi Peserta': b.attendees || 0,
         'Status': b.status
       }));
 
@@ -1776,52 +2242,93 @@
       XLSX.writeFile(wb, `${filename}_${Date.now()}.xlsx`);
     }
 
-    document.getElementById('btn-ekspor-dashboard').addEventListener('click', () => exportBookingsToExcel('Rekap_SIMFAS_Dashboard'));
-    document.getElementById('btn-ekspor-aktif').addEventListener('click', () => exportBookingsToExcel('Rekap_Pengajuan_Aktif'));
-    document.getElementById('btn-ekspor-riwayat').addEventListener('click', () => exportBookingsToExcel('Arsip_Peminjaman_Fasilitas'));
+    document.getElementById('btn-ekspor-dashboard').addEventListener('click', () =>
+      exportBookingsToExcel(getFilteredDashboardBookings(), 'Rekap_SIMFAS_Dashboard')
+    );
+    document.getElementById('btn-ekspor-aktif').addEventListener('click', () =>
+      exportBookingsToExcel(bookingsList.filter(b => b.status === 'menunggu_verifikasi' || b.status === 'disetujui'), 'Rekap_Pengajuan_Aktif')
+    );
+    document.getElementById('btn-ekspor-riwayat').addEventListener('click', () =>
+      exportBookingsToExcel(getFilteredRiwayatBookings(), 'Arsip_Peminjaman_Fasilitas')
+    );
 
-    // ── 14. Event Listener Tombol Kartu Dinamis ───────────────────
+    // ── 15. Event Listener Kartu Dinamis ──────────────────────────
     function attachCardEventListeners() {
-      // Buka E-Pass
       document.querySelectorAll('.btn-open-epass').forEach(btn => {
         btn.onclick = () => openModalEpass(btn.dataset.id);
       });
 
-      // Buka Surat Izin PDF
       document.querySelectorAll('.btn-open-surat').forEach(btn => {
         btn.onclick = () => openModalSurat(btn.dataset.id);
       });
 
-      // Ajukan Ulang
+      document.querySelectorAll('.btn-view-detail').forEach(btn => {
+        btn.onclick = () => openModalDetail(btn.dataset.id);
+      });
+
       document.querySelectorAll('.btn-ajukan-ulang').forEach(btn => {
         btn.onclick = () => {
           const booking = bookingsList.find(b => b.id === btn.dataset.id);
           if (booking) {
             openModalAjukan({
-              activity_name: booking.activity_name + ' (Jadwal Baru)',
-              facility_id: booking.facility_id
+              activity_name: booking.activity_name,
+              facility_id: booking.facility_id,
+              organization: booking.organization,
+              pic_name: booking.pic_name,
+              attendees: booking.attendees,
+              extra: Array.isArray(booking.extra_facilities) ? booking.extra_facilities.join(', ') : ''
             });
           }
         };
       });
     }
 
-    // ── 15. Tab Filtering & Search ────────────────────────────────
+    // ── 16. Filter Tabs & Search Listeners (Semua Halaman) ─────────
     document.querySelectorAll('#filter-tabs-dashboard .filter-tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#filter-tabs-dashboard .filter-tab-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        activeFilter = btn.dataset.filter;
+        dashFilter = btn.dataset.filter;
+        dashPage = 1;
         renderDashboardList();
       });
     });
 
     document.getElementById('search-dashboard').addEventListener('input', (e) => {
-      searchQuery = e.target.value;
+      dashSearch = e.target.value;
+      dashPage = 1;
       renderDashboardList();
     });
 
-    // ── 16. Navigasi Sidebar View Switcher ─────────────────────────
+    document.querySelectorAll('#filter-tabs-aktif .filter-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#filter-tabs-aktif .filter-tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        aktifFilter = btn.dataset.filter;
+        renderPengajuanAktifList();
+      });
+    });
+
+    document.getElementById('search-aktif').addEventListener('input', (e) => {
+      aktifSearch = e.target.value;
+      renderPengajuanAktifList();
+    });
+
+    document.querySelectorAll('#filter-tabs-riwayat .filter-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#filter-tabs-riwayat .filter-tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        riwayatFilter = btn.dataset.filter;
+        renderRiwayatList();
+      });
+    });
+
+    document.getElementById('search-riwayat').addEventListener('input', (e) => {
+      riwayatSearch = e.target.value;
+      renderRiwayatList();
+    });
+
+    // ── 17. Navigasi Sidebar & Modal SOP ──────────────────────────
     const navItems = document.querySelectorAll('.nav-item[data-view]');
     const viewSections = document.querySelectorAll('.view-section');
 
@@ -1832,6 +2339,7 @@
       viewSections.forEach(sec => {
         sec.classList.toggle('active', sec.id === `view-${viewName}`);
       });
+      if (viewName === 'jadwal') renderCalendar();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       refreshIcons();
     }
@@ -1842,6 +2350,17 @@
 
     document.getElementById('topbar-notif-btn').addEventListener('click', () => switchView('notifikasi'));
     document.getElementById('user-profile-btn').addEventListener('click', () => switchView('pengaturan'));
+
+    const modalSop = document.getElementById('modal-sop');
+    document.getElementById('btn-sop').addEventListener('click', () => openModal(modalSop));
+    document.getElementById('close-modal-sop').addEventListener('click', () => closeModal(modalSop));
+    document.getElementById('btn-ok-sop').addEventListener('click', () => closeModal(modalSop));
+    document.querySelectorAll('.js-open-sop').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        openModal(modalSop);
+      });
+    });
 
     // Logout Handler
     document.getElementById('btn-logout').addEventListener('click', async () => {
@@ -1856,6 +2375,11 @@
       const fullName = document.getElementById('set-full-name').value.trim();
       const phone = document.getElementById('set-phone').value.trim();
       const organisasi = document.getElementById('set-organisasi').value.trim();
+
+      if (!fullName) {
+        alert('Nama lengkap tidak boleh kosong.');
+        return;
+      }
 
       const { error } = await supabase
         .from('profiles')

@@ -111,6 +111,7 @@ create table if not exists bookings (
   status              booking_status not null default 'menunggu_verifikasi',
   admin_note          text,                     -- catatan internal admin
   rejection_reason    text,                     -- alasan penolakan untuk user
+  permit_number       text,                     -- nomor surat izin resmi saat disetujui
   epass_token         text,                     -- token unik E-Pass
   epass_qr_data       text,                     -- data string untuk QR code
   reviewed_by         uuid references profiles(id),
@@ -121,6 +122,9 @@ create table if not exists bookings (
 );
 
 comment on table bookings is 'Pengajuan peminjaman fasilitas oleh user';
+
+-- Pastikan kolom permit_number tersedia jika tabel sudah dibuat sebelumnya
+alter table bookings add column if not exists permit_number text;
 
 -- ─── Table: notifications ─────────────────────────────────────
 create table if not exists notifications (
@@ -309,6 +313,20 @@ create trigger bookings_updated_at
 -- Kebijakan liberal untuk demo — perketat di production
 -- ═══════════════════════════════════════════════════════════════
 
+-- Helper function anti-rekursi untuk cek role admin
+create or replace function is_admin()
+returns boolean
+language sql
+security definer
+stable
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.profiles
+    where id = auth.uid() and role = 'admin'
+  );
+$$;
+
 alter table profiles          enable row level security;
 alter table facilities        enable row level security;
 alter table bookings          enable row level security;
@@ -317,123 +335,96 @@ alter table maintenance_logs  enable row level security;
 alter table admin_invitations enable row level security;
 
 -- ── profiles ──────────────────────────────────────────────────
--- User hanya bisa baca/ubah profilnya sendiri
+drop policy if exists "profiles: user manage own" on profiles;
 create policy "profiles: user manage own"
   on profiles for all
   using (auth.uid() = id)
   with check (auth.uid() = id);
 
--- Admin bisa baca semua profil (untuk daftar user, verifikasi, dll)
+drop policy if exists "profiles: admin read all" on profiles;
 create policy "profiles: admin read all"
   on profiles for select
-  using (
-    exists (
-      select 1 from profiles p
-      where p.id = auth.uid() and p.role = 'admin'
-    )
-  );
+  using (is_admin());
 
 -- ── facilities ────────────────────────────────────────────────
--- Semua user terautentikasi bisa baca fasilitas
+drop policy if exists "facilities: authenticated read" on facilities;
 create policy "facilities: authenticated read"
   on facilities for select
   using (auth.role() = 'authenticated');
 
--- Hanya admin yang bisa insert/update/delete
+drop policy if exists "facilities: admin write" on facilities;
 create policy "facilities: admin write"
   on facilities for all
-  using (
-    exists (
-      select 1 from profiles p
-      where p.id = auth.uid() and p.role = 'admin'
-    )
-  );
+  using (is_admin())
+  with check (is_admin());
 
 -- ── bookings ──────────────────────────────────────────────────
--- User bisa baca booking milik sendiri
+drop policy if exists "bookings: user read own" on bookings;
 create policy "bookings: user read own"
   on bookings for select
   using (auth.uid() = user_id);
 
--- User bisa insert booking baru (dengan user_id = uid sendiri)
+drop policy if exists "bookings: user insert" on bookings;
 create policy "bookings: user insert"
   on bookings for insert
   with check (auth.uid() = user_id);
 
--- User bisa update booking milik sendiri (misal upload bukti selesai)
+drop policy if exists "bookings: user update own" on bookings;
 create policy "bookings: user update own"
   on bookings for update
   using (auth.uid() = user_id)
   with check (auth.uid() = user_id);
 
--- Admin bisa baca semua booking
+drop policy if exists "bookings: admin read all" on bookings;
 create policy "bookings: admin read all"
   on bookings for select
-  using (
-    exists (
-      select 1 from profiles p
-      where p.id = auth.uid() and p.role = 'admin'
-    )
-  );
+  using (is_admin());
 
--- Admin bisa update booking (approve/tolak, tambah catatan)
+drop policy if exists "bookings: admin update" on bookings;
 create policy "bookings: admin update"
   on bookings for update
-  using (
-    exists (
-      select 1 from profiles p
-      where p.id = auth.uid() and p.role = 'admin'
-    )
-  );
+  using (is_admin());
 
 -- ── notifications ─────────────────────────────────────────────
--- User hanya bisa baca notifikasi milik sendiri
+drop policy if exists "notifications: user read own" on notifications;
 create policy "notifications: user read own"
   on notifications for select
   using (auth.uid() = user_id);
 
--- User bisa update (mark as read)
+drop policy if exists "notifications: user insert own" on notifications;
+create policy "notifications: user insert own"
+  on notifications for insert
+  with check (auth.uid() = user_id);
+
+drop policy if exists "notifications: user update own" on notifications;
 create policy "notifications: user update own"
   on notifications for update
   using (auth.uid() = user_id)
   with check (auth.uid() = user_id);
 
--- Admin bisa insert notifikasi (sistem kirim ke user)
+drop policy if exists "notifications: admin insert" on notifications;
 create policy "notifications: admin insert"
   on notifications for insert
-  with check (
-    exists (
-      select 1 from profiles p
-      where p.id = auth.uid() and p.role = 'admin'
-    )
-  );
+  with check (is_admin());
 
 -- ── maintenance_logs ──────────────────────────────────────────
--- Hanya admin yang bisa CRUD log pemeliharaan
+drop policy if exists "maintenance: admin full" on maintenance_logs;
 create policy "maintenance: admin full"
   on maintenance_logs for all
-  using (
-    exists (
-      select 1 from profiles p
-      where p.id = auth.uid() and p.role = 'admin'
-    )
-  );
+  using (is_admin())
+  with check (is_admin());
 
 -- ── admin_invitations ─────────────────────────────────────────
--- Siapa pun (termasuk unauthenticated) bisa baca kode untuk verifikasi saat daftar
+drop policy if exists "invitations: public read" on admin_invitations;
 create policy "invitations: public read"
   on admin_invitations for select
   using (true);
 
--- Hanya admin yang bisa insert/update/delete kode undangan
+drop policy if exists "invitations: admin write" on admin_invitations;
 create policy "invitations: admin write"
   on admin_invitations for all
-  using (
-    exists (
-      select 1 from profiles p
-      where p.id = auth.uid() and p.role = 'admin'
-    )
-  );
+  using (is_admin())
+  with check (is_admin());
 
 -- ═══════════════════════════════════════════════════════════════
 -- STORAGE BUCKETS
@@ -463,13 +454,27 @@ values (
 on conflict (id) do nothing;
 
 -- Storage RLS: dokumen-pengajuan & proposals
+drop policy if exists "dokumen-pengajuan: public/user upload" on storage.objects;
 create policy "dokumen-pengajuan: public/user upload"
   on storage.objects for insert
-  with check (bucket_id in ('dokumen-pengajuan', 'proposals'));
+  with check (
+    bucket_id in ('dokumen-pengajuan', 'proposals')
+    and auth.role() = 'authenticated'
+  );
 
+drop policy if exists "dokumen-pengajuan: user update own" on storage.objects;
+create policy "dokumen-pengajuan: user update own"
+  on storage.objects for update
+  using (
+    bucket_id in ('dokumen-pengajuan', 'proposals')
+    and auth.uid()::text = (storage.foldername(name))[1]
+  );
+
+drop policy if exists "dokumen-pengajuan: public read" on storage.objects;
 create policy "dokumen-pengajuan: public read"
   on storage.objects for select
   using (bucket_id in ('dokumen-pengajuan', 'proposals'));
+
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values (
   'facility-photos',
@@ -503,6 +508,7 @@ values (
 on conflict (id) do nothing;
 
 -- Storage RLS: proposals
+drop policy if exists "proposals: user upload own" on storage.objects;
 create policy "proposals: user upload own"
   on storage.objects for insert
   with check (
@@ -510,46 +516,46 @@ create policy "proposals: user upload own"
     and auth.uid()::text = (storage.foldername(name))[1]
   );
 
+drop policy if exists "proposals: user read own" on storage.objects;
 create policy "proposals: user read own"
   on storage.objects for select
   using (
     bucket_id = 'proposals'
     and (
       auth.uid()::text = (storage.foldername(name))[1]
-      or exists (
-        select 1 from profiles p where p.id = auth.uid() and p.role = 'admin'
-      )
+      or is_admin()
     )
   );
 
+drop policy if exists "proposals: admin read all" on storage.objects;
 create policy "proposals: admin read all"
   on storage.objects for select
   using (
     bucket_id = 'proposals'
-    and exists (
-      select 1 from profiles p where p.id = auth.uid() and p.role = 'admin'
-    )
+    and is_admin()
   );
 
 -- Storage RLS: facility-photos (public read, admin write)
+drop policy if exists "facility-photos: public read" on storage.objects;
 create policy "facility-photos: public read"
   on storage.objects for select
   using (bucket_id = 'facility-photos');
 
+drop policy if exists "facility-photos: admin write" on storage.objects;
 create policy "facility-photos: admin write"
   on storage.objects for insert
   with check (
     bucket_id = 'facility-photos'
-    and exists (
-      select 1 from profiles p where p.id = auth.uid() and p.role = 'admin'
-    )
+    and is_admin()
   );
 
 -- Storage RLS: avatars (public read, user write own)
+drop policy if exists "avatars: public read" on storage.objects;
 create policy "avatars: public read"
   on storage.objects for select
   using (bucket_id = 'avatars');
 
+drop policy if exists "avatars: user upload own" on storage.objects;
 create policy "avatars: user upload own"
   on storage.objects for insert
   with check (

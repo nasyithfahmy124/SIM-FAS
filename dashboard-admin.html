@@ -104,8 +104,8 @@
             <i data-lucide="shield-check"></i>
           </div>
           <div class="admin-profile-info">
-            <span class="admin-name" id="admin-profile-name">M. Syarifuddin, S.Kom.</span>
-            <span class="admin-nip" id="admin-profile-nip">NIP. 198504122011011002</span>
+            <span class="admin-name" id="admin-profile-name">Memuat...</span>
+            <span class="admin-nip" id="admin-profile-nip">Admin Biro Sarpras</span>
           </div>
         </div>
       </div>
@@ -339,16 +339,16 @@
             <div>
               <p class="admin-stat-label">Total Reservasi Masuk</p>
               <h2 class="admin-stat-value" id="rep-total">0</h2>
-              <span class="admin-stat-delta">+14.2% dari bulan lalu</span>
+              <span class="admin-stat-delta" id="rep-total-sub">Total permohonan tercatat</span>
             </div>
             <div class="stat-icon-circle primary"><i data-lucide="file-text"></i></div>
           </div>
 
           <div class="admin-stat-card">
             <div>
-              <p class="admin-stat-label">Tingkat Utilisasi Ruang</p>
-              <h2 class="admin-stat-value" id="rep-utilisasi">84.6%</h2>
-              <span class="admin-stat-delta">Kapasitas optimal</span>
+              <p class="admin-stat-label">Fasilitas Aktif Digunakan</p>
+              <h2 class="admin-stat-value" id="rep-utilisasi">0%</h2>
+              <span class="admin-stat-delta" id="rep-util-sub">Rasio ruangan terpakai</span>
             </div>
             <div class="stat-icon-circle success"><i data-lucide="pie-chart"></i></div>
           </div>
@@ -357,7 +357,7 @@
             <div>
               <p class="admin-stat-label">Pengajuan Disetujui</p>
               <h2 class="admin-stat-value" id="rep-disetujui">0</h2>
-              <span class="admin-stat-delta" id="rep-rate">100% rasio lolos</span>
+              <span class="admin-stat-delta" id="rep-rate">0% rasio lolos</span>
             </div>
             <div class="stat-icon-circle success"><i data-lucide="check-check"></i></div>
           </div>
@@ -365,8 +365,8 @@
           <div class="admin-stat-card">
             <div>
               <p class="admin-stat-label">Total Jam Terpakai</p>
-              <h2 class="admin-stat-value" id="rep-jam">482 Jam</h2>
-              <span class="admin-stat-delta">Rata-rata 3.7 jam/kegiatan</span>
+              <h2 class="admin-stat-value" id="rep-jam">0 Jam</h2>
+              <span class="admin-stat-delta" id="rep-avg-jam">Rata-rata 0 jam/kegiatan</span>
             </div>
             <div class="stat-icon-circle warning"><i data-lucide="clock"></i></div>
           </div>
@@ -374,62 +374,23 @@
 
         <!-- Tabel Rekapitulasi Ormawa / Fakultas -->
         <div class="admin-card">
-          <h2 class="content-card-title">Rekapitulasi Bulanan per Fakultas &amp; Lembaga</h2>
-          <p class="content-card-subtitle">Data agregasi riwayat permohonan, alokasi jam operasional fasilitas, dan rata-rata SLA verifikasi.</p>
+          <h2 class="content-card-title">Rekapitulasi per Lembaga &amp; Organisasi Pemohon</h2>
+          <p class="content-card-subtitle">Data agregasi riwayat permohonan dan alokasi jam operasional fasilitas langsung dari database.</p>
 
           <div class="admin-table-responsive" style="margin-top: 10px;">
             <table class="admin-data-table">
               <thead>
                 <tr>
-                  <th>Fakultas / Ormawa Pemohon</th>
+                  <th>Organisasi / Pemohon</th>
                   <th>Total Pengajuan</th>
                   <th>Fasilitas Terbanyak</th>
                   <th>Total Durasi</th>
-                  <th>Rata-Rata SLA</th>
+                  <th>Disetujui</th>
                   <th style="text-align: right;">Detail</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Fakultas Ilmu Tarbiyah dan Keguruan (FITK)</strong><br><span style="font-size:11px;color:#64748B;">DEMA FITK &amp; HMJ PAI</span></td>
-                  <td>28 Berkas</td>
-                  <td>Auditorium II Kampus 3</td>
-                  <td>96 Jam</td>
-                  <td><span class="admin-badge success">● 1.1 Hari</span></td>
-                  <td style="text-align: right;"><button class="btn-card-detail" style="padding:4px 8px;"><i data-lucide="eye"></i></button></td>
-                </tr>
-                <tr>
-                  <td><strong>Fakultas Dakwah dan Komunikasi (FDK)</strong><br><span style="font-size:11px;color:#64748B;">Biro Kemahasiswaan &amp; DEMA FDK</span></td>
-                  <td>24 Berkas</td>
-                  <td>Hall Sholeh Darat</td>
-                  <td>84 Jam</td>
-                  <td><span class="admin-badge success">● 1.2 Hari</span></td>
-                  <td style="text-align: right;"><button class="btn-card-detail" style="padding:4px 8px;"><i data-lucide="eye"></i></button></td>
-                </tr>
-                <tr>
-                  <td><strong>Fakultas Sains dan Teknologi (FST)</strong><br><span style="font-size:11px;color:#64748B;">HMJ Teknologi Informasi</span></td>
-                  <td>19 Berkas</td>
-                  <td>GSG Kampus 1</td>
-                  <td>72 Jam</td>
-                  <td><span class="admin-badge success">● 1.3 Hari</span></td>
-                  <td style="text-align: right;"><button class="btn-card-detail" style="padding:4px 8px;"><i data-lucide="eye"></i></button></td>
-                </tr>
-                <tr>
-                  <td><strong>Fakultas Ekonomi dan Bisnis Islam (FEBI)</strong><br><span style="font-size:11px;color:#64748B;">Laboratorium Perbankan Syariah</span></td>
-                  <td>18 Berkas</td>
-                  <td>Ruang Sidang Rektorat</td>
-                  <td>68 Jam</td>
-                  <td><span class="admin-badge success">● 1.0 Hari</span></td>
-                  <td style="text-align: right;"><button class="btn-card-detail" style="padding:4px 8px;"><i data-lucide="eye"></i></button></td>
-                </tr>
-                <tr>
-                  <td><strong>Unit Kegiatan Mahasiswa (UKM) Universitas</strong><br><span style="font-size:11px;color:#64748B;">UKM Teater Mimbar &amp; KSR PMI</span></td>
-                  <td>15 Berkas</td>
-                  <td>Auditorium Kampus 2</td>
-                  <td>58 Jam</td>
-                  <td><span class="admin-badge success">● 1.4 Hari</span></td>
-                  <td style="text-align: right;"><button class="btn-card-detail" style="padding:4px 8px;"><i data-lucide="eye"></i></button></td>
-                </tr>
+              <tbody id="admin-laporan-tbody">
+                <tr><td colspan="6" style="text-align: center; padding: 32px; color: #94A3B8;">Memuat data rekapitulasi...</td></tr>
               </tbody>
             </table>
           </div>
@@ -648,9 +609,9 @@
        LOGIKA CLIENT-SIDE ADMIN (Vanilla JS Module)
        ============================================================ -->
   <script type="module">
-    import { supabase, getCurrentProfile, formatTanggal, formatJam } from './js/supabase-config.js';
+    import { supabase, getCurrentProfile, formatTanggal, formatJam, escapeHtml } from './js/supabase-config.js';
 
-    // State Aplikasi Admin
+    // ── State Aplikasi Admin (100% Sinkron ke Supabase) ────────────
     let currentAdminProfile = null;
     let allBookings = [];
     let allFacilities = [];
@@ -658,72 +619,96 @@
     let currentFilterStatus = 'semua';
     let currentCampusFilter = 'semua';
 
+    // State Kalender Master
+    const todayAdminRef = new Date();
+    let adminCalYear = todayAdminRef.getFullYear();
+    let adminCalMonth = todayAdminRef.getMonth();
+
     function refreshIcons() {
       if (window.lucide) window.lucide.createIcons();
     }
 
-    // ── 1. Bootstrapping Admin ─────────────────────────────────────
+    function openAdminModal(el) {
+      el.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      refreshIcons();
+    }
+
+    function closeAdminModal(el) {
+      el.classList.remove('active');
+      if (!document.querySelector('.modal-overlay.active')) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-overlay.active').forEach(m => closeAdminModal(m));
+      }
+    });
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeAdminModal(overlay);
+      });
+    });
+
+    // ── 1. Bootstrapping Admin & Auth Guard ────────────────────────
     async function initAdminApp() {
       try {
         currentAdminProfile = await getCurrentProfile();
-        // Proteksi Auth Guard: Jika user login sebagai 'user' biasa, jangan beri akses ke dashboard admin
-        if (currentAdminProfile && currentAdminProfile.role === 'user') {
+
+        // Auth Guard: Belum login -> kembali ke halaman masuk
+        if (!currentAdminProfile) {
+          window.location.href = 'index.html';
+          return;
+        }
+
+        // Auth Guard Role: User biasa dilarang masuk dashboard admin
+        if (currentAdminProfile.role !== 'admin') {
           alert('Akses Ditolak: Halaman ini hanya untuk Administrator Biro Sarpras.');
           window.location.href = 'dashboard-user.html';
           return;
         }
 
-        if (!currentAdminProfile || currentAdminProfile.role !== 'admin') {
-          console.warn('[SIM-FAS] Belum login sesi admin, mengaktifkan mode demo Admin M. Syarifuddin');
-          currentAdminProfile = {
-            id: 'admin-demo-id',
-            full_name: 'M. Syarifuddin, S.Kom., M.Kom.',
-            nim_nip: '198504122011011002',
-            role: 'admin',
-            unit_kerja: 'Biro Administrasi Umum & Keuangan'
-          };
+        // Cek persetujuan admin
+        if (!currentAdminProfile.is_approved) {
+          alert('Akun Admin Anda masih menunggu persetujuan pengelola universitas.');
+          await supabase.auth.signOut();
+          window.location.href = 'index.html';
+          return;
         }
 
-        document.getElementById('admin-profile-name').textContent = currentAdminProfile.full_name;
-        document.getElementById('admin-profile-nip').textContent = 'NIP. ' + (currentAdminProfile.nim_nip || '198504122011011002');
+        document.getElementById('admin-profile-name').textContent = currentAdminProfile.full_name || 'Admin Sarpras';
+        document.getElementById('admin-profile-nip').textContent = currentAdminProfile.nim_nip
+          ? 'NIP. ' + currentAdminProfile.nim_nip
+          : (currentAdminProfile.unit_kerja || 'Biro Administrasi Umum');
 
-        await loadAdminFacilities();
-        await loadAdminBookings();
-        renderAdminCalendar();
-
+        await Promise.all([
+          loadAdminFacilities(),
+          loadAdminBookings()
+        ]);
       } catch (err) {
-        console.error('Error saat inisialisasi Admin:', err);
+        console.error('[SIM-FAS Admin] Error inisialisasi:', err);
       } finally {
         refreshIcons();
       }
     }
 
-    // ── 2. Muat Seluruh Fasilitas ──────────────────────────────────
+    // ── 2. Muat Seluruh Fasilitas (Supabase Only) ─────────────────
     async function loadAdminFacilities() {
-      let data = null;
-      try {
-        const res = await supabase.from('facilities').select('*').order('name');
-        data = res.data;
-      } catch (e) {
-        console.warn('Gagal ambil facilities dari Supabase:', e);
+      const tbody = document.getElementById('admin-facilities-tbody');
+      const { data, error } = await supabase.from('facilities').select('*').order('name');
+
+      if (error) {
+        console.error('[SIM-FAS Admin] Gagal memuat fasilitas:', error.message);
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 32px; color: #DC2626;">Gagal memuat data fasilitas: ${escapeHtml(error.message)}</td></tr>`;
+        return;
       }
 
-      if (!data || data.length === 0) {
-        data = [
-          { id: 'fac-1', name: 'Auditorium II Prof. Ismail Yaqub', campus: 'Kampus 3', capacity: 1200, location: 'Gedung ISDB Lt. 2 Kampus 3', area_m2: 850, category: 'auditorium', is_active: true, description: 'Auditorium modern peredam suara khusus dan videotron utama.' },
-          { id: 'fac-2', name: 'GOR Kampus 1', campus: 'Kampus 1', capacity: 500, location: 'Kompleks Olahraga Kampus 1', area_m2: 1200, category: 'gor', is_active: true, description: 'Gedung olahraga indoor multifungsi.' },
-          { id: 'fac-3', name: 'Ruang Teater FST Lt. 4', campus: 'Kampus 3', capacity: 150, location: 'Gedung FST Lt. 4 Kampus 3', area_m2: 280, category: 'aula', is_active: true, description: 'Ruang teater kursi bertingkat.' },
-          { id: 'fac-4', name: 'Ruang Sidang Senat ISDB Lt. 2', campus: 'Kampus 3', capacity: 80, location: 'Gedung ISDB Lt. 2 Kampus 3', area_m2: 120, category: 'ruang_rapat', is_active: true, description: 'Ruang rapat senat & pimpinan.' },
-          { id: 'fac-5', name: 'Hall KH. Sholeh Darat', campus: 'Kampus 1', capacity: 350, location: 'Gedung Rektorat Kampus 1', area_m2: 500, category: 'aula', is_active: true, description: 'Aula representatif serbaguna.' },
-          { id: 'fac-6', name: 'Gedung Serbaguna (GSG) Kampus 1', campus: 'Kampus 1', capacity: 800, location: 'Kampus 1 Walisongo', area_m2: 1500, category: 'aula', is_active: false, description: 'Gedung serbaguna kapasitas besar.' },
-          { id: 'fac-7', name: 'Auditorium Kampus 2', campus: 'Kampus 2', capacity: 300, location: 'Kampus 2 Kalibanteng', area_m2: 450, category: 'auditorium', is_active: true, description: 'Auditorium kegiatan akademik.' },
-          { id: 'fac-8', name: 'Ruang Kuliah F-204', campus: 'Kampus 3', capacity: 60, location: 'Gedung FSH Kampus 3', area_m2: 80, category: 'ruang_kelas', is_active: true, description: 'Ruang kuliah dan diskusi ormawa.' }
-        ];
-      }
-
-      allFacilities = data;
+      allFacilities = data || [];
       document.getElementById('kpi-facilities').textContent = allFacilities.length;
       renderFacilitiesTable();
+      renderLaporanSection();
       refreshIcons();
     }
 
@@ -732,44 +717,46 @@
       const search = document.getElementById('search-fac-input').value.toLowerCase();
 
       const filtered = allFacilities.filter(f => {
-        const matchSearch = f.name.toLowerCase().includes(search) || f.location.toLowerCase().includes(search) || f.campus.toLowerCase().includes(search);
+        const matchSearch = (f.name || '').toLowerCase().includes(search) ||
+                            (f.location || '').toLowerCase().includes(search) ||
+                            (f.campus || '').toLowerCase().includes(search) ||
+                            (f.category || '').toLowerCase().includes(search);
         if (!matchSearch) return false;
         if (currentCampusFilter !== 'semua' && f.campus !== currentCampusFilter) return false;
         return true;
       });
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 32px; color: #94A3B8;">Tidak ada data fasilitas yang cocok.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 32px; color: #94A3B8;">${allFacilities.length === 0 ? 'Belum ada data fasilitas.' : 'Tidak ada data fasilitas yang cocok dengan filter.'}</td></tr>`;
         return;
       }
 
       tbody.innerHTML = filtered.map(f => `
         <tr>
           <td>
-            <strong>${f.name}</strong><br>
-            <span style="font-size:11.5px;color:#64748B;">${f.description ? f.description.substring(0, 50) + '...' : '-'}</span>
+            <strong>${escapeHtml(f.name)}</strong><br>
+            <span style="font-size:11.5px;color:#64748B;">${f.description ? escapeHtml(f.description.substring(0, 55)) + (f.description.length > 55 ? '...' : '') : '-'}</span>
           </td>
-          <td><span class="admin-badge info">${f.campus}</span><br><span style="font-size:11.5px;">${f.location}</span></td>
-          <td><span style="text-transform: capitalize;">${f.category.replace('_', ' ')}</span></td>
-          <td><strong>${f.capacity}</strong> Orang</td>
+          <td><span class="admin-badge info">${escapeHtml(f.campus)}</span><br><span style="font-size:11.5px;">${escapeHtml(f.location)}</span></td>
+          <td><span style="text-transform: capitalize;">${escapeHtml((f.category || 'lainnya').replace('_', ' '))}</span></td>
+          <td><strong>${f.capacity || 0}</strong> Orang</td>
           <td>${f.area_m2 || '-'} m²</td>
           <td>
-            <button class="admin-badge ${f.is_active ? 'success' : 'danger'} btn-toggle-facility" data-id="${f.id}" title="Klik untuk ubah status">
+            <button type="button" class="admin-badge ${f.is_active ? 'success' : 'danger'} btn-toggle-facility" data-id="${f.id}" title="Klik untuk ubah status">
               ${f.is_active ? '● Tersedia' : '● Tidak Tersedia'}
             </button>
           </td>
           <td style="text-align: right; white-space: nowrap;">
-            <button class="btn-card-detail btn-edit-facility" data-id="${f.id}" title="Edit Data" style="padding: 6px 10px;">
+            <button type="button" class="btn-card-detail btn-edit-facility" data-id="${f.id}" title="Edit Data" style="padding: 6px 10px;">
               <i data-lucide="edit"></i>
             </button>
-            <button class="btn-card-detail btn-delete-facility" data-id="${f.id}" title="Hapus Fasilitas" style="padding: 6px 10px; color: #DC2626; border-color: #FECACA;">
+            <button type="button" class="btn-card-detail btn-delete-facility" data-id="${f.id}" title="Hapus Fasilitas" style="padding: 6px 10px; color: #DC2626; border-color: #FECACA;">
               <i data-lucide="trash-2"></i>
             </button>
           </td>
         </tr>
       `).join('');
 
-      // Event Listeners Table Fasilitas
       document.querySelectorAll('.btn-toggle-facility').forEach(btn => {
         btn.onclick = () => toggleFacilityStatus(btn.dataset.id);
       });
@@ -783,90 +770,25 @@
       refreshIcons();
     }
 
-    // ── 3. Muat Seluruh Permohonan Booking ────────────────────────
+    // ── 3. Muat Seluruh Permohonan Booking (Supabase Only) ─────────
     async function loadAdminBookings() {
-      let data = null;
-      try {
-        const res = await supabase
-          .from('bookings')
-          .select('*, facilities(name, campus, capacity, location), profiles(full_name, nim_nip, phone, email, organisasi)')
-          .order('created_at', { ascending: false });
-        data = res.data;
-      } catch (e) {
-        console.warn('Gagal ambil bookings dari Supabase:', e);
+      const tbody = document.getElementById('admin-bookings-tbody');
+      const { data, error } = await supabase
+        .from('bookings')
+        .select('*, facilities(name, campus, capacity, location), requester:profiles!bookings_user_id_fkey(full_name, nim_nip, phone, email, organisasi)')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        console.error('[SIM-FAS Admin] Gagal memuat permohonan:', error.message);
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 32px; color: #DC2626;">Gagal memuat data permohonan: ${escapeHtml(error.message)}</td></tr>`;
+        return;
       }
 
-      if (!data || data.length === 0) {
-        data = [
-          {
-            id: 'bk-1',
-            ticket_id: '#REQ-2025-1012',
-            activity_name: 'Workshop Nasional UI/UX & Green Tech',
-            organization: 'DEMA FITK',
-            pic_name: 'Ahmad Fauzi',
-            facility_id: 'fac-1',
-            facilities: { name: 'Auditorium Kampus 3', campus: 'Kampus 3', capacity: 1200, location: 'Gedung ISDB Kampus 3' },
-            start_time: '2026-10-16T13:00:00+07:00',
-            end_time: '2026-10-16T16:30:00+07:00',
-            attendees: 120,
-            status: 'menunggu_verifikasi',
-            proposal_url: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
-            created_at: '2026-10-12T09:00:00+07:00'
-          },
-          {
-            id: 'bk-2',
-            ticket_id: '#REQ-2025-1002',
-            activity_name: 'Rapat Kerja Tahunan Ormawa 2026',
-            organization: 'DEMA FITK',
-            pic_name: 'Ahmad Fauzi',
-            facility_id: 'fac-3',
-            facilities: { name: 'Ruang Teater FST lt.4', campus: 'Kampus 3', capacity: 150, location: 'Gedung FST Lt. 4' },
-            start_time: '2026-10-20T09:00:00+07:00',
-            end_time: '2026-10-20T15:00:00+07:00',
-            attendees: 80,
-            status: 'disetujui',
-            permit_number: 'B-1042/Un.10.3/R.3/KS.01/10/2026',
-            epass_token: 'PASS-ORM-2026-X9',
-            proposal_url: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
-            reviewed_at: '2026-10-11T14:30:00+07:00',
-            created_at: '2026-10-10T11:20:00+07:00'
-          },
-          {
-            id: 'bk-3',
-            ticket_id: '#REQ-2025-0988',
-            activity_name: 'Latihan Rutin Futsal',
-            organization: 'UKM Olahraga',
-            pic_name: 'Ahmad Fauzi',
-            facility_id: 'fac-2',
-            facilities: { name: 'GOR Kampus 1', campus: 'Kampus 1', capacity: 500, location: 'Kampus 1' },
-            start_time: '2026-10-08T16:00:00+07:00',
-            end_time: '2026-10-08T18:00:00+07:00',
-            attendees: 30,
-            status: 'selesai',
-            permit_number: 'B-0988/Un.10.3/R.3/KS.01/10/2026',
-            created_at: '2026-10-01T08:15:00+07:00'
-          },
-          {
-            id: 'bk-4',
-            ticket_id: '#REQ-2025-0950',
-            activity_name: 'Malam Keakraban Angkatan 2026',
-            organization: 'Himpunan Mahasiswa',
-            pic_name: 'Ahmad Fauzi',
-            facility_id: 'fac-5',
-            facilities: { name: 'Hall KH. Sholeh Darat', campus: 'Kampus 1', capacity: 350, location: 'Kampus 1' },
-            start_time: '2026-10-04T18:00:00+07:00',
-            end_time: '2026-10-04T22:00:00+07:00',
-            attendees: 200,
-            status: 'ditolak',
-            admin_note: 'Jadwal bertabrakan dengan agenda resmi universitas (Dies Natalis UIN Walisongo). Silakan pilih tanggal alternatif.',
-            created_at: '2026-09-28T10:00:00+07:00'
-          }
-        ];
-      }
-
-      allBookings = data;
+      allBookings = data || [];
       updateAdminKPIs();
       renderAdminBookingsTable();
+      renderAdminCalendar();
+      renderLaporanSection();
       refreshIcons();
     }
 
@@ -882,22 +804,110 @@
 
       document.getElementById('kpi-approved').textContent = approved;
       document.getElementById('kpi-rejected').textContent = rejected;
+    }
 
-      // Laporan View KPIs
-      document.getElementById('rep-total').textContent = allBookings.length;
-      document.getElementById('rep-disetujui').textContent = approved;
-      const rate = allBookings.length > 0 ? Math.round((approved / allBookings.length) * 100) : 100;
+    function renderLaporanSection() {
+      const total = allBookings.length;
+      const approvedList = allBookings.filter(b => b.status === 'disetujui' || b.status === 'selesai');
+      const approvedCount = approvedList.length;
+      const rate = total > 0 ? Math.round((approvedCount / total) * 100) : 0;
+
+      // Hitung total jam terpakai dari pengajuan disetujui/selesai
+      let totalHours = 0;
+      const usedFacilities = new Set();
+      approvedList.forEach(b => {
+        if (b.facility_id) usedFacilities.add(b.facility_id);
+        if (b.start_time && b.end_time) {
+          const hrs = Math.max(0, (new Date(b.end_time) - new Date(b.start_time)) / (1000 * 60 * 60));
+          totalHours += hrs;
+        }
+      });
+
+      const utilRate = allFacilities.length > 0
+        ? Math.round((usedFacilities.size / allFacilities.length) * 100)
+        : 0;
+      const avgHours = approvedCount > 0 ? (totalHours / approvedCount).toFixed(1) : '0';
+
+      document.getElementById('rep-total').textContent = total;
+      document.getElementById('rep-utilisasi').textContent = `${utilRate}%`;
+      document.getElementById('rep-util-sub').textContent = `${usedFacilities.size} dari ${allFacilities.length} fasilitas terpakai`;
+      document.getElementById('rep-disetujui').textContent = approvedCount;
       document.getElementById('rep-rate').textContent = `${rate}% rasio lolos verifikasi`;
+      document.getElementById('rep-jam').textContent = `${Math.round(totalHours)} Jam`;
+      document.getElementById('rep-avg-jam').textContent = `Rata-rata ${avgHours} jam/kegiatan`;
+
+      // Tabel Rekapitulasi per Organisasi / Pemohon
+      const tbody = document.getElementById('admin-laporan-tbody');
+      if (allBookings.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 32px; color: #94A3B8;">Belum ada data transaksi peminjaman untuk direkapitulasi.</td></tr>`;
+        return;
+      }
+
+      const grouped = {};
+      allBookings.forEach(b => {
+        const orgKey = (b.organization || b.requester?.organisasi || b.requester?.full_name || 'Pemohon Umum').trim();
+        if (!grouped[orgKey]) {
+          grouped[orgKey] = { org: orgKey, count: 0, approved: 0, hours: 0, facCounts: {} };
+        }
+        grouped[orgKey].count++;
+        if (b.status === 'disetujui' || b.status === 'selesai') {
+          grouped[orgKey].approved++;
+          if (b.start_time && b.end_time) {
+            grouped[orgKey].hours += Math.max(0, (new Date(b.end_time) - new Date(b.start_time)) / (1000 * 60 * 60));
+          }
+        }
+        const fName = b.facilities ? b.facilities.name : 'Ruangan Kampus';
+        grouped[orgKey].facCounts[fName] = (grouped[orgKey].facCounts[fName] || 0) + 1;
+      });
+
+      const rows = Object.values(grouped).sort((a, b) => b.count - a.count);
+      tbody.innerHTML = rows.map(r => {
+        const topFacility = Object.entries(r.facCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || '-';
+        return `
+          <tr>
+            <td><strong>${escapeHtml(r.org)}</strong></td>
+            <td>${r.count} Berkas</td>
+            <td>${escapeHtml(topFacility)}</td>
+            <td>${Math.round(r.hours)} Jam</td>
+            <td><span class="admin-badge success">● ${r.approved} Disetujui</span></td>
+            <td style="text-align: right;">
+              <button type="button" class="btn-card-detail btn-laporan-filter-org" data-org="${escapeHtml(r.org)}" style="padding:5px 10px;" title="Lihat daftar pengajuan lembaga ini">
+                <i data-lucide="eye"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.btn-laporan-filter-org').forEach(btn => {
+        btn.onclick = () => {
+          document.getElementById('admin-global-search').value = btn.dataset.org;
+          currentFilterStatus = 'semua';
+          document.querySelectorAll('#admin-status-tabs .filter-tab-btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.filter === 'semua');
+          });
+          switchAdminView('verifikasi');
+          renderAdminBookingsTable();
+        };
+      });
+
+      refreshIcons();
     }
 
     function renderAdminBookingsTable() {
       const tbody = document.getElementById('admin-bookings-tbody');
-      const search = document.getElementById('admin-global-search').value.toLowerCase();
+      const search = document.getElementById('admin-global-search').value.toLowerCase().trim();
 
       const filtered = allBookings.filter(b => {
-        const matchSearch = b.activity_name.toLowerCase().includes(search) ||
-                            (b.ticket_id && b.ticket_id.toLowerCase().includes(search)) ||
-                            (b.organization && b.organization.toLowerCase().includes(search));
+        const facName = b.facilities ? b.facilities.name : '';
+        const reqName = b.requester ? b.requester.full_name : '';
+        const matchSearch = !search ||
+          (b.activity_name || '').toLowerCase().includes(search) ||
+          (b.ticket_id || '').toLowerCase().includes(search) ||
+          (b.organization || '').toLowerCase().includes(search) ||
+          (b.pic_name || '').toLowerCase().includes(search) ||
+          reqName.toLowerCase().includes(search) ||
+          facName.toLowerCase().includes(search);
         if (!matchSearch) return false;
         if (currentFilterStatus !== 'semua' && b.status !== currentFilterStatus) return false;
         return true;
@@ -906,7 +916,7 @@
       document.getElementById('admin-table-summary').textContent = `Menampilkan ${filtered.length} dari ${allBookings.length} permohonan`;
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 32px; color: #94A3B8;">Tidak ada data permohonan yang sesuai filter.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 32px; color: #94A3B8;">${allBookings.length === 0 ? 'Belum ada permohonan peminjaman masuk.' : 'Tidak ada data permohonan yang sesuai filter.'}</td></tr>`;
         return;
       }
 
@@ -915,24 +925,25 @@
         if (b.status === 'disetujui') badgeHtml = '<span class="admin-badge success">● Disetujui</span>';
         else if (b.status === 'ditolak') badgeHtml = '<span class="admin-badge danger">● Ditolak</span>';
         else if (b.status === 'selesai') badgeHtml = '<span class="admin-badge neutral">● Selesai Digunakan</span>';
+        else if (b.status === 'dibatalkan') badgeHtml = '<span class="admin-badge neutral">● Dibatalkan</span>';
 
         const facName = b.facilities ? b.facilities.name : 'Ruangan Kampus';
         const jadwalText = `${formatTanggal(b.start_time)}<br><span style="font-size:11px;color:#64748B;">${formatJam(b.start_time)} - ${formatJam(b.end_time)}</span>`;
 
         return `
           <tr>
-            <td><strong>${b.ticket_id || '-'}</strong></td>
+            <td><strong>${escapeHtml(b.ticket_id || '-')}</strong></td>
             <td>
-              <strong>${b.activity_name}</strong><br>
+              <strong>${escapeHtml(b.activity_name)}</strong><br>
               <span style="font-size:11.5px;color:#64748B;">Diajukan: ${formatTanggal(b.created_at)}</span>
             </td>
-            <td>${b.organization || '-'}<br><span style="font-size:11.5px;color:#64748B;">PIC: ${b.pic_name || '-'}</span></td>
-            <td><strong style="color:#2563EB;">${facName}</strong></td>
+            <td>${escapeHtml(b.organization || b.requester?.organisasi || '-')}<br><span style="font-size:11.5px;color:#64748B;">PIC: ${escapeHtml(b.pic_name || b.requester?.full_name || '-')}</span></td>
+            <td><strong style="color:#2563EB;">${escapeHtml(facName)}</strong></td>
             <td>${jadwalText}</td>
             <td>${b.attendees || 0} Orang</td>
             <td>${badgeHtml}</td>
             <td style="text-align: right; white-space: nowrap;">
-              <button class="btn-primary-action btn-review-booking" data-id="${b.id}" style="padding: 7px 12px; font-size: 12px;">
+              <button type="button" class="btn-primary-action btn-review-booking" data-id="${b.id}" style="padding: 7px 12px; font-size: 12px;">
                 <i data-lucide="clipboard-check"></i>
                 <span>Tinjau</span>
               </button>
@@ -948,7 +959,7 @@
       refreshIcons();
     }
 
-    // ── 4. Modal Verifikasi & Persetujuan (Split View persetujuan.png) ─
+    // ── 4. Modal Verifikasi & Persetujuan (Split View) ─────────────
     const modalVerif = document.getElementById('modal-verifikasi-detail');
 
     function openVerifikasiModal(bookingId) {
@@ -956,19 +967,45 @@
       if (!activeBookingDetail) return;
 
       const b = activeBookingDetail;
-      document.getElementById('m-ticket-badge').textContent = b.ticket_id || 'REG-2026-0000';
+      document.getElementById('m-ticket-badge').textContent = b.ticket_id || '-';
       document.getElementById('m-activity-name').textContent = b.activity_name;
-      document.getElementById('m-organization').textContent = b.organization || '-';
-      document.getElementById('m-pic-name').textContent = b.pic_name || '-';
-      document.getElementById('m-facility-name').textContent = b.facilities ? b.facilities.name : 'Ruang Kampus';
+      document.getElementById('m-organization').textContent = b.organization || b.requester?.organisasi || '-';
+      document.getElementById('m-pic-name').textContent = b.pic_name || b.requester?.full_name || '-';
+      document.getElementById('m-facility-name').textContent = b.facilities ? b.facilities.name : 'Ruangan Kampus';
       document.getElementById('m-attendees').textContent = (b.attendees || 0) + ' Orang';
       document.getElementById('m-jadwal-sesi').textContent = `${formatTanggal(b.start_time)} (${formatJam(b.start_time)} - ${formatJam(b.end_time)})`;
-      document.getElementById('m-admin-note').value = b.admin_note || '';
+      document.getElementById('m-admin-note').value = b.admin_note || b.rejection_reason || '';
+
+      // Indikator ketersediaan slot (cek bentrok terhadap booking lain yg sudah disetujui)
+      const hasConflict = allBookings.some(other =>
+        other.id !== b.id &&
+        other.facility_id === b.facility_id &&
+        other.status === 'disetujui' &&
+        new Date(other.start_time) < new Date(b.end_time) &&
+        new Date(other.end_time) > new Date(b.start_time)
+      );
+      const slotInd = document.getElementById('m-slot-indicator');
+      if (hasConflict) {
+        slotInd.className = 'status-slot-badge conflict';
+        slotInd.innerHTML = '<i data-lucide="alert-triangle" style="width:12px;height:12px;"></i> Bentrok Jadwal!';
+      } else {
+        slotInd.className = 'status-slot-badge';
+        slotInd.innerHTML = '<i data-lucide="check" style="width:12px;height:12px;"></i> Jadwal Kosong';
+      }
+
+      // Fasilitas tambahan dinamis
+      const extraWrap = document.getElementById('m-extra-facilities');
+      if (Array.isArray(b.extra_facilities) && b.extra_facilities.length > 0) {
+        extraWrap.innerHTML = b.extra_facilities.map(ex => `<span class="admin-badge info">${escapeHtml(ex)}</span>`).join('');
+      } else {
+        extraWrap.innerHTML = '<span style="font-size:12px;color:#64748B;">Tidak ada permintaan sarana tambahan</span>';
+      }
 
       // PDF Viewer
       const pdfViewer = document.getElementById('m-pdf-viewer');
       const pdfFallback = document.getElementById('m-pdf-fallback');
       const downloadLink = document.getElementById('m-pdf-download-link');
+      const pdfFilenameEl = document.getElementById('m-pdf-filename');
 
       if (b.proposal_url) {
         pdfViewer.style.display = 'block';
@@ -976,69 +1013,94 @@
         pdfViewer.src = b.proposal_url;
         downloadLink.href = b.proposal_url;
         downloadLink.style.display = 'inline-flex';
+        const rawName = b.proposal_url.split('/').pop().split('?')[0];
+        pdfFilenameEl.innerHTML = `<i data-lucide="file-text" style="width:14px;height:14px;display:inline;margin-right:4px;"></i> ${escapeHtml(rawName || 'Proposal_Kegiatan.pdf')}`;
       } else {
         pdfViewer.style.display = 'none';
+        pdfViewer.src = 'about:blank';
         pdfFallback.style.display = 'block';
         downloadLink.style.display = 'none';
+        pdfFilenameEl.innerHTML = `<i data-lucide="file-text" style="width:14px;height:14px;display:inline;margin-right:4px;"></i> Tidak ada berkas PDF`;
       }
 
-      modalVerif.classList.add('active');
-      refreshIcons();
+      openAdminModal(modalVerif);
     }
 
-    document.getElementById('close-modal-verif').addEventListener('click', () => modalVerif.classList.remove('active'));
+    document.getElementById('close-modal-verif').addEventListener('click', () => closeAdminModal(modalVerif));
 
-    // Aksi Setujui Pengajuan
+    // Aksi Setujui Pengajuan -> simpan ke Supabase + terbit permit_number + kirim notifikasi ke user
     document.getElementById('btn-action-approve').addEventListener('click', async () => {
       if (!activeBookingDetail) return;
       if (!confirm(`Konfirmasi setujui peminjaman "${activeBookingDetail.activity_name}" dan terbitkan Surat Izin & E-Pass resmi?`)) return;
 
-      const permitNo = `B-${Math.floor(1000 + Math.random() * 9000)}/Un.10.3/R.3/KS.01/10/2026`;
-      const note = document.getElementById('m-admin-note').value.trim();
+      const btnApprove = document.getElementById('btn-action-approve');
+      btnApprove.disabled = true;
 
       try {
-        const { error } = await supabase
+        const now = new Date();
+        const bln = String(now.getMonth() + 1).padStart(2, '0');
+        const thn = now.getFullYear();
+        const ticketPart = (activeBookingDetail.ticket_id || String(Math.floor(1000 + Math.random() * 9000))).replace('#REQ-', '');
+        const permitNo = `B-${ticketPart}/Un.10.3/R.3/KS.01/${bln}/${thn}`;
+        const note = document.getElementById('m-admin-note').value.trim();
+
+        let updateErr = null;
+        const basePayload = {
+          status: 'disetujui',
+          admin_note: note,
+          permit_number: permitNo,
+          reviewed_by: currentAdminProfile.id,
+          reviewed_at: now.toISOString()
+        };
+
+        const res = await supabase
           .from('bookings')
-          .update({
-            status: 'disetujui',
-            admin_note: note,
-            reviewed_by: currentAdminProfile.id,
-            reviewed_at: new Date().toISOString()
-          })
+          .update(basePayload)
           .eq('id', activeBookingDetail.id);
+        updateErr = res.error;
 
-        if (error) console.warn('Supabase update note:', error.message);
+        // Fallback jika kolom permit_number belum ditambahkan di database user
+        if (updateErr && updateErr.message && updateErr.message.includes('permit_number')) {
+          delete basePayload.permit_number;
+          const retry = await supabase
+            .from('bookings')
+            .update(basePayload)
+            .eq('id', activeBookingDetail.id);
+          updateErr = retry.error;
+        }
 
-        // Update local state
-        activeBookingDetail.status = 'disetujui';
-        activeBookingDetail.permit_number = permitNo;
-        activeBookingDetail.admin_note = note;
+        if (updateErr) {
+          throw updateErr;
+        }
 
-        // Buat notifikasi resmi untuk user
-        await supabase.from('notifications').insert([{
+        const { error: notifErr } = await supabase.from('notifications').insert([{
           user_id: activeBookingDetail.user_id,
           booking_id: activeBookingDetail.id,
           type: 'surat_izin_terbit',
           title: 'Surat Izin Resmi Diterbitkan!',
-          body: `Permohonan kegiatan "${activeBookingDetail.activity_name}" telah disetujui Biro Sarpras. E-Pass dan Surat Izin resmi siap diunduh.`
+          body: `Permohonan kegiatan "${activeBookingDetail.activity_name}" telah disetujui Biro Sarpras (No. ${permitNo}). E-Pass dan Surat Izin resmi siap diunduh.`
         }]);
 
-        modalVerif.classList.remove('active');
-        updateAdminKPIs();
-        renderAdminBookingsTable();
-        renderAdminCalendar();
-        alert(`Pengajuan berhasil DISETUJUI!\nNomor Izin Terbit: ${permitNo}\nNotifikasi telah dikirimkan ke pemohon.`);
+        if (notifErr) {
+          console.warn('[SIM-FAS Admin] Notifikasi gagal tersimpan:', notifErr.message);
+        }
 
+        closeAdminModal(modalVerif);
+        await loadAdminBookings();
+        alert(`Pengajuan berhasil DISETUJUI!\nNomor Izin Terbit: ${permitNo}\nNotifikasi telah dikirimkan ke pemohon.`);
       } catch (err) {
-        console.error('Error saat approve:', err);
+        console.error('[SIM-FAS Admin] Error saat approve:', err);
+        alert('Gagal menyetujui pengajuan: ' + (err.message || err));
+      } finally {
+        btnApprove.disabled = false;
       }
     });
 
-    // Aksi Tolak Pengajuan
+    // Aksi Tolak Pengajuan -> wajib isi admin_note + update DB + kirim notifikasi ke user
     document.getElementById('btn-action-reject').addEventListener('click', async () => {
       if (!activeBookingDetail) return;
       const note = document.getElementById('m-admin-note').value.trim();
-      
+
       if (!note) {
         alert('Harap isi kolom Catatan Admin / Alasan Penolakan agar pemohon mengetahui alasan revisi atau bentrok.');
         document.getElementById('m-admin-note').focus();
@@ -1047,8 +1109,11 @@
 
       if (!confirm(`Tolak pengajuan "${activeBookingDetail.activity_name}"?`)) return;
 
+      const btnReject = document.getElementById('btn-action-reject');
+      btnReject.disabled = true;
+
       try {
-        await supabase
+        const { error: updateErr } = await supabase
           .from('bookings')
           .update({
             status: 'ditolak',
@@ -1059,30 +1124,32 @@
           })
           .eq('id', activeBookingDetail.id);
 
-        activeBookingDetail.status = 'ditolak';
-        activeBookingDetail.admin_note = note;
-        activeBookingDetail.rejection_reason = note;
+        if (updateErr) throw updateErr;
 
-        // Kirim Notifikasi ke Pemohon
-        await supabase.from('notifications').insert([{
+        const { error: notifErr } = await supabase.from('notifications').insert([{
           user_id: activeBookingDetail.user_id,
           booking_id: activeBookingDetail.id,
           type: 'pengajuan_ditolak',
-          title: 'Pengajuan Fasilitas Perlu Revisi / Ditolak',
-          body: `Catatan Petugas Biro: "${note}". Anda dapat mengajukan ulang dengan jadwal alternatif.`
+          title: 'Pengajuan Fasilitas Ditolak / Perlu Revisi',
+          body: `Catatan Petugas Biro untuk "${activeBookingDetail.activity_name}": "${note}". Anda dapat mengajukan ulang jadwal alternatif.`
         }]);
 
-        modalVerif.classList.remove('active');
-        updateAdminKPIs();
-        renderAdminBookingsTable();
-        alert('Pengajuan telah ditolak dan alasan berhasil dikirim ke akun pemohon.');
+        if (notifErr) {
+          console.warn('[SIM-FAS Admin] Notifikasi penolakan gagal tersimpan:', notifErr.message);
+        }
 
+        closeAdminModal(modalVerif);
+        await loadAdminBookings();
+        alert('Pengajuan telah ditolak dan notifikasi beserta alasan berhasil dikirim ke pemohon.');
       } catch (err) {
-        console.error('Error saat tolak:', err);
+        console.error('[SIM-FAS Admin] Error saat tolak:', err);
+        alert('Gagal menolak pengajuan: ' + (err.message || err));
+      } finally {
+        btnReject.disabled = false;
       }
     });
 
-    // ── 5. CRUD Data Master Fasilitas ─────────────────────────────
+    // ── 5. CRUD Data Master Fasilitas (Supabase Only) ──────────────
     const modalFac = document.getElementById('modal-fasilitas-form');
 
     function openFacilityModal(facilityId = null) {
@@ -1107,86 +1174,94 @@
         document.getElementById('fac-modal-title').textContent = 'Tambah Fasilitas Baru';
       }
 
-      modalFac.classList.add('active');
-      refreshIcons();
+      openAdminModal(modalFac);
     }
 
     document.getElementById('btn-sidebar-add-fac').onclick = () => openFacilityModal();
     document.getElementById('btn-tambah-fasilitas-top').onclick = () => openFacilityModal();
-    document.getElementById('close-modal-fac').onclick = () => modalFac.classList.remove('active');
-    document.getElementById('btn-cancel-fac').onclick = () => modalFac.classList.remove('active');
+    document.getElementById('close-modal-fac').onclick = () => closeAdminModal(modalFac);
+    document.getElementById('btn-cancel-fac').onclick = () => closeAdminModal(modalFac);
 
-    // Toggle Status Aktif / Tidak Aktif Cepat
     async function toggleFacilityStatus(facId) {
       const f = allFacilities.find(item => item.id === facId);
       if (!f) return;
-      f.is_active = !f.is_active;
+      const nextStatus = !f.is_active;
 
-      await supabase.from('facilities').update({ is_active: f.is_active }).eq('id', facId);
-      renderFacilitiesTable();
+      const { error } = await supabase
+        .from('facilities')
+        .update({ is_active: nextStatus })
+        .eq('id', facId);
+
+      if (error) {
+        alert('Gagal mengubah status fasilitas: ' + error.message);
+        return;
+      }
+
+      await loadAdminFacilities();
     }
 
-    // Hapus Fasilitas
     async function deleteFacility(facId) {
       const f = allFacilities.find(item => item.id === facId);
       if (!f) return;
       if (!confirm(`Yakin ingin menghapus fasilitas "${f.name}" dari sistem?`)) return;
 
-      allFacilities = allFacilities.filter(item => item.id !== facId);
-      await supabase.from('facilities').delete().eq('id', facId);
-      document.getElementById('kpi-facilities').textContent = allFacilities.length;
-      renderFacilitiesTable();
+      const { error } = await supabase.from('facilities').delete().eq('id', facId);
+      if (error) {
+        alert('Gagal menghapus fasilitas (kemungkinan masih memiliki riwayat peminjaman terkait): ' + error.message);
+        return;
+      }
+
+      await loadAdminFacilities();
       alert('Fasilitas berhasil dihapus.');
     }
 
-    // Submit Tambah / Edit Fasilitas
     document.getElementById('form-manage-facility').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const facId = document.getElementById('fac-id-hidden').value;
+      const btnSave = document.getElementById('btn-save-fac');
+      btnSave.disabled = true;
 
-      const payload = {
-        name: document.getElementById('f-name').value.trim(),
-        category: document.getElementById('f-category').value,
-        campus: document.getElementById('f-campus').value,
-        location: document.getElementById('f-location').value.trim(),
-        capacity: parseInt(document.getElementById('f-capacity').value, 10) || 50,
-        area_m2: parseFloat(document.getElementById('f-area').value) || null,
-        is_active: document.getElementById('f-active').value === 'true',
-        description: document.getElementById('f-description').value.trim()
-      };
+      try {
+        const facId = document.getElementById('fac-id-hidden').value;
+        const payload = {
+          name: document.getElementById('f-name').value.trim(),
+          category: document.getElementById('f-category').value,
+          campus: document.getElementById('f-campus').value,
+          location: document.getElementById('f-location').value.trim(),
+          capacity: parseInt(document.getElementById('f-capacity').value, 10) || 50,
+          area_m2: parseFloat(document.getElementById('f-area').value) || null,
+          is_active: document.getElementById('f-active').value === 'true',
+          description: document.getElementById('f-description').value.trim()
+        };
 
-      if (facId) {
-        // Edit existing
-        const index = allFacilities.findIndex(item => item.id === facId);
-        if (index !== -1) allFacilities[index] = { ...allFacilities[index], ...payload };
-        await supabase.from('facilities').update(payload).eq('id', facId);
-        alert('Data fasilitas berhasil diperbarui!');
-      } else {
-        // Tambah baru
-        const newId = 'fac-' + Date.now();
-        const newObj = { id: newId, ...payload };
-        allFacilities.unshift(newObj);
-        await supabase.from('facilities').insert([payload]);
-        alert('Fasilitas baru berhasil ditambahkan!');
+        if (facId) {
+          const { error } = await supabase.from('facilities').update(payload).eq('id', facId);
+          if (error) throw error;
+          alert('Data fasilitas berhasil diperbarui!');
+        } else {
+          const { error } = await supabase.from('facilities').insert([payload]);
+          if (error) throw error;
+          alert('Fasilitas baru berhasil ditambahkan!');
+        }
+
+        closeAdminModal(modalFac);
+        await loadAdminFacilities();
+      } catch (err) {
+        alert('Gagal menyimpan fasilitas: ' + (err.message || err));
+      } finally {
+        btnSave.disabled = false;
       }
-
-      document.getElementById('kpi-facilities').textContent = allFacilities.length;
-      modalFac.classList.remove('active');
-      renderFacilitiesTable();
     });
 
-    // ── 6. Master Kalender Penggunaan Admin ───────────────────────
+    // ── 6. Master Kalender Penggunaan Admin (Navigasi Bulan Aktif) ─
     function renderAdminCalendar() {
       const container = document.getElementById('admin-cal-cells');
       const now = new Date();
-      const currentYear = now.getFullYear();
-      const currentMonth = now.getMonth();
 
       const monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
-      document.getElementById('admin-cal-month-title').textContent = `${monthNames[currentMonth]} ${currentYear}`;
+      document.getElementById('admin-cal-month-title').textContent = `${monthNames[adminCalMonth]} ${adminCalYear}`;
 
-      const firstDay = new Date(currentYear, currentMonth, 1).getDay();
-      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+      const firstDay = new Date(adminCalYear, adminCalMonth, 1).getDay();
+      const daysInMonth = new Date(adminCalYear, adminCalMonth + 1, 0).getDate();
 
       let cellsHtml = '';
       for (let i = 0; i < firstDay; i++) {
@@ -1194,19 +1269,20 @@
       }
 
       for (let day = 1; day <= daysInMonth; day++) {
-        const isToday = day === now.getDate();
+        const isToday = day === now.getDate() && adminCalMonth === now.getMonth() && adminCalYear === now.getFullYear();
         const dateBookings = allBookings.filter(b => {
-          if (!b.start_time) return false;
+          if (!b.start_time || b.status === 'ditolak' || b.status === 'dibatalkan') return false;
           const bd = new Date(b.start_time);
-          return bd.getFullYear() === currentYear && bd.getMonth() === currentMonth && bd.getDate() === day;
+          return bd.getFullYear() === adminCalYear && bd.getMonth() === adminCalMonth && bd.getDate() === day;
         });
 
         let pillsHtml = '';
         dateBookings.forEach(ev => {
           const isAppr = ev.status === 'disetujui' || ev.status === 'selesai';
+          const jamLabel = formatJam(ev.start_time).replace(' WIB', '');
           pillsHtml += `
-            <div class="calendar-event-pill ${isAppr ? 'event-primary' : 'event-warning'} btn-cal-ev" data-id="${ev.id}" title="${ev.activity_name}">
-              ${formatJam(ev.start_time).split(' ')[0]} ${ev.activity_name}
+            <div class="calendar-event-pill ${isAppr ? 'event-primary' : 'event-warning'} btn-cal-ev" data-id="${ev.id}" title="${escapeHtml(ev.activity_name)}">
+              ${jamLabel} ${escapeHtml(ev.activity_name)}
             </div>
           `;
         });
@@ -1226,22 +1302,44 @@
       refreshIcons();
     }
 
+    document.getElementById('admin-cal-prev').onclick = () => {
+      adminCalMonth--;
+      if (adminCalMonth < 0) { adminCalMonth = 11; adminCalYear--; }
+      renderAdminCalendar();
+    };
+    document.getElementById('admin-cal-next').onclick = () => {
+      adminCalMonth++;
+      if (adminCalMonth > 11) { adminCalMonth = 0; adminCalYear++; }
+      renderAdminCalendar();
+    };
+    document.getElementById('admin-cal-today').onclick = () => {
+      const n = new Date();
+      adminCalYear = n.getFullYear();
+      adminCalMonth = n.getMonth();
+      renderAdminCalendar();
+    };
+
     // ── 7. Ekspor Data Excel & CSV (SheetJS) ───────────────────────
     function exportData(format = 'xlsx', filename = 'Laporan_SIMFAS_Admin') {
+      if (allBookings.length === 0) {
+        alert('Tidak ada data permohonan untuk diekspor.');
+        return;
+      }
+
       const rows = allBookings.map((b, idx) => ({
         'No': idx + 1,
         'Nomor Tiket': b.ticket_id || '-',
         'Nama Kegiatan': b.activity_name,
-        'Lembaga / Pemohon': b.organization || '-',
-        'PIC Penanggung Jawab': b.pic_name || '-',
+        'Lembaga / Pemohon': b.organization || b.requester?.organisasi || '-',
+        'PIC Penanggung Jawab': b.pic_name || b.requester?.full_name || '-',
         'Fasilitas Ruangan': b.facilities ? b.facilities.name : '-',
         'Kampus': b.facilities ? b.facilities.campus : '-',
-        'Waktu Mulai': b.start_time,
-        'Waktu Selesai': b.end_time,
-        'Estimasi Peserta': b.attendees,
+        'Waktu Mulai': formatTanggal(b.start_time) + ' ' + formatJam(b.start_time),
+        'Waktu Selesai': formatTanggal(b.end_time) + ' ' + formatJam(b.end_time),
+        'Estimasi Peserta': b.attendees || 0,
         'Status Permohonan': b.status,
         'Nomor Surat Izin': b.permit_number || '-',
-        'Catatan Admin': b.admin_note || '-'
+        'Catatan Admin': b.admin_note || b.rejection_reason || '-'
       }));
 
       const ws = XLSX.utils.json_to_sheet(rows);
@@ -1260,13 +1358,15 @@
     document.getElementById('btn-export-laporan-excel').onclick = () => exportData('xlsx', 'Laporan_Rekapitulasi_Bulanan');
     document.getElementById('btn-export-laporan-csv').onclick = () => exportData('csv', 'Laporan_Rekapitulasi_Bulanan');
 
-    // ── 8. Navigasi Antar View Admin ──────────────────────────────
+    // ── 8. Navigasi Antar View Admin & Bell Shortcut ───────────────
     const navItems = document.querySelectorAll('.admin-nav-item[data-view]');
     const views = document.querySelectorAll('.admin-view-section');
 
     function switchAdminView(viewName) {
       navItems.forEach(item => item.classList.toggle('active', item.dataset.view === viewName));
       views.forEach(v => v.classList.toggle('active', v.id === `view-${viewName}`));
+      if (viewName === 'kalender') renderAdminCalendar();
+      if (viewName === 'laporan') renderLaporanSection();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       refreshIcons();
     }
@@ -1275,7 +1375,15 @@
       item.onclick = () => switchAdminView(item.dataset.view);
     });
 
-    // Filter Status Permohonan Tab
+    document.getElementById('admin-bell-btn').onclick = () => {
+      currentFilterStatus = 'menunggu_verifikasi';
+      document.querySelectorAll('#admin-status-tabs .filter-tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.filter === 'menunggu_verifikasi');
+      });
+      switchAdminView('verifikasi');
+      renderAdminBookingsTable();
+    };
+
     document.querySelectorAll('#admin-status-tabs .filter-tab-btn').forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll('#admin-status-tabs .filter-tab-btn').forEach(b => b.classList.remove('active'));
@@ -1285,7 +1393,6 @@
       };
     });
 
-    // Filter Kampus Fasilitas Tab
     document.querySelectorAll('#fac-campus-filter .filter-tab-btn').forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll('#fac-campus-filter .filter-tab-btn').forEach(b => b.classList.remove('active'));
@@ -1295,11 +1402,9 @@
       };
     });
 
-    // Live Search
     document.getElementById('admin-global-search').oninput = () => renderAdminBookingsTable();
     document.getElementById('search-fac-input').oninput = () => renderFacilitiesTable();
 
-    // Logout Admin
     document.getElementById('btn-admin-logout').onclick = async () => {
       if (confirm('Keluar dari sesi Administrator Biro Sarpras?')) {
         await supabase.auth.signOut();
@@ -1307,7 +1412,6 @@
       }
     };
 
-    // Jalankan Admin App
     initAdminApp();
   </script>
 </body>

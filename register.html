@@ -529,8 +529,6 @@
 
     if (isAdmin) {
       document.getElementById('success-role-badge').textContent  = 'Admin';
-      document.getElementById('success-subtitle').textContent    = 'Akun dibuat. Akses belum aktif.';
-      document.getElementById('auth-title')?.remove();
       successPage.querySelector('.auth-title').textContent        = 'Akun dibuat. Akses belum aktif.';
       successPage.querySelector('.auth-subtitle').textContent     = 'Undangan Anda valid dan pendaftaran telah diterima. Kewenangan Admin masih menunggu persetujuan.';
       document.getElementById('success-ready-box').style.display = 'none';

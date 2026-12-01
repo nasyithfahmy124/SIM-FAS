@@ -146,4 +146,15 @@ export function getStatusLabel(status) {
   return map[status] || { label: status, color: '#64748B', bg: '#F1F5F9' };
 }
 
+// ── Helper: escape HTML untuk mencegah XSS / broken markup ────
+export function escapeHtml(str) {
+  if (str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 export { SUPABASE_URL, SUPABASE_ANON_KEY };

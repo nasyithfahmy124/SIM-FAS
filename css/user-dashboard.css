@@ -1179,7 +1179,7 @@ a {
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 20px;
   overflow-y: auto;
 }
 
@@ -1197,7 +1197,17 @@ a {
   flex-direction: column;
   max-height: 90vh;
   overflow: hidden;
+  margin: auto;
   animation: modalIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Pastikan form di dalam modal ikut menjadi flex column agar .modal-body bisa scroll */
+.modal-box > form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
 }
 
 @keyframes modalIn {
@@ -1211,6 +1221,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-shrink: 0;
 }
 
 .modal-title {
@@ -1234,6 +1245,8 @@ a {
 
 .modal-body {
   padding: 24px;
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -1248,6 +1261,7 @@ a {
   justify-content: flex-end;
   gap: 12px;
   background: #F8FAFC;
+  flex-shrink: 0;
 }
 
 /* Form Styles dalam Modal */
@@ -1522,6 +1536,36 @@ a {
   text-decoration: underline;
 }
 
+/* Detail Modal Grid */
+.detail-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  background: #F8FAFC;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.detail-info-item label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748B;
+  margin-bottom: 2px;
+}
+
+.detail-info-item strong {
+  font-size: 13px;
+  color: #0F172A;
+}
+
+.profile-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
 /* Responsif Mobile (R-03) */
 @media (max-width: 1024px) {
   .app-container {
@@ -1537,7 +1581,49 @@ a {
   .stepper-container {
     grid-template-columns: 1fr 1fr;
   }
-  .form-row-modal {
+  .form-row-modal,
+  .profile-form-grid,
+  .detail-info-grid {
     grid-template-columns: 1fr;
+  }
+  .calendar-grid {
+    gap: 4px;
+  }
+  .calendar-cell {
+    min-height: 70px;
+    padding: 4px;
+  }
+}
+
+/* Cetak Surat Izin Resmi (@media print) */
+@media print {
+  body > *:not(#modal-surat) {
+    display: none !important;
+  }
+  #modal-surat {
+    position: static !important;
+    display: block !important;
+    background: #FFFFFF !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  #modal-surat .modal-box {
+    box-shadow: none !important;
+    max-height: none !important;
+    max-width: 100% !important;
+    border-radius: 0 !important;
+  }
+  #modal-surat .modal-header {
+    display: none !important;
+  }
+  #modal-surat .modal-body {
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    overflow: visible !important;
+  }
+  .surat-kertas-preview {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
   }
 }
