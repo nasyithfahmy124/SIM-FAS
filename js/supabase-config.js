@@ -1,24 +1,13 @@
 // ============================================================
 // js/supabase-config.js
 // Konfigurasi koneksi Supabase untuk SIM-FAS UIN Walisongo
-//
-// CARA PENGISIAN:
-//   1. Buka https://supabase.com/dashboard > pilih project Anda
-//   2. Klik Settings (ikon gear) > API
-//   3. Salin "Project URL" ke SUPABASE_URL di bawah
-//   4. Salin "anon public" key ke SUPABASE_ANON_KEY di bawah
-//   5. Simpan file ini — JANGAN commit key ini ke repo publik
 // ============================================================
 
-// ── Isi kedua variabel ini sebelum menjalankan aplikasi ──────
 const SUPABASE_URL = 'https://buonervbprsbazsgvscs.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_TuHl_o9xXoZqJbyZHKDNGw_xpy7mtBt';
 
-// ── Validasi konfigurasi (akan error di konsol jika lupa isi) ─
-if (
-  SUPABASE_URL.includes('https://buonervbprsbazsgvscs.supabase.co') ||
-  SUPABASE_ANON_KEY.includes('Ysb_publishable_TuHl_o9xXoZqJbyZHKDNGw_xpy7mtBt')
-) {
+// ── Validasi konfigurasi ─────────────────────────────────────
+if (!SUPABASE_URL || !SUPABASE_ANON_KEY || SUPABASE_URL.includes('YOUR_PROJECT')) {
   console.error(
     '[SIM-FAS] Supabase belum dikonfigurasi.\n' +
     'Buka js/supabase-config.js dan isi SUPABASE_URL serta SUPABASE_ANON_KEY.'
@@ -30,7 +19,6 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   auth: {
-    // Simpan sesi di localStorage agar tidak logout saat refresh
     persistSession: true,
     autoRefreshToken: true,
     detectSessionInUrl: true,
@@ -46,12 +34,44 @@ export async function getCurrentProfile() {
     .from('profiles')
     .select('*')
     .eq('id', user.id)
-    .single();
+    .maybeSingle();
 
   if (error) {
     console.error('[SIM-FAS] Gagal memuat profil:', error.message);
     return null;
   }
+
+  // Fallback otomatis: jika akun ada di Auth tapi belum ada di tabel profiles
+  if (!profile) {
+    const meta = user.user_metadata || {};
+    const newProfile = {
+      id: user.id,
+      full_name: meta.full_name || user.email.split('@')[0],
+      email: user.email,
+      nim_nip: meta.nim_nip || null,
+      phone: meta.phone || null,
+      fakultas: meta.fakultas || null,
+      jenis_pengguna: meta.jenis_pengguna || 'Mahasiswa',
+      organisasi: meta.organisasi || null,
+      jabatan: meta.jabatan || null,
+      unit_kerja: meta.unit_kerja || null,
+      role: meta.role === 'admin' ? 'admin' : 'user',
+      is_approved: true,
+    };
+
+    const { data: inserted, error: insertError } = await supabase
+      .from('profiles')
+      .upsert(newProfile)
+      .select()
+      .single();
+
+    if (insertError) {
+      console.error('[SIM-FAS] Gagal membuat profil otomatis:', insertError.message);
+      return null;
+    }
+    return inserted;
+  }
+
   return profile;
 }
 
@@ -76,7 +96,6 @@ export async function redirectByRole() {
 }
 
 // ── Helper: guard halaman (panggil di awal setiap halaman) ────
-// Contoh: await requireRole('user');
 export async function requireRole(requiredRole) {
   const profile = await getCurrentProfile();
   if (!profile) {
@@ -84,7 +103,6 @@ export async function requireRole(requiredRole) {
     return null;
   }
   if (profile.role !== requiredRole) {
-    // Redirect ke dashboard yang sesuai role-nya
     if (profile.role === 'admin') {
       window.location.href = 'dashboard-admin.html';
     } else {
