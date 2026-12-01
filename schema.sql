@@ -224,27 +224,47 @@ create trigger on_auth_user_created
   for each row execute function handle_new_user();
 
 -- ─── Trigger 2: Auto-generate ticket_id ───────────────────────
+create sequence if not exists public.booking_ticket_id_seq;
+
+-- Sinkronkan sequence dengan tiket lama tanpa memundurkan sequence saat schema dijalankan ulang.
+do $$
+declare
+  max_ticket_number bigint;
+  current_sequence_value bigint;
+  sequence_is_called boolean;
+begin
+  select coalesce(max(substring(ticket_id from '-([0-9]+)$')::bigint), 0)
+  into max_ticket_number
+  from public.bookings
+  where ticket_id is not null;
+
+  select last_value, is_called
+  into current_sequence_value, sequence_is_called
+  from public.booking_ticket_id_seq;
+
+  if max_ticket_number > current_sequence_value
+    or (max_ticket_number = current_sequence_value and not sequence_is_called) then
+    perform setval(
+      'public.booking_ticket_id_seq'::regclass,
+      greatest(max_ticket_number, 1),
+      true
+    );
+  end if;
+end;
+$$;
+
 create or replace function generate_ticket_id()
 returns trigger
 language plpgsql
+security definer
+set search_path = pg_catalog, public
 as $$
 declare
   year_str  text;
-  seq_num   int;
+  seq_num   bigint;
 begin
   year_str := extract(year from now())::text;
-
-  select coalesce(
-    max(
-      cast(
-        substring(ticket_id from length('#REQ-' || year_str || '-') + 1)
-        as int
-      )
-    ), 0
-  ) + 1
-  into seq_num
-  from bookings
-  where ticket_id like '#REQ-' || year_str || '-%';
+  seq_num := nextval('public.booking_ticket_id_seq'::regclass);
 
   new.ticket_id := '#REQ-' || year_str || '-' || lpad(seq_num::text, 4, '0');
   return new;

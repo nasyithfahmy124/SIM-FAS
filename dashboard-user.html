@@ -1772,6 +1772,32 @@
     const conflictAlert = document.getElementById('form-conflict-alert');
     const conflictMsg = document.getElementById('form-conflict-msg');
 
+    class BookingSubmitError extends Error {
+      constructor(message) {
+        super(message);
+        this.name = 'BookingSubmitError';
+      }
+    }
+
+    function getBookingSubmitErrorMessage(error) {
+      const message = typeof error?.message === 'string' ? error.message : '';
+      const details = [error?.constraint, error?.details, message].filter(Boolean).join(' ');
+
+      if (/BOOKING_CONFLICT|BENTROK JADWAL/i.test(details)) {
+        return 'Jadwal bentrok dengan pengajuan lain. Silakan pilih ruangan atau waktu yang berbeda.';
+      }
+      if (/bookings_ticket_id_key/i.test(details)) {
+        return 'Nomor tiket belum berhasil dibuat. Silakan coba kembali beberapa saat lagi.';
+      }
+      if (error instanceof BookingSubmitError) {
+        return message;
+      }
+      if (error?.name === 'TypeError' && /fetch|network/i.test(message)) {
+        return 'Koneksi ke server bermasalah. Periksa jaringan Anda, lalu coba kembali.';
+      }
+      return 'Pengajuan belum dapat dikirim. Silakan coba kembali beberapa saat lagi. Jika masalah berlanjut, hubungi administrator.';
+    }
+
     function openModalAjukan(prefill = {}) {
       conflictAlert.classList.remove('active');
       formAjukan.reset();
@@ -1851,7 +1877,7 @@
         const file = fileInput.files[0];
 
         if (!facilityId) {
-          throw new Error('Silakan pilih fasilitas / ruangan kampus terlebih dahulu.');
+          throw new BookingSubmitError('Silakan pilih fasilitas / ruangan kampus terlebih dahulu.');
         }
 
         const startTime = new Date(startTimeStr);
@@ -1859,12 +1885,12 @@
         const now = new Date();
 
         if (isNaN(startTime.getTime()) || isNaN(endTime.getTime())) {
-          throw new Error('Tanggal dan waktu pelaksanaan wajib diisi dengan lengkap.');
+          throw new BookingSubmitError('Tanggal dan waktu pelaksanaan wajib diisi dengan lengkap.');
         }
 
         // Validasi 1: Waktu selesai harus setelah waktu mulai
         if (endTime <= startTime) {
-          throw new Error('Waktu selesai harus lebih lambat daripada waktu mulai kegiatan.');
+          throw new BookingSubmitError('Waktu selesai harus lebih lambat daripada waktu mulai kegiatan.');
         }
 
         // Validasi 2: H-3 (berdasarkan selisih hari kalender minimal 3 hari)
@@ -1872,19 +1898,19 @@
         const todayDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
         const diffCalendarDays = (startDay - todayDay) / (1000 * 60 * 60 * 24);
         if (diffCalendarDays < 3) {
-          throw new Error('Sesuai SOP SIM-FAS UIN Walisongo, pengajuan ruangan wajib diajukan minimal H-3 sebelum tanggal pelaksanaan.');
+          throw new BookingSubmitError('Sesuai SOP SIM-FAS UIN Walisongo, pengajuan ruangan wajib diajukan minimal H-3 sebelum tanggal pelaksanaan.');
         }
 
         // Validasi 3: Proposal PDF wajib ada & maks 5 MB
         if (!file) {
-          throw new Error('Silakan unggah dokumen proposal / surat permohonan resmi berformat PDF (maks. 5 MB).');
+          throw new BookingSubmitError('Silakan unggah dokumen proposal / surat permohonan resmi berformat PDF (maks. 5 MB).');
         }
         if (file.size > 5 * 1024 * 1024) {
-          throw new Error('Ukuran file proposal melebihi batas maksimal 5 MB.');
+          throw new BookingSubmitError('Ukuran file proposal melebihi batas maksimal 5 MB.');
         }
 
         // Validasi 4: Cek bentrok jadwal di Database (interval overlap: existing.start < new.end AND existing.end > new.start)
-        const { data: existingBookings } = await supabase
+        const { data: existingBookings, error: conflictCheckError } = await supabase
           .from('bookings')
           .select('id, activity_name, start_time, end_time')
           .eq('facility_id', facilityId)
@@ -1892,9 +1918,11 @@
           .lt('start_time', endTime.toISOString())
           .gt('end_time', startTime.toISOString());
 
+        if (conflictCheckError) throw conflictCheckError;
+
         if (existingBookings && existingBookings.length > 0) {
           const bnt = existingBookings[0];
-          throw new Error(`BENTROK JADWAL: Ruangan ini sudah dibooking untuk kegiatan "${bnt.activity_name}" pada rentang jam tersebut. Silakan pilih ruangan atau jam lain.`);
+          throw new BookingSubmitError(`BENTROK JADWAL: Ruangan ini sudah dibooking untuk kegiatan "${bnt.activity_name}" pada rentang jam tersebut. Silakan pilih ruangan atau jam lain.`);
         }
 
         // Upload Proposal ke Bucket 'dokumen-pengajuan'
@@ -1906,7 +1934,7 @@
           .upload(fileName, file, { upsert: true, contentType: 'application/pdf' });
 
         if (uploadErr || !uploadData) {
-          throw new Error('Gagal mengunggah berkas PDF proposal: ' + (uploadErr ? uploadErr.message : 'Pastikan bucket dokumen-pengajuan sudah aktif di Supabase.'));
+          throw new BookingSubmitError('Gagal mengunggah berkas PDF proposal: ' + (uploadErr ? uploadErr.message : 'Pastikan bucket dokumen-pengajuan sudah aktif di Supabase.'));
         }
 
         const { data: publicUrlData } = supabase
@@ -1914,6 +1942,9 @@
           .from('dokumen-pengajuan')
           .getPublicUrl(fileName);
         const uploadedUrl = publicUrlData ? publicUrlData.publicUrl : null;
+        if (!uploadedUrl) {
+          throw new BookingSubmitError('Proposal berhasil diunggah, tetapi tautan berkas tidak tersedia. Silakan coba kembali.');
+        }
 
         const extraRaw = document.getElementById('in-extra').value.trim();
         const extraArr = extraRaw
@@ -1942,27 +1973,37 @@
           .single();
 
         if (insertErr) {
-          if (insertErr.message && insertErr.message.includes('BOOKING_CONFLICT')) {
-            throw new Error('BENTROK JADWAL: Ruangan ini sudah memiliki pengajuan pada jam yang dipilih. Silakan pilih jadwal atau ruangan lain.');
-          }
           throw insertErr;
         }
 
         // Buat Notifikasi Konfirmasi ke User
-        await supabase.from('notifications').insert([{
-          user_id: currentProfile.id,
-          booking_id: insertedBooking ? insertedBooking.id : null,
-          type: 'info_sarpas',
-          title: 'Pengajuan Berhasil Dikirim',
-          body: `Permohonan untuk kegiatan "${newBooking.activity_name}" telah kami terima (${insertedBooking?.ticket_id || ''}) dan diteruskan ke Biro Sarpras.`
-        }]);
+        let notificationError = null;
+        try {
+          const { error } = await supabase.from('notifications').insert([{
+            user_id: currentProfile.id,
+            booking_id: insertedBooking.id,
+            type: 'info_sarpas',
+            title: 'Pengajuan Berhasil Dikirim',
+            body: `Permohonan untuk kegiatan "${newBooking.activity_name}" telah kami terima (${insertedBooking.ticket_id || ''}) dan diteruskan ke Biro Sarpras.`
+          }]);
+          notificationError = error;
+        } catch (error) {
+          notificationError = error;
+        }
+        if (notificationError) {
+          console.error('[SIM-FAS] Pengajuan tersimpan, tetapi notifikasi konfirmasi gagal:', notificationError);
+        }
 
         closeModal(modalAjukan);
         await Promise.all([loadBookings(), loadNotifications()]);
-        alert('Pengajuan peminjaman ruangan berhasil dikirim! Anda dapat memantau statusnya di Pengajuan Aktif.');
+        const ticketMessage = insertedBooking.ticket_id ? ` Nomor tiket: ${insertedBooking.ticket_id}.` : '';
+        const notificationMessage = notificationError
+          ? ' Namun, notifikasi konfirmasi gagal disimpan. Pengajuan Anda tetap tercatat.'
+          : '';
+        alert(`Pengajuan peminjaman ruangan berhasil dikirim.${ticketMessage} Anda dapat memantau statusnya di Pengajuan Aktif.${notificationMessage}`);
       } catch (err) {
         console.error('[SIM-FAS] Error saat submit:', err);
-        conflictMsg.textContent = err.message || 'Terjadi kesalahan saat mengirim pengajuan.';
+        conflictMsg.textContent = getBookingSubmitErrorMessage(err);
         conflictAlert.classList.add('active');
         modalAjukan.querySelector('.modal-body').scrollTop = 0;
       } finally {
