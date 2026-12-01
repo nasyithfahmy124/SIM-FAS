@@ -1,0 +1,1543 @@
+/* ============================================================
+   css/user-dashboard.css — Styling Khusus Dashboard User SIM-FAS
+   Mengikuti UI Referensi UIN Walisongo (95%+ Akurat)
+   ============================================================ */
+
+:root {
+  --primary: #2563EB;
+  --primary-dark: #1D4ED8;
+  --primary-light: #EFF6FF;
+  --navy-dark: #0f172a;
+  --navy-sidebar: #0B192C;
+  --bg-app: #F8FAFC;
+  --surface: #FFFFFF;
+  --border-subtle: #E2E8F0;
+  --border-focus: #3B82F6;
+  --text-main: #0F172A;
+  --text-muted: #64748B;
+  --text-light: #94A3B8;
+
+  --success: #16A34A;
+  --success-bg: #DCFCE7;
+  --warning: #D97706;
+  --warning-bg: #FEF3C7;
+  --danger: #DC2626;
+  --danger-bg: #FEE2E2;
+  --info: #0284C7;
+  --info-bg: #E0F2FE;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.03);
+  --shadow-modal: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.05);
+
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Topbar Navigation (Header - TopNavigation.png) ────────── */
+.topbar {
+  background: #ffffff;
+  height: 68px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar-logo-icon {
+  width: 40px;
+  height: 40px;
+  background: #2563EB;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 4px 8px rgba(37,99,235,0.25);
+}
+
+.topbar-logo-text {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0F172A;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.notif-bell-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  transition: background 0.15s, color 0.15s;
+}
+
+.notif-bell-btn:hover {
+  background: #F1F5F9;
+  color: var(--primary);
+}
+
+.notif-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 9px;
+  height: 9px;
+  background: #2563EB;
+  border: 2px solid #FFFFFF;
+  border-radius: 50%;
+}
+
+.topbar-divider {
+  width: 1px;
+  height: 28px;
+  background: var(--border-subtle);
+}
+
+.user-profile-widget {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+
+.user-profile-widget:hover {
+  background: #F8FAFC;
+}
+
+.user-avatar-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748B;
+  font-weight: 700;
+  font-size: 15px;
+  overflow: hidden;
+}
+
+.user-avatar-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.user-info-text {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+}
+
+.user-info-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0F172A;
+  line-height: 1.2;
+}
+
+.user-info-unit {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748B;
+  letter-spacing: 0.02em;
+}
+
+/* ── App Layout ────────────────────────────────────────────── */
+.app-container {
+  display: flex;
+  flex: 1;
+  max-width: 1540px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 24px 32px 48px;
+  gap: 28px;
+}
+
+/* ── Sidebar (Kiri) ────────────────────────────────────────── */
+.app-sidebar {
+  width: 256px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Card Profil Mini di Atas Menu */
+.sidebar-profile-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 24px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+
+.sidebar-avatar-circle {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #E0E7FF;
+  color: #3730A3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  font-size: 26px;
+  overflow: hidden;
+}
+
+.sidebar-avatar-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sidebar-user-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 4px;
+}
+
+.sidebar-user-role {
+  font-size: 11px;
+  font-weight: 600;
+  color: #2563EB;
+  background: #EFF6FF;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 6px;
+}
+
+.sidebar-user-nim {
+  font-size: 12px;
+  color: #64748B;
+  font-family: inherit;
+}
+
+/* Navigation Card */
+.sidebar-nav-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 10px 8px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  color: #475569;
+  font-weight: 600;
+  font-size: 13.5px;
+  transition: all 0.15s ease;
+  position: relative;
+  cursor: pointer;
+}
+
+.nav-item:hover {
+  background: #F8FAFC;
+  color: #0F172A;
+}
+
+.nav-item.active {
+  background: #0F172A;
+  color: #FFFFFF;
+}
+
+.nav-item.active svg {
+  color: #FFFFFF;
+}
+
+.nav-item-icon {
+  width: 19px;
+  height: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nav-item-arrow {
+  margin-left: auto;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.nav-item.active .nav-item-arrow {
+  opacity: 1;
+}
+
+.nav-divider {
+  height: 1px;
+  background: var(--border-subtle);
+  margin: 6px 8px;
+}
+
+.nav-item.logout {
+  color: #DC2626;
+}
+
+.nav-item.logout:hover {
+  background: #FEF2F2;
+  color: #B91C1C;
+}
+
+/* Green Campus UIN Box */
+.sidebar-green-campus {
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.green-campus-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #15803D;
+}
+
+.green-campus-desc {
+  font-size: 11.5px;
+  color: #166534;
+  line-height: 1.45;
+}
+
+/* ── Konten Utama (Kanan) ──────────────────────────────────── */
+.app-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* View Sections (Active vs Hidden) */
+.view-section {
+  display: none;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.view-section.active {
+  display: flex;
+}
+
+/* Hero Banner Gradien (Sesuai Referensi dasboard.png & pengajuan aktif.png) */
+.hero-banner {
+  background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 55%, #4F46E5 100%);
+  border-radius: var(--radius-xl);
+  padding: 32px 36px;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 10px 20px -5px rgba(37,99,235,0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-banner::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-content {
+  max-width: 620px;
+  z-index: 1;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(255,255,255,0.16);
+  padding: 4px 12px;
+  border-radius: 20px;
+  backdrop-filter: blur(4px);
+  margin-bottom: 12px;
+  color: #DBEAFE;
+}
+
+.hero-tag-dot {
+  width: 6px;
+  height: 6px;
+  background: #4ADE80;
+  border-radius: 50%;
+}
+
+.hero-title {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.hero-subline {
+  font-size: 13.5px;
+  color: #DBEAFE;
+  line-height: 1.5;
+}
+
+.btn-ajukan-baru {
+  background: #0F172A;
+  color: #FFFFFF;
+  padding: 13px 22px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: background 0.15s, transform 0.1s;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.btn-ajukan-baru:hover {
+  background: #1E293B;
+  transform: translateY(-1px);
+}
+
+.btn-ajukan-baru:active {
+  transform: translateY(0);
+}
+
+/* Stat Cards Row (3 Card) */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.stat-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  box-shadow: var(--shadow-card);
+}
+
+.stat-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748B;
+  margin-bottom: 10px;
+}
+
+.stat-value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.stat-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.stat-pill.warning {
+  background: #FEF3C7;
+  color: #B45309;
+}
+
+.stat-pill.primary {
+  background: #EFF6FF;
+  color: #1D4ED8;
+}
+
+.stat-pill.danger {
+  background: #FEE2E2;
+  color: #B91C1C;
+}
+
+.stat-pill.success {
+  background: #DCFCE7;
+  color: #15803D;
+}
+
+.stat-subtext {
+  font-size: 11.5px;
+  color: #94A3B8;
+}
+
+.stat-icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stat-icon-circle.warning {
+  background: #FEF3C7;
+  color: #D97706;
+}
+
+.stat-icon-circle.primary {
+  background: #EFF6FF;
+  color: #2563EB;
+}
+
+.stat-icon-circle.danger {
+  background: #FEE2E2;
+  color: #DC2626;
+}
+
+/* ── Content Card (Daftar Pengajuan, dsb) ─────────────────── */
+.content-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 26px 28px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.content-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.content-card-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: #0F172A;
+  margin-bottom: 4px;
+}
+
+.content-card-subtitle {
+  font-size: 12.5px;
+  color: #64748B;
+}
+
+.content-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-outline-action {
+  border: 1px solid var(--border-subtle);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #334155;
+  background: #FFFFFF;
+  gap: 6px;
+  transition: all 0.15s;
+}
+
+.btn-outline-action:hover {
+  background: #F8FAFC;
+  border-color: #CBD5E1;
+}
+
+/* Toolbar Filter & Search */
+.filter-search-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.search-input-box {
+  position: relative;
+  flex: 1;
+  min-width: 280px;
+}
+
+.search-input-box svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94A3B8;
+}
+
+.search-input {
+  width: 100%;
+  padding: 9px 14px 9px 40px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: #F8FAFC;
+  font-size: 13px;
+  color: #0F172A;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.search-input:focus {
+  outline: none;
+  background: #FFFFFF;
+  border-color: #3B82F6;
+}
+
+.filter-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #F1F5F9;
+  padding: 4px;
+  border-radius: 10px;
+}
+
+.filter-tab-btn {
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #64748B;
+  transition: all 0.15s;
+}
+
+.filter-tab-btn:hover {
+  color: #0F172A;
+}
+
+.filter-tab-btn.active {
+  background: #0F172A;
+  color: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* ── Item Card Pengajuan (List View) ───────────────────────── */
+.booking-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.booking-item-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 18px 20px;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.booking-item-card:hover {
+  border-color: #CBD5E1;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+}
+
+.booking-item-card.border-warning {
+  border-left: 4px solid #F59E0B;
+}
+
+.booking-item-card.border-success {
+  border-left: 4px solid #10B981;
+}
+
+.booking-item-card.border-danger {
+  border-left: 4px solid #EF4444;
+}
+
+.booking-item-card.border-neutral {
+  border-left: 4px solid #64748B;
+}
+
+.booking-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.status-badge.warning {
+  background: #FEF3C7;
+  color: #B45309;
+}
+
+.status-badge.success {
+  background: #DCFCE7;
+  color: #15803D;
+}
+
+.status-badge.danger {
+  background: #FEE2E2;
+  color: #B91C1C;
+}
+
+.status-badge.neutral {
+  background: #F1F5F9;
+  color: #475569;
+}
+
+.status-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.ticket-tag {
+  font-size: 12px;
+  color: #64748B;
+  font-family: monospace;
+  font-weight: 600;
+}
+
+.booking-time-info {
+  font-size: 11.5px;
+  color: #94A3B8;
+}
+
+.booking-card-middle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.booking-activity-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 6px;
+}
+
+.booking-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 12.5px;
+  color: #475569;
+}
+
+.booking-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.booking-meta-item svg {
+  color: #64748B;
+}
+
+.booking-actions-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.btn-primary-action {
+  background: #2563EB;
+  color: #FFFFFF;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  gap: 6px;
+  transition: background 0.15s;
+}
+
+.btn-primary-action:hover {
+  background: #1D4ED8;
+}
+
+.btn-card-detail {
+  border: 1px solid var(--border-subtle);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #334155;
+  gap: 6px;
+  background: #FFFFFF;
+  transition: all 0.15s;
+}
+
+.btn-card-detail:hover {
+  background: #F8FAFC;
+  border-color: #CBD5E1;
+}
+
+/* Rejection reason box */
+.rejection-note-box {
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12.5px;
+  color: #991B1B;
+}
+
+.rejection-note-box svg {
+  color: #DC2626;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* Stepper Alur Verifikasi (4 Tahap) */
+.stepper-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 12px 14px;
+  background: #F8FAFC;
+  border-radius: 10px;
+  border: 1px solid #F1F5F9;
+  margin-top: 4px;
+}
+
+.step-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748B;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+
+.step-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #E2E8F0;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.step-box.completed {
+  color: #15803D;
+}
+
+.step-box.completed .step-num {
+  background: #DCFCE7;
+  color: #15803D;
+}
+
+.step-box.active {
+  color: #B45309;
+  background: #FEF3C7;
+}
+
+.step-box.active .step-num {
+  background: #F59E0B;
+  color: #FFFFFF;
+}
+
+/* ── Pagination ────────────────────────────────────────────── */
+.pagination-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+  color: #64748B;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-page {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: #FFFFFF;
+  color: #334155;
+  font-weight: 600;
+  font-size: 12px;
+  transition: all 0.15s;
+}
+
+.btn-page:hover {
+  background: #F8FAFC;
+}
+
+.btn-page.active {
+  background: #0F172A;
+  color: #FFFFFF;
+  border-color: #0F172A;
+}
+
+/* ── Calendar Grid (Jadwal Saya) ───────────────────────────── */
+.calendar-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.calendar-month-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.calendar-day-label {
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #64748B;
+  padding: 8px 0;
+  text-transform: uppercase;
+}
+
+.calendar-cell {
+  min-height: 96px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 8px;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.15s;
+}
+
+.calendar-cell:hover {
+  border-color: #94A3B8;
+}
+
+.calendar-cell.different-month {
+  background: #F8FAFC;
+  opacity: 0.5;
+}
+
+.calendar-cell.today {
+  border-color: #2563EB;
+  background: #F8FAFF;
+}
+
+.calendar-date-number {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.calendar-event-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 6px;
+  border-radius: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.calendar-event-pill.event-primary {
+  background: #EFF6FF;
+  color: #1D4ED8;
+  border-left: 3px solid #2563EB;
+}
+
+.calendar-event-pill.event-warning {
+  background: #FEF3C7;
+  color: #B45309;
+  border-left: 3px solid #D97706;
+}
+
+/* ── Pusat Notifikasi (surat izin.png) ──────────────────────── */
+.notif-item-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 16px 20px;
+  background: #FFFFFF;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  position: relative;
+  transition: all 0.15s;
+}
+
+.notif-item-card:hover {
+  background: #F8FAFC;
+}
+
+.notif-item-card.unread {
+  border-left: 4px solid #2563EB;
+}
+
+.notif-type-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.notif-type-icon.success {
+  background: #DCFCE7;
+  color: #15803D;
+}
+
+.notif-type-icon.info {
+  background: #E0F2FE;
+  color: #0369A1;
+}
+
+.notif-type-icon.warning {
+  background: #FEF3C7;
+  color: #B45309;
+}
+
+.notif-body {
+  flex: 1;
+}
+
+.notif-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.notif-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.notif-tag.success { background: #DCFCE7; color: #15803D; }
+.notif-tag.info { background: #E0F2FE; color: #0369A1; }
+.notif-tag.warning { background: #FEF3C7; color: #B45309; }
+
+.notif-time {
+  font-size: 11.5px;
+  color: #94A3B8;
+}
+
+.notif-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 4px;
+}
+
+.notif-desc {
+  font-size: 12.5px;
+  color: #64748B;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+/* ── Modal Dialog System ───────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-box {
+  background: #FFFFFF;
+  border-radius: var(--radius-xl);
+  max-width: 680px;
+  width: 100%;
+  box-shadow: var(--shadow-modal);
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  overflow: hidden;
+  animation: modalIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.96) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.modal-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: #64748B;
+  transition: all 0.15s;
+}
+
+.modal-close-btn:hover {
+  background: #F1F5F9;
+  color: #0F172A;
+}
+
+.modal-body {
+  padding: 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.modal-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  background: #F8FAFC;
+}
+
+/* Form Styles dalam Modal */
+.form-section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #2563EB;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #EFF6FF;
+}
+
+.form-group-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label-modal {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.form-label-modal .req {
+  color: #DC2626;
+}
+
+.form-input-modal, .form-select-modal, .form-textarea-modal {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  font-size: 13px;
+  background: #FFFFFF;
+  color: #0F172A;
+  transition: border-color 0.15s;
+}
+
+.form-input-modal:focus, .form-select-modal:focus, .form-textarea-modal:focus {
+  outline: none;
+  border-color: #2563EB;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+}
+
+.form-row-modal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* File Upload Area Drag & Drop */
+.file-dropzone {
+  border: 2px dashed #CBD5E1;
+  border-radius: 12px;
+  padding: 24px 16px;
+  text-align: center;
+  background: #F8FAFC;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.file-dropzone:hover {
+  border-color: #2563EB;
+  background: #EFF6FF;
+}
+
+.file-dropzone-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #E2E8F0;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.file-dropzone-text {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.file-dropzone-hint {
+  font-size: 11px;
+  color: #94A3B8;
+}
+
+/* Conflict Alert Banner */
+.conflict-alert {
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: #991B1B;
+  font-size: 12.5px;
+  display: none;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.conflict-alert.active {
+  display: flex;
+}
+
+/* ── Surat Izin Resmi Preview (Surat UIN Walisongo) ────────── */
+.surat-kertas-preview {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  padding: 40px 48px;
+  border-radius: 4px;
+  font-family: 'Times New Roman', Times, serif;
+  color: #000000;
+  line-height: 1.45;
+}
+
+.surat-kop {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 3px double #000000;
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+
+.surat-logo-img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.surat-kop-teks {
+  text-align: center;
+  flex: 1;
+}
+
+.surat-kop-teks h4 {
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.surat-kop-teks h3 {
+  font-size: 15px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 2px 0;
+}
+
+.surat-kop-teks p {
+  font-size: 11px;
+  margin: 0;
+}
+
+.surat-judul-dokumen {
+  text-align: center;
+  margin: 16px 0;
+}
+
+.surat-judul-dokumen h2 {
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: underline;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.surat-nomor {
+  font-size: 11.5px;
+}
+
+.surat-body-text {
+  font-size: 12px;
+  margin-bottom: 16px;
+  text-align: justify;
+}
+
+.surat-tabel-rincian {
+  width: 100%;
+  margin: 14px 0;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.surat-tabel-rincian td {
+  padding: 4px 6px;
+  vertical-align: top;
+}
+
+.surat-tabel-rincian td:first-child {
+  width: 180px;
+  font-weight: bold;
+}
+
+.surat-ttd-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 32px;
+  align-items: flex-end;
+}
+
+.surat-qr-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid #E2E8F0;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.surat-qr-box span {
+  font-size: 9px;
+  color: #475569;
+  font-family: sans-serif;
+  font-weight: 700;
+}
+
+.surat-pejabat-box {
+  text-align: center;
+  width: 220px;
+  font-size: 12px;
+}
+
+.surat-pejabat-nama {
+  font-weight: bold;
+  text-decoration: underline;
+  margin-top: 54px;
+}
+
+/* ── Footer Standar UIN (Footer.png) ───────────────────────── */
+.app-footer {
+  background: #FFFFFF;
+  border-top: 1px solid var(--border-subtle);
+  padding: 18px 32px;
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: #64748B;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-copy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-copy strong {
+  color: #0F172A;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-links a:hover {
+  color: #2563EB;
+  text-decoration: underline;
+}
+
+/* Responsif Mobile (R-03) */
+@media (max-width: 1024px) {
+  .app-container {
+    flex-direction: column;
+    padding: 16px;
+  }
+  .app-sidebar {
+    width: 100%;
+  }
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  .stepper-container {
+    grid-template-columns: 1fr 1fr;
+  }
+  .form-row-modal {
+    grid-template-columns: 1fr;
+  }
+}

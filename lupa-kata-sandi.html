@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lupa Kata Sandi — SIM-FAS UIN Walisongo</title>
+  <link rel="stylesheet" href="css/auth.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+</head>
+<body>
+
+<div class="auth-layout">
+
+  <!-- ══ Panel Kiri: Branding ══════════════════════════════════ -->
+  <aside class="auth-brand" role="complementary" aria-label="Informasi SIM-FAS">
+    <div class="auth-logo">
+      <div class="auth-logo-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+      </div>
+      <div class="auth-logo-text">
+        <strong>SIM-FAS</strong>
+        <span>UIN Walisongo Semarang</span>
+      </div>
+    </div>
+
+    <div class="auth-brand-hero">
+      <p class="auth-eyebrow">Terhubung untuk Berkarya</p>
+      <h1 class="auth-headline">Setiap kegiatan hebat berawal dari ruang yang tepat.</h1>
+      <p class="auth-subline">Satu pintu untuk menemukan, meminjam, dan mengelola fasilitas UIN Walisongo Semarang.</p>
+      <div class="auth-brand-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Aman, transparan, dan terintegrasi.
+      </div>
+    </div>
+
+    <div class="auth-brand-stats">
+      <p class="auth-brand-stats-label">Ruang untuk seluruh sivitas.</p>
+      <p class="auth-brand-stats-items">48 fasilitas · 3 kampus · 1 akses terintegrasi</p>
+      <div class="auth-brand-stats-divider" aria-hidden="true"></div>
+      <p class="auth-brand-stats-org">UIN Walisongo Semarang<br>Universitas Islam Negeri Walisongo</p>
+    </div>
+  </aside>
+
+  <!-- ══ Panel Kanan: Form Lupa Kata Sandi ══════════════════════ -->
+  <main class="auth-form-panel" id="main-content">
+    
+    <!-- Tahap 1: Input Email (lupa pw.png) -->
+    <div class="auth-form-panel-inner" id="stage-input-email">
+      
+      <a href="index.html" class="auth-back-link" aria-label="Kembali ke halaman masuk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        Kembali ke beranda
+      </a>
+
+      <p class="auth-subbrand" aria-hidden="true">SIM-FAS · UIN WALISONGO</p>
+      <h2 class="auth-title">Lupa kata sandi?</h2>
+      <p class="auth-subtitle">Tidak apa-apa. Masukkan email terdaftar untuk menerima tautan pengaturan ulang kata sandi.</p>
+
+      <div class="auth-success-icon info-icon" aria-hidden="true" style="margin-bottom: 20px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #2563EB;"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+      </div>
+
+      <div class="form-error-banner" id="form-error" role="alert" aria-live="assertive">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+        <span id="form-error-text">Terjadi kesalahan. Silakan coba lagi.</span>
+      </div>
+
+      <form id="forgot-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="email">Email terdaftar</label>
+          <div class="form-input-wrap">
+            <input
+              class="form-input"
+              type="email"
+              id="email"
+              name="email"
+              placeholder="nama@student.walisongo.ac.id"
+              autocomplete="email"
+              required
+              aria-required="true"
+            />
+            <span class="form-input-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </span>
+          </div>
+          <span class="field-error" id="email-error" role="alert">Masukkan alamat email yang valid.</span>
+        </div>
+
+        <button type="submit" class="btn-primary" id="btn-submit-forgot">
+          <span class="btn-spinner" aria-hidden="true"></span>
+          <span class="btn-text" style="display:flex;align-items:center;gap:8px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><path d="m9 18 6-6-6-6"/></svg>
+            Kirim Tautan Pemulihan
+          </span>
+        </button>
+
+        <div class="auth-info-box visible" style="margin-top: 16px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <div>
+            <strong>Berlaku untuk Pengguna dan Admin</strong><br>
+            Gunakan email yang terhubung dengan akun Anda. Pemulihan kata sandi tidak mengubah status persetujuan akses Admin.
+          </div>
+        </div>
+
+        <a href="index.html" class="btn-secondary" style="margin-top: 14px; text-decoration: none;">
+          Kembali ke Halaman Masuk
+        </a>
+      </form>
+    </div>
+
+    <!-- Tahap 2: Email Terkirim (email terkirim.png) -->
+    <div class="auth-form-panel-inner" id="stage-sent" style="display:none;">
+      
+      <a href="index.html" class="auth-back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        Kembali ke beranda
+      </a>
+
+      <p class="auth-subbrand" aria-hidden="true">SIM-FAS · UIN WALISONGO</p>
+      <h2 class="auth-title">Periksa kotak masukmu</h2>
+      <p class="auth-subtitle">Jika email terdaftar, tautan pemulihan telah dikirim ke alamat berikut.</p>
+
+      <div class="auth-success-icon info-icon" aria-hidden="true" style="margin-bottom: 20px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#2563EB;"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      </div>
+
+      <div class="forgot-email-display">
+        <p class="forgot-email-label">EMAIL PEMULIHAN</p>
+        <p class="forgot-email-value" id="sent-target-email">email@walisongo.ac.id</p>
+        <p class="forgot-email-hint">Buka email dan ikuti tautannya. Tautan berlaku selama 30 menit dan hanya dapat digunakan satu kali.</p>
+      </div>
+
+      <div class="auth-ready-box" style="margin-bottom: 20px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <div>
+          <strong>Belum menerima email?</strong><br>
+          Periksa folder spam atau pastikan alamat email sudah benar. Anda dapat mengirim ulang setelah 60 detik.
+        </div>
+      </div>
+
+      <button type="button" class="forgot-resend-btn" id="btn-resend-link" disabled>
+        Kirim ulang dalam <span id="countdown-timer" style="margin-left:4px;">00:59</span>
+      </button>
+
+      <a href="#" class="forgot-email-other" id="btn-use-other-email">Gunakan alamat email lain</a>
+
+      <a href="index.html" class="btn-secondary" style="text-decoration:none;">
+        Kembali ke Halaman Masuk
+      </a>
+    </div>
+
+    <footer class="auth-form-footer">
+      <span>© 2026 UIN Walisongo Semarang</span>
+      <div class="auth-form-footer-links">
+        <a href="#">Privasi</a>
+        <a href="#">Bantuan</a>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<script type="module">
+  import { supabase } from './js/supabase-config.js';
+
+  const form = document.getElementById('forgot-form');
+  const emailInput = document.getElementById('email');
+  const emailError = document.getElementById('email-error');
+  const errorBanner = document.getElementById('form-error');
+  const errorText = document.getElementById('form-error-text');
+  const btnSubmit = document.getElementById('btn-submit-forgot');
+  const stageInput = document.getElementById('stage-input-email');
+  const stageSent = document.getElementById('stage-sent');
+  const targetEmailEl = document.getElementById('sent-target-email');
+  const btnResend = document.getElementById('btn-resend-link');
+  const timerEl = document.getElementById('countdown-timer');
+
+  let countdownInterval = null;
+
+  function startCountdown() {
+    let timeLeft = 60;
+    btnResend.disabled = true;
+    btnResend.classList.remove('ready');
+
+    if (countdownInterval) clearInterval(countdownInterval);
+
+    countdownInterval = setInterval(() => {
+      timeLeft--;
+      const secStr = timeLeft < 10 ? '0' + timeLeft : timeLeft;
+      timerEl.textContent = `00:${secStr}`;
+
+      if (timeLeft <= 0) {
+        clearInterval(countdownInterval);
+        btnResend.disabled = false;
+        btnResend.classList.add('ready');
+        btnResend.innerHTML = 'Kirim Ulang Sekarang';
+      }
+    }, 1000);
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorBanner.classList.remove('visible');
+    emailInput.classList.remove('error');
+    emailError.classList.remove('visible');
+
+    const email = emailInput.value.trim();
+    if (!email || !/\S+@\S+\.\S+/.test(email)) {
+      emailInput.classList.add('error');
+      emailError.classList.add('visible');
+      return;
+    }
+
+    btnSubmit.classList.add('loading');
+    btnSubmit.disabled = true;
+
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + '/index.html'
+      });
+
+      if (error) {
+        console.warn('Supabase reset password note:', error.message);
+      }
+
+      // Tetap lanjutkan ke tampilan sukses agar tidak membocorkan enumerasi user
+      targetEmailEl.textContent = email;
+      stageInput.style.display = 'none';
+      stageSent.style.display = 'flex';
+      startCountdown();
+
+    } catch (err) {
+      errorText.textContent = 'Terjadi kendala sistem: ' + err.message;
+      errorBanner.classList.add('visible');
+    } finally {
+      btnSubmit.classList.remove('loading');
+      btnSubmit.disabled = false;
+    }
+  });
+
+  document.getElementById('btn-use-other-email').addEventListener('click', (e) => {
+    e.preventDefault();
+    if (countdownInterval) clearInterval(countdownInterval);
+    stageSent.style.display = 'none';
+    stageInput.style.display = 'flex';
+    emailInput.value = '';
+    emailInput.focus();
+  });
+
+  btnResend.addEventListener('click', async () => {
+    if (btnResend.disabled) return;
+    const email = targetEmailEl.textContent;
+    btnResend.disabled = true;
+    btnResend.innerHTML = 'Mengirim...';
+    await supabase.auth.resetPasswordForEmail(email);
+    btnResend.innerHTML = 'Kirim ulang dalam <span id="countdown-timer" style="margin-left:4px;">00:59</span>';
+    startCountdown();
+  });
+</script>
+
+</body>
+</html>

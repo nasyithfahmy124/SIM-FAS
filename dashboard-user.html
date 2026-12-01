@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Pengguna — SIM-FAS UIN Walisongo</title>
+  
+  <!-- CSS Utama Dashboard -->
+  <link rel="stylesheet" href="css/user-dashboard.css" />
+
+  <!-- Library Pihak Ketiga via CDN -->
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <!-- QRCode.js untuk E-Pass & Surat Digital -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- html2pdf.js untuk export Surat Izin Resmi -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <!-- SheetJS (xlsx) untuk ekspor rekap ke Excel & CSV -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+  <!-- ── Topbar (Header - TopNavigation.png) ───────────────────── -->
+  <header class="topbar" role="banner">
+    <div class="topbar-brand">
+      <div class="topbar-logo-icon" aria-hidden="true">
+        <i data-lucide="building-2"></i>
+      </div>
+      <span class="topbar-logo-text">SIM-FAS UIN Walisongo</span>
+    </div>
+
+    <div class="topbar-actions">
+      <!-- Lonceng Notifikasi -->
+      <button class="notif-bell-btn" id="topbar-notif-btn" aria-label="Notifikasi" title="Pusat Notifikasi">
+        <i data-lucide="bell"></i>
+        <span class="notif-dot" id="topbar-notif-badge"></span>
+      </button>
+
+      <div class="topbar-divider" aria-hidden="true"></div>
+
+      <!-- User Profile Widget -->
+      <div class="user-profile-widget" id="user-profile-btn" title="Pengaturan Akun">
+        <div class="user-info-text">
+          <span class="user-info-name" id="topbar-user-name">Memuat...</span>
+          <span class="user-info-unit" id="topbar-user-unit">Mahasiswa</span>
+        </div>
+        <div class="user-avatar-circle" id="topbar-avatar" aria-hidden="true">
+          <i data-lucide="user"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Container App Shell ──────────────────────────────────── -->
+  <div class="app-container">
+    
+    <!-- ── Sidebar Kiri ──────────────────────────────────────── -->
+    <aside class="app-sidebar" role="navigation" aria-label="Navigasi Utama">
+      
+      <!-- Profil Mini User -->
+      <div class="sidebar-profile-card">
+        <div class="sidebar-avatar-circle" id="sidebar-avatar" aria-hidden="true">
+          <i data-lucide="user" style="width: 32px; height: 32px;"></i>
+        </div>
+        <h3 class="sidebar-user-name" id="sidebar-user-name">Memuat...</h3>
+        <span class="sidebar-user-role" id="sidebar-user-role">Ketua Ormawa</span>
+        <span class="sidebar-user-nim" id="sidebar-user-nim">NIM: -</span>
+      </div>
+
+      <!-- Menu Navigasi Sesuai Referensi Gambar -->
+      <nav class="sidebar-nav-card">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-item-icon"><i data-lucide="layout-grid"></i></span>
+          <span>Ringkasan Dashboard</span>
+          <span class="nav-item-arrow"><i data-lucide="chevron-right"></i></span>
+        </button>
+
+        <button class="nav-item" data-view="pengajuan-aktif">
+          <span class="nav-item-icon"><i data-lucide="file-clock"></i></span>
+          <span>Pengajuan Aktif</span>
+          <span class="nav-item-arrow"><i data-lucide="chevron-right"></i></span>
+        </button>
+
+        <button class="nav-item" data-view="riwayat">
+          <span class="nav-item-icon"><i data-lucide="history"></i></span>
+          <span>Riwayat Peminjaman</span>
+          <span class="nav-item-arrow"><i data-lucide="chevron-right"></i></span>
+        </button>
+
+        <button class="nav-item" data-view="jadwal">
+          <span class="nav-item-icon"><i data-lucide="calendar"></i></span>
+          <span>Jadwal Saya</span>
+          <span class="nav-item-arrow"><i data-lucide="chevron-right"></i></span>
+        </button>
+
+        <button class="nav-item" data-view="notifikasi">
+          <span class="nav-item-icon"><i data-lucide="bell-ring"></i></span>
+          <span>Notifikasi &amp; Surat Izin</span>
+          <span class="nav-item-arrow"><i data-lucide="chevron-right"></i></span>
+        </button>
+
+        <div class="nav-divider" aria-hidden="true"></div>
+
+        <button class="nav-item" data-view="pengaturan">
+          <span class="nav-item-icon"><i data-lucide="settings"></i></span>
+          <span>Pengaturan Akun</span>
+          <span class="nav-item-arrow"><i data-lucide="chevron-right"></i></span>
+        </button>
+
+        <button class="nav-item" id="btn-sop">
+          <span class="nav-item-icon"><i data-lucide="help-circle"></i></span>
+          <span>Pusat Bantuan / SOP</span>
+        </button>
+
+        <button class="nav-item logout" id="btn-logout">
+          <span class="nav-item-icon"><i data-lucide="log-out"></i></span>
+          <span>Keluar / Logout</span>
+        </button>
+      </nav>
+
+      <!-- Green Campus UIN Box -->
+      <div class="sidebar-green-campus">
+        <div class="green-campus-header">
+          <i data-lucide="shield-check"></i>
+          <span>Green Campus UIN</span>
+        </div>
+        <p class="green-campus-desc">
+          Semua arsip dan verifikasi 100% digital tanpa cetak kertas fisik demi kelestarian kampus hijau.
+        </p>
+      </div>
+
+    </aside>
+
+    <!-- ── Main Content Area (Kanan) ─────────────────────────── -->
+    <main class="app-main" id="main-app-content">
+
+      <!-- ========================================================
+           VIEW 1: RINGKASAN DASHBOARD (dasboard.png)
+           ======================================================== -->
+      <section class="view-section active" id="view-dashboard">
+        
+        <!-- Hero Banner Sambutan -->
+        <div class="hero-banner">
+          <div class="hero-content">
+            <div class="hero-tag">
+              <span class="hero-tag-dot"></span>
+              <span>Akun Terverifikasi: SI-AKAD &amp; Kemahasiswaan</span>
+            </div>
+            <h1 class="hero-title">Selamat Datang, <span class="user-first-name">Sivitas</span>! 👋</h1>
+            <p class="hero-subline">
+              Pantau status permohonan peminjaman ruangan kampusmu secara transparan dan terintegrasi dengan Biro Administrasi Umum.
+            </p>
+          </div>
+          <button class="btn-ajukan-baru" id="btn-open-ajukan-dash">
+            <span>Ajukan Peminjaman Baru</span>
+            <i data-lucide="plus-circle"></i>
+          </button>
+        </div>
+
+        <!-- 3 Kartu Statistik -->
+        <div class="stats-grid">
+          <!-- Card 1: Peminjaman Aktif -->
+          <div class="stat-card">
+            <div>
+              <p class="stat-label">Peminjaman Aktif</p>
+              <div class="stat-value-row">
+                <span class="stat-value" id="stat-aktif-count">0</span>
+                <span class="stat-pill warning">Dalam Proses</span>
+              </div>
+              <p class="stat-subtext" id="stat-aktif-sub">0 ruang sedang diverifikasi</p>
+            </div>
+            <div class="stat-icon-circle warning" aria-hidden="true">
+              <i data-lucide="clock"></i>
+            </div>
+          </div>
+
+          <!-- Card 2: Total Disetujui -->
+          <div class="stat-card">
+            <div>
+              <p class="stat-label">Total Disetujui</p>
+              <div class="stat-value-row">
+                <span class="stat-value" id="stat-setuju-count">0</span>
+                <span class="stat-pill primary">Tahun 2026</span>
+              </div>
+              <p class="stat-subtext" id="stat-setuju-sub">Tingkat persetujuan 100%</p>
+            </div>
+            <div class="stat-icon-circle primary" aria-hidden="true">
+              <i data-lucide="check-circle-2"></i>
+            </div>
+          </div>
+
+          <!-- Card 3: Perlu Revisi / Ditolak -->
+          <div class="stat-card">
+            <div>
+              <p class="stat-label">Perlu Revisi Dokumen</p>
+              <div class="stat-value-row">
+                <span class="stat-value" id="stat-revisi-count">0</span>
+                <span class="stat-pill danger">Perlu Tindakan</span>
+              </div>
+              <p class="stat-subtext" id="stat-revisi-sub">Proposal butuh lampiran TTD</p>
+            </div>
+            <div class="stat-icon-circle danger" aria-hidden="true">
+              <i data-lucide="alert-triangle"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daftar Pengajuan & Status Verifikasi -->
+        <div class="content-card">
+          <div class="content-card-header">
+            <div>
+              <h2 class="content-card-title">Daftar Pengajuan &amp; Status Verifikasi</h2>
+              <p class="content-card-subtitle">Daftar lengkap riwayat izin peminjaman gedung, ruang rapat, dan auditorium kampus.</p>
+            </div>
+            <div class="content-card-actions">
+              <button class="btn-outline-action" id="btn-ekspor-dashboard">
+                <i data-lucide="download"></i>
+                <span>Ekspor Rekap</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter & Search Toolbar -->
+          <div class="filter-search-toolbar">
+            <div class="search-input-box">
+              <i data-lucide="search"></i>
+              <input type="text" class="search-input" id="search-dashboard" placeholder="Cari berdasarkan nama kegiatan, kode tiket..." />
+            </div>
+            <div class="filter-tabs" id="filter-tabs-dashboard">
+              <button class="filter-tab-btn active" data-filter="semua">Semua</button>
+              <button class="filter-tab-btn" data-filter="menunggu">Menunggu Verifikasi</button>
+              <button class="filter-tab-btn" data-filter="disetujui">Disetujui</button>
+              <button class="filter-tab-btn" data-filter="ditolak">Ditolak/Revisi</button>
+            </div>
+          </div>
+
+          <!-- List Pengajuan Container -->
+          <div class="booking-items-list" id="list-pengajuan-dashboard">
+            <div style="text-align: center; padding: 40px; color: #94A3B8;">Memuat data pengajuan...</div>
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination-row">
+            <span id="pagination-info-dash">Menampilkan 0 dari total 0 pengajuan</span>
+            <div class="pagination-controls" id="pagination-controls-dash">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- ========================================================
+           VIEW 2: PENGAJUAN AKTIF (pengajuan aktif.png)
+           ======================================================== -->
+      <section class="view-section" id="view-pengajuan-aktif">
+        
+        <div class="hero-banner">
+          <div class="hero-content">
+            <div class="hero-tag">
+              <span class="hero-tag-dot"></span>
+              <span>Pelacakan Real-Time Terintegrasi Biro Administrasi</span>
+            </div>
+            <h1 class="hero-title">Pengajuan Aktif &amp; Pelacakan Fasilitas</h1>
+            <p class="hero-subline">
+              Kelola dan pantau permohonan peminjaman fasilitas yang sedang berjalan atau siap digunakan tanpa antre manual.
+            </p>
+          </div>
+          <button class="btn-ajukan-baru" id="btn-open-ajukan-aktif">
+            <span>Ajukan Peminjaman Baru</span>
+            <i data-lucide="plus-circle"></i>
+          </button>
+        </div>
+
+        <!-- Stat Bar Pengajuan Aktif -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div>
+              <p class="stat-label">TOTAL PENGAJUAN AKTIF</p>
+              <div class="stat-value-row">
+                <span class="stat-value" id="stat-pa-total">0</span>
+                <span class="stat-pill primary">Kegiatan berjalan</span>
+              </div>
+              <p class="stat-subtext" id="stat-pa-sub1">0 Menunggu · 0 Siap Pakai</p>
+            </div>
+            <div class="stat-icon-circle primary"><i data-lucide="file-text"></i></div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <p class="stat-label">MENUNGGU PERSETUJUAN</p>
+              <div class="stat-value-row">
+                <span class="stat-value" id="stat-pa-wait">0</span>
+                <span class="stat-pill warning">Tahap Biro</span>
+              </div>
+              <p class="stat-subtext">Estimasi verifikasi &lt; 24 jam</p>
+            </div>
+            <div class="stat-icon-circle warning"><i data-lucide="clock"></i></div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <p class="stat-label">DISETUJUI &amp; SIAP PAKAI</p>
+              <div class="stat-value-row">
+                <span class="stat-value" id="stat-pa-ready">0</span>
+                <span class="stat-pill success">E-Pass Terbit</span>
+              </div>
+              <p class="stat-subtext">QR Code check-in siap digunakan</p>
+            </div>
+            <div class="stat-icon-circle success"><i data-lucide="check-circle"></i></div>
+          </div>
+        </div>
+
+        <!-- Daftar Pengajuan Sedang Berjalan -->
+        <div class="content-card">
+          <div class="content-card-header">
+            <div>
+              <h2 class="content-card-title">Daftar Pengajuan Sedang Berjalan</h2>
+              <p class="content-card-subtitle">Pantau status, surat perizinan, dan tiket E-Pass ruangan kampus secara instan.</p>
+            </div>
+            <div class="content-card-actions">
+              <button class="btn-outline-action" id="btn-ekspor-aktif">
+                <i data-lucide="download"></i>
+                <span>Ekspor Rekap</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- List Aktif -->
+          <div class="booking-items-list" id="list-pengajuan-aktif">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Info Pembatalan/Perubahan Jadwal -->
+          <div style="background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 12px; padding: 14px 18px; display: flex; align-items: flex-start; gap: 12px;">
+            <i data-lucide="info" style="color: #2563EB; flex-shrink: 0; margin-top: 2px;"></i>
+            <div style="font-size: 12.5px; color: #1E40AF; line-height: 1.5;">
+              <strong>Butuh perubahan tanggal atau pembatalan?</strong><br>
+              Pengajuan yang telah berstatus <strong>Disetujui</strong> hanya dapat dijadwalkan ulang minimal <strong>H-2</strong> sebelum kegiatan berlangsung melalui loket Biro Administrasi Sarpras Kampus 3.
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- ========================================================
+           VIEW 3: RIWAYAT & ARSIP PEMINJAMAN (riwayat peminjaman.png)
+           ======================================================== -->
+      <section class="view-section" id="view-riwayat">
+        
+        <div class="hero-banner">
+          <div class="hero-content">
+            <div class="hero-tag">
+              <span class="hero-tag-dot"></span>
+              <span>Arsip Digital Terintegrasi</span>
+            </div>
+            <h1 class="hero-title">Riwayat &amp; Arsip Peminjaman Fasilitas</h1>
+            <p class="hero-subline">
+              Daftar seluruh riwayat peminjaman ruangan dan gedung yang telah selesai, ditolak, atau dibatalkan.
+            </p>
+          </div>
+          <button class="btn-outline-action" id="btn-ekspor-riwayat" style="background: #FFFFFF; color: #0F172A; padding: 12px 18px; font-weight: 700; border-radius: 10px;">
+            <i data-lucide="download"></i>
+            <span>Ekspor Laporan (Excel)</span>
+          </button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div>
+              <p class="stat-label">TOTAL RIWAYAT</p>
+              <div class="stat-value-row">
+                <span class="stat-value" id="stat-rw-total">0</span>
+              </div>
+              <p class="stat-subtext">Tercatat sejak sistem aktif</p>
+            </div>
+            <div class="stat-icon-circle primary"><i data-lucide="archive"></i></div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <p class="stat-label">SELESAI SEMPURNA</p>
+              <div class="stat-value-row">
+                <span class="stat-value" id="stat-rw-selesai">0</span>
+                <span class="stat-pill success" id="stat-rw-persen">100% Sukses</span>
+              </div>
+              <p class="stat-subtext">Berita acara &amp; fasilitas aman</p>
+            </div>
+            <div class="stat-icon-circle success"><i data-lucide="check-check"></i></div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <p class="stat-label">DITOLAK / BATAL</p>
+              <div class="stat-value-row">
+                <span class="stat-value" id="stat-rw-batal">0</span>
+                <span class="stat-pill danger" id="stat-rw-batal-persen">0% Batal</span>
+              </div>
+              <p class="stat-subtext">Bentrok jadwal atau penyesuaian</p>
+            </div>
+            <div class="stat-icon-circle danger"><i data-lucide="x-circle"></i></div>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div class="content-card-header">
+            <div>
+              <h2 class="content-card-title">Arsip Penggunaan Ruang &amp; Gedung</h2>
+              <p class="content-card-subtitle">Daftar lengkap arsip peminjaman yang sudah berakhir masanya.</p>
+            </div>
+          </div>
+
+          <div class="filter-search-toolbar">
+            <div class="search-input-box">
+              <i data-lucide="search"></i>
+              <input type="text" class="search-input" id="search-riwayat" placeholder="Cari berdasarkan nama kegiatan, kode tiket, atau gedung..." />
+            </div>
+            <div class="filter-tabs" id="filter-tabs-riwayat">
+              <button class="filter-tab-btn active" data-filter="semua">Semua</button>
+              <button class="filter-tab-btn" data-filter="selesai">Selesai</button>
+              <button class="filter-tab-btn" data-filter="ditolak">Ditolak</button>
+              <button class="filter-tab-btn" data-filter="dibatalkan">Dibatalkan</button>
+            </div>
+          </div>
+
+          <div class="booking-items-list" id="list-riwayat-container">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- ========================================================
+           VIEW 4: JADWAL SAYA (Kalender Bulanan Personal)
+           ======================================================== -->
+      <section class="view-section" id="view-jadwal">
+        
+        <div class="content-card">
+          <div class="content-card-header">
+            <div>
+              <h2 class="content-card-title">Kalender Jadwal Kegiatan Saya</h2>
+              <p class="content-card-subtitle">Visualisasi jadwal penggunaan ruangan kampus yang telah disetujui atau diajukan.</p>
+            </div>
+            <div class="content-card-actions">
+              <button class="btn-primary-action" id="btn-ajukan-dari-jadwal">
+                <i data-lucide="plus"></i>
+                <span>Ajukan Tanggal Baru</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="calendar-widget">
+            <div class="calendar-header">
+              <h3 class="calendar-month-title" id="cal-month-title">Oktober 2026</h3>
+              <div style="display: flex; gap: 8px;">
+                <button class="btn-outline-action" id="cal-prev-btn"><i data-lucide="chevron-left"></i> Bulan Lalu</button>
+                <button class="btn-outline-action" id="cal-today-btn">Hari Ini</button>
+                <button class="btn-outline-action" id="cal-next-btn">Bulan Depan <i data-lucide="chevron-right"></i></button>
+              </div>
+            </div>
+
+            <!-- Kalender Grid -->
+            <div class="calendar-grid">
+              <div class="calendar-day-label">Minggu</div>
+              <div class="calendar-day-label">Senin</div>
+              <div class="calendar-day-label">Selasa</div>
+              <div class="calendar-day-label">Rabu</div>
+              <div class="calendar-day-label">Kamis</div>
+              <div class="calendar-day-label">Jumat</div>
+              <div class="calendar-day-label">Sabtu</div>
+            </div>
+
+            <div class="calendar-grid" id="calendar-cells-container">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- ========================================================
+           VIEW 5: NOTIFIKASI & SURAT IZIN (surat izin.png)
+           ======================================================== -->
+      <section class="view-section" id="view-notifikasi">
+        
+        <div class="hero-banner" style="background: linear-gradient(135deg, #1E1B4B 0%, #312E81 50%, #4338CA 100%);">
+          <div class="hero-content">
+            <div class="hero-tag">
+              <span class="hero-tag-dot" style="background: #38BDF8;"></span>
+              <span>Pusat Notifikasi &amp; Surat Digital</span>
+            </div>
+            <h1 class="hero-title">Notifikasi &amp; Surat Izin Resmi</h1>
+            <p class="hero-subline">
+              Pantau pemberitahuan status permohonan fasilitas dan unduh lembar surat izin resmi dari Biro Sarpras UIN Walisongo.
+            </p>
+          </div>
+          <div style="display: flex; gap: 10px; z-index: 1;">
+            <button class="btn-outline-action" id="btn-read-all-notif" style="background: rgba(255,255,255,0.15); color: #FFFFFF; border-color: rgba(255,255,255,0.25);">
+              <i data-lucide="check-check"></i>
+              <span>Tandai Semua Dibaca</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div class="filter-tabs" id="filter-tabs-notif" style="align-self: flex-start;">
+            <button class="filter-tab-btn active" data-filter="semua">Semua</button>
+            <button class="filter-tab-btn" data-filter="surat_izin_terbit">Surat Izin Terbit</button>
+            <button class="filter-tab-btn" data-filter="verifikasi_selesai">Menunggu Verifikasi</button>
+            <button class="filter-tab-btn" data-filter="info_sarpas">Pemberitahuan Sistem</button>
+          </div>
+
+          <div class="booking-items-list" id="list-notifikasi-container">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Loket Bantuan WA Banner -->
+          <div style="background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 12px; padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+            <div style="display: flex; align-items: center; gap: 14px;">
+              <div style="width: 44px; height: 44px; background: #DCFCE7; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #16A34A;">
+                <i data-lucide="message-square"></i>
+              </div>
+              <div>
+                <h4 style="font-size: 14px; font-weight: 700; color: #14532D; margin-bottom: 2px;">Butuh Konfirmasi Khusus?</h4>
+                <p style="font-size: 12.5px; color: #166534;">Loket Biro Sarpras Gd. Rektorat Lt. 1 / Layanan WhatsApp: <strong>0812-3456-7890</strong></p>
+              </div>
+            </div>
+            <a href="https://wa.me/6281234567890" target="_blank" class="btn-primary-action" style="background: #16A34A; text-decoration: none;">
+              <i data-lucide="phone-call"></i>
+              <span>Chat WA Petugas</span>
+            </a>
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- ========================================================
+           VIEW 6: PENGATURAN AKUN (Pengaturan akun.png)
+           ======================================================== -->
+      <section class="view-section" id="view-pengaturan">
+        <div class="content-card">
+          <div class="content-card-header">
+            <div>
+              <h2 class="content-card-title">Pengaturan Akun &amp; Profil Pengguna</h2>
+              <p class="content-card-subtitle">Kelola informasi profil, kontak ormawa, dan preferensi keamanan SIM-FAS.</p>
+            </div>
+            <button class="btn-primary-action" id="btn-save-profile">
+              <i data-lucide="save"></i>
+              <span>Simpan Perubahan</span>
+            </button>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div class="form-group-modal">
+              <label class="form-label-modal">Nama Lengkap</label>
+              <input type="text" class="form-input-modal" id="set-full-name" />
+            </div>
+            <div class="form-group-modal">
+              <label class="form-label-modal">NIM / NIP (Sesuai SI-AKAD)</label>
+              <input type="text" class="form-input-modal" id="set-nim" readonly style="background: #F1F5F9;" />
+            </div>
+            <div class="form-group-modal">
+              <label class="form-label-modal">Email Kampus</label>
+              <input type="email" class="form-input-modal" id="set-email" readonly style="background: #F1F5F9;" />
+            </div>
+            <div class="form-group-modal">
+              <label class="form-label-modal">Nomor WhatsApp (Aktif Notifikasi)</label>
+              <input type="tel" class="form-input-modal" id="set-phone" />
+            </div>
+            <div class="form-group-modal">
+              <label class="form-label-modal">Fakultas</label>
+              <input type="text" class="form-input-modal" id="set-fakultas" readonly style="background: #F1F5F9;" />
+            </div>
+            <div class="form-group-modal">
+              <label class="form-label-modal">Lembaga / Organisasi Mahasiswa</label>
+              <input type="text" class="form-input-modal" id="set-organisasi" placeholder="Misal: DEMA FITK / UKM Musik" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+  <!-- ============================================================
+       MODAL 1: FORM AJUKAN PEMINJAMAN (3 BAGIAN + VALIDASI H-3)
+       ============================================================ -->
+  <div class="modal-overlay" id="modal-ajukan">
+    <div class="modal-box" style="max-width: 720px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Formulir Pengajuan Peminjaman Ruangan</h3>
+        <button class="modal-close-btn" id="close-modal-ajukan" aria-label="Tutup"><i data-lucide="x"></i></button>
+      </div>
+
+      <form id="form-ajukan-peminjaman">
+        <div class="modal-body">
+          
+          <!-- Alert bentrok atau validasi H-3 -->
+          <div class="conflict-alert" id="form-conflict-alert">
+            <i data-lucide="alert-circle"></i>
+            <span id="form-conflict-msg">Jadwal bentrok atau tidak memenuhi syarat.</span>
+          </div>
+
+          <!-- BAGIAN 1: INFORMASI KEGIATAN -->
+          <div class="form-section-title">1. Informasi Kegiatan &amp; Penanggung Jawab</div>
+          
+          <div class="form-group-modal">
+            <label class="form-label-modal">Nama Kegiatan <span class="req">*</span></label>
+            <input type="text" class="form-input-modal" id="in-activity-name" placeholder="Misal: Workshop Nasional UI/UX &amp; Green Tech" required />
+          </div>
+
+          <div class="form-row-modal">
+            <div class="form-group-modal">
+              <label class="form-label-modal">Organisasi / Lembaga Pengusul <span class="req">*</span></label>
+              <input type="text" class="form-input-modal" id="in-organization" placeholder="Misal: DEMA FITK" required />
+            </div>
+            <div class="form-group-modal">
+              <label class="form-label-modal">Penanggung Jawab (PIC) <span class="req">*</span></label>
+              <input type="text" class="form-input-modal" id="in-pic-name" placeholder="Nama Ketua Panitia / PIC" required />
+            </div>
+          </div>
+
+          <!-- BAGIAN 2: RUANGAN & WAKTU (VALIDASI H-3 & BENTROK) -->
+          <div class="form-section-title">2. Pemilihan Fasilitas &amp; Waktu</div>
+
+          <div class="form-group-modal">
+            <label class="form-label-modal">Pilih Fasilitas / Ruangan Kampus <span class="req">*</span></label>
+            <select class="form-select-modal" id="in-facility-id" required>
+              <option value="">-- Pilih Fasilitas Tersedia --</option>
+            </select>
+            <span style="font-size: 11.5px; color: #64748B;" id="facility-detail-hint">Pilih ruangan untuk melihat kapasitas &amp; sarana.</span>
+          </div>
+
+          <div class="form-row-modal">
+            <div class="form-group-modal">
+              <label class="form-label-modal">Waktu Mulai <span class="req">*</span> (Min. H-3)</label>
+              <input type="datetime-local" class="form-input-modal" id="in-start-time" required />
+            </div>
+            <div class="form-group-modal">
+              <label class="form-label-modal">Waktu Selesai <span class="req">*</span></label>
+              <input type="datetime-local" class="form-input-modal" id="in-end-time" required />
+            </div>
+          </div>
+
+          <div class="form-row-modal">
+            <div class="form-group-modal">
+              <label class="form-label-modal">Estimasi Jumlah Peserta <span class="req">*</span></label>
+              <input type="number" class="form-input-modal" id="in-attendees" min="1" placeholder="Misal: 150" required />
+            </div>
+            <div class="form-group-modal">
+              <label class="form-label-modal">Dukungan Sarana Tambahan</label>
+              <input type="text" class="form-input-modal" id="in-extra" placeholder="Contoh: Videotron, 2 Mic Wireless, AC 12:00" />
+            </div>
+          </div>
+
+          <!-- BAGIAN 3: UNGGAH DOKUMEN PROPOSAL RESMI -->
+          <div class="form-section-title">3. Dokumen Pendukung (Proposal Kegiatan)</div>
+
+          <div class="form-group-modal">
+            <label class="form-label-modal">Surat Permohonan / Proposal (Format PDF, Maks 5 MB) <span class="req">*</span></label>
+            <div class="file-dropzone" id="dropzone-proposal">
+              <div class="file-dropzone-icon"><i data-lucide="file-up"></i></div>
+              <p class="file-dropzone-text" id="file-chosen-text">Klik atau tarik file proposal PDF ke sini</p>
+              <p class="file-dropzone-hint">Harus bertanda tangan basah / digital pimpinan ormawa/dosen</p>
+              <input type="file" id="in-proposal-file" accept="application/pdf" style="display:none;" />
+            </div>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-outline-action" id="cancel-ajukan-btn">Batal</button>
+          <button type="submit" class="btn-primary-action" id="submit-ajukan-btn">
+            <i data-lucide="send"></i>
+            <span>Kirim Pengajuan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       MODAL 2: TAMPILKAN E-PASS QR CODE (QRCode.js)
+       ============================================================ -->
+  <div class="modal-overlay" id="modal-epass">
+    <div class="modal-box" style="max-width: 440px; text-align: center;">
+      <div class="modal-header">
+        <h3 class="modal-title">E-Pass Akses Ruangan Resmi</h3>
+        <button class="modal-close-btn" id="close-modal-epass"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" style="align-items: center; padding: 30px;">
+        <span class="hero-tag" style="background: #EFF6FF; color: #1D4ED8; font-weight: 700;" id="epass-modal-ticket">#REQ-2026-0000</span>
+        <h2 style="font-size: 18px; font-weight: 800; color: #0F172A; margin: 8px 0 4px;" id="epass-modal-activity">Nama Kegiatan</h2>
+        <p style="font-size: 13px; color: #64748B; margin-bottom: 20px;" id="epass-modal-room">Gedung Kampus UIN Walisongo</p>
+
+        <!-- Container QR Code -->
+        <div style="background: #FFFFFF; padding: 16px; border-radius: 14px; border: 2px dashed #CBD5E1; display: inline-block;">
+          <div id="epass-qrcode-canvas" style="width: 200px; height: 200px; display: flex; align-items: center; justify-content: center;"></div>
+        </div>
+
+        <p style="font-size: 11.5px; color: #64748B; margin-top: 16px; line-height: 1.45;">
+          Tunjukkan QR Code ini kepada petugas keamanan atau teknisi sarpras di lokasi sebelum memasuki ruangan.
+        </p>
+      </div>
+      <div class="modal-footer" style="justify-content: center;">
+        <button class="btn-primary-action" id="btn-download-epass-card">
+          <i data-lucide="download"></i>
+          <span>Unduh Kartu E-Pass</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       MODAL 3: PRATINJAU SURAT IZIN RESMI UIN WALISONGO (surat.png)
+       ============================================================ -->
+  <div class="modal-overlay" id="modal-surat">
+    <div class="modal-box" style="max-width: 820px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Pratinjau Lembar Surat Izin Resmi</h3>
+        <div style="display: flex; gap: 8px;">
+          <button class="btn-outline-action" id="btn-print-surat"><i data-lucide="printer"></i> Cetak</button>
+          <button class="btn-primary-action" id="btn-download-pdf-surat"><i data-lucide="file-down"></i> Unduh PDF</button>
+          <button class="modal-close-btn" id="close-modal-surat"><i data-lucide="x"></i></button>
+        </div>
+      </div>
+
+      <div class="modal-body" style="background: #525659; padding: 24px;">
+        
+        <!-- Lembar Kertas Surat Resmi Berkop UIN Walisongo -->
+        <div class="surat-kertas-preview" id="surat-dokumen-cetak">
+          
+          <!-- Kop Surat Resmi -->
+          <div class="surat-kop">
+            <!-- Logo Kampus Placeholder atau Ikon Kementerian -->
+            <div style="width: 68px; height: 68px; border: 2px solid #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: bold; text-align: center; line-height: 1.1;">
+              KEMENAG<br>UIN WS
+            </div>
+            <div class="surat-kop-teks">
+              <h4>KEMENTERIAN AGAMA REPUBLIK INDONESIA</h4>
+              <h3>UNIVERSITAS ISLAM NEGERI WALISONGO SEMARANG</h3>
+              <h4>BIRO UMUM, PERENCANAAN DAN KEUANGAN</h4>
+              <p>Jl. Prof. Dr. Hamka Kampus III Ngaliyan Telp. (024) 7604554 Semarang 50185</p>
+              <p style="font-size: 10px;">Laman: www.walisongo.ac.id | Pos-el: info@walisongo.ac.id</p>
+            </div>
+          </div>
+
+          <!-- Judul Dokumen -->
+          <div class="surat-judul-dokumen">
+            <h2>SURAT KETERANGAN IZIN PENGGUNAAN SARANA DAN PRASARANA</h2>
+            <p class="surat-nomor" id="surat-no-surat">Nomor: B-1042/Un.10.3/R.3/KS.01/10/2026</p>
+          </div>
+
+          <p class="surat-body-text">
+            Berdasarkan verifikasi administrasi dan kelayakan teknis permohonan yang diajukan melalui Sistem Informasi Manajemen Fasilitas (SIM-FAS), Kepala Biro Umum memberikan izin penggunaan sarana dan prasarana kampus kepada:
+          </p>
+
+          <table class="surat-tabel-rincian">
+            <tr>
+              <td>Nama Lembaga / Pemohon</td>
+              <td id="surat-val-pemohon">: -</td>
+            </tr>
+            <tr>
+              <td>Penanggung Jawab (PIC)</td>
+              <td id="surat-val-pic">: -</td>
+            </tr>
+            <tr>
+              <td>Nama Kegiatan</td>
+              <td id="surat-val-kegiatan">: -</td>
+            </tr>
+            <tr>
+              <td>Fasilitas / Ruangan</td>
+              <td id="surat-val-ruangan">: -</td>
+            </tr>
+            <tr>
+              <td>Hari / Tanggal / Jam</td>
+              <td id="surat-val-jadwal">: -</td>
+            </tr>
+            <tr>
+              <td>Estimasi Peserta</td>
+              <td id="surat-val-peserta">: -</td>
+            </tr>
+            <tr>
+              <td>Sarana Pendukung Disetujui</td>
+              <td id="surat-val-sarana">: Sound System, Pendingin Ruangan (AC), Proyektor</td>
+            </tr>
+            <tr>
+              <td>Nomor Tiket Registrasi</td>
+              <td id="surat-val-tiket">: #REQ-2026-0000</td>
+            </tr>
+          </table>
+
+          <p class="surat-body-text">
+            Peminjam wajib mematuhi seluruh tata tertib dan SOP Pemakaian Fasilitas UIN Walisongo, menjaga kebersihan, ketertiban, serta bertanggung jawab penuh atas segala kerusakan sarana inventaris selama kegiatan berlangsung.
+          </p>
+
+          <!-- Tanda Tangan & QR Digital -->
+          <div class="surat-ttd-row">
+            <div class="surat-qr-box">
+              <div id="surat-qr-code" style="width: 80px; height: 80px;"></div>
+              <span>TEREGIS DIGITAL TTE</span>
+              <span style="font-size: 8px;" id="surat-tte-hash">UIN-FAS-VERIFIED</span>
+            </div>
+
+            <div class="surat-pejabat-box">
+              <p>Semarang, <span id="surat-tgl-terbit">Oktober 2026</span></p>
+              <p>Kepala Biro Umum &amp; Keuangan</p>
+              <p class="surat-pejabat-nama">M. Syarifuddin, S.Kom., M.Kom.</p>
+              <p>NIP. 198504122011011002</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ── Footer (Footer.png) ─────────────────────────────────── -->
+  <footer class="app-footer">
+    <div class="footer-copy">
+      <strong>SIM-FAS UIN Walisongo</strong>
+      <span>© 2026 UIN Walisongo Semarang. All Rights Reserved. Green Campus Excellence.</span>
+    </div>
+    <div class="footer-links">
+      <a href="#">Kebijakan Privasi</a>
+      <a href="#">Syarat &amp; Ketentuan</a>
+      <a href="#">SOP Peminjaman</a>
+      <a href="#">Pusat Bantuan</a>
+      <a href="#">Kontak Kampus</a>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       LOGIKA CLIENT-SIDE (Vanilla JS Module)
+       ============================================================ -->
+  <script type="module">
+    import { supabase, getCurrentProfile, formatTanggal, formatJam, getStatusLabel } from './js/supabase-config.js';
+
+    // State Aplikasi
+    let currentProfile = null;
+    let facilitiesList = [];
+    let bookingsList = [];
+    let activeFilter = 'semua';
+    let searchQuery = '';
+
+    // Inisialisasi Lucide
+    function refreshIcons() {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    // ── 1. Bootstrapping & Auth Check ─────────────────────────────
+    async function initApp() {
+      try {
+        currentProfile = await getCurrentProfile();
+
+        // Proteksi Auth Guard: Jika login sebagai admin, arahkan ke dashboard admin
+        if (currentProfile && currentProfile.role === 'admin') {
+          window.location.href = 'dashboard-admin.html';
+          return;
+        }
+
+        if (!currentProfile) {
+          // Jika belum login via Supabase Auth (misal saat pratinjau langsung file di browser),
+          // gunakan data profil default Ahmad Fauzi (sesuai persis referensi dasboard.png) agar tidak mental.
+          console.warn('[SIM-FAS] Sesi auth belum aktif, mengaktifkan mode demo Ahmad Fauzi');
+          currentProfile = {
+            id: 'demo-user-fauzi',
+            full_name: 'Ahmad Fauzi',
+            nim_nip: '2101036049',
+            email: 'ahmad.fauzi@student.walisongo.ac.id',
+            phone: '0812-3456-7890',
+            fakultas: 'Fakultas Ilmu Tarbiyah dan Keguruan (FITK)',
+            jenis_pengguna: 'Mahasiswa',
+            organisasi: 'DEMA FITK',
+            jabatan: 'Ketua DEMA FITK',
+            role: 'user'
+          };
+        }
+
+        // Tampilkan Nama & Unit di Topbar & Sidebar
+        const firstName = currentProfile.full_name ? currentProfile.full_name.split(' ')[0] : 'Sivitas';
+        document.querySelectorAll('.user-first-name').forEach(el => el.textContent = firstName);
+        document.getElementById('topbar-user-name').textContent = currentProfile.full_name || 'Pengguna';
+        document.getElementById('topbar-user-unit').textContent = currentProfile.organisasi || currentProfile.fakultas || 'Mahasiswa';
+        
+        document.getElementById('sidebar-user-name').textContent = currentProfile.full_name || 'Pengguna';
+        document.getElementById('sidebar-user-role').textContent = currentProfile.jabatan || currentProfile.jenis_pengguna || 'Mahasiswa Aktif';
+        document.getElementById('sidebar-user-nim').textContent = 'NIM: ' + (currentProfile.nim_nip || '-');
+
+        // Isi form pengaturan profil
+        document.getElementById('set-full-name').value = currentProfile.full_name || '';
+        document.getElementById('set-nim').value = currentProfile.nim_nip || '';
+        document.getElementById('set-email').value = currentProfile.email || '';
+        document.getElementById('set-phone').value = currentProfile.phone || '';
+        document.getElementById('set-fakultas').value = currentProfile.fakultas || '';
+        document.getElementById('set-organisasi').value = currentProfile.organisasi || '';
+
+        // Muat data Fasilitas & Booking
+        await loadFacilities();
+        await loadBookings();
+        renderCalendar();
+        await loadNotifications();
+
+      } catch (err) {
+        console.error('Error saat inisialisasi app:', err);
+      } finally {
+        refreshIcons();
+      }
+    }
+
+    // ── 2. Muat Data Fasilitas ────────────────────────────────────
+    async function loadFacilities() {
+      let data = null;
+      try {
+        const res = await supabase
+          .from('facilities')
+          .select('*')
+          .eq('is_active', true)
+          .order('name');
+        data = res.data;
+      } catch (e) {
+        console.warn('Gagal fetch fasilitas dari Supabase, memakai fallback seed:', e);
+      }
+
+      if (!data || data.length === 0) {
+        data = [
+          { id: 'fac-1', name: 'Auditorium II Prof. Ismail Yaqub', campus: 'Kampus 3', capacity: 1200, location: 'Gedung ISDB Kampus 3', area_m2: 850, description: 'Auditorium modern peredam suara dan videotron utama.' },
+          { id: 'fac-2', name: 'GOR Kampus 1', campus: 'Kampus 1', capacity: 500, location: 'Kompleks Olahraga Kampus 1', area_m2: 1200, description: 'Gedung olahraga indoor multifungsi.' },
+          { id: 'fac-3', name: 'Ruang Teater FST Lt. 4', campus: 'Kampus 3', capacity: 150, location: 'Gedung FST Lt. 4 Kampus 3', area_m2: 280, description: 'Ruang teater kursi bertingkat.' },
+          { id: 'fac-4', name: 'Ruang Sidang Senat ISDB Lt. 2', campus: 'Kampus 3', capacity: 80, location: 'Gedung ISDB Lt. 2 Kampus 3', area_m2: 120, description: 'Ruang rapat senat & pimpinan.' },
+          { id: 'fac-5', name: 'Hall KH. Sholeh Darat', campus: 'Kampus 1', capacity: 350, location: 'Gedung Rektorat Kampus 1', area_m2: 500, description: 'Aula representatif serbaguna.' },
+          { id: 'fac-6', name: 'Gedung Serbaguna (GSG) Kampus 1', campus: 'Kampus 1', capacity: 800, location: 'Kampus 1 Walisongo', area_m2: 1500, description: 'Gedung serbaguna kapasitas besar.' },
+          { id: 'fac-7', name: 'Auditorium Kampus 2', campus: 'Kampus 2', capacity: 300, location: 'Kampus 2 Kalibanteng', area_m2: 450, description: 'Auditorium kegiatan akademik.' },
+          { id: 'fac-8', name: 'Ruang Kuliah F-204', campus: 'Kampus 3', capacity: 60, location: 'Gedung FSH Kampus 3', area_m2: 80, description: 'Ruang kuliah dan diskusi ormawa.' }
+        ];
+      }
+
+      facilitiesList = data;
+      const selectEl = document.getElementById('in-facility-id');
+      selectEl.innerHTML = '<option value="">-- Pilih Fasilitas Tersedia --</option>';
+      data.forEach(fac => {
+        const opt = document.createElement('option');
+        opt.value = fac.id;
+        opt.textContent = `${fac.name} (${fac.campus} · Kapasitas: ${fac.capacity} orang)`;
+        selectEl.appendChild(opt);
+      });
+    }
+
+    // Info detail fasilitas saat dropdown berubah
+    document.getElementById('in-facility-id').addEventListener('change', (e) => {
+      const fac = facilitiesList.find(f => f.id === e.target.value);
+      const hint = document.getElementById('facility-detail-hint');
+      if (fac) {
+        hint.textContent = `Lokasi: ${fac.location} · Luas: ${fac.area_m2 || '-'} m² · Deskripsi: ${fac.description ? fac.description.substring(0, 100) + '...' : ''}`;
+      } else {
+        hint.textContent = 'Pilih ruangan untuk melihat kapasitas & sarana.';
+      }
+    });
+
+    // ── 3. Muat Data Bookings ─────────────────────────────────────
+    async function loadBookings() {
+      let data = null;
+      try {
+        const res = await supabase
+          .from('bookings')
+          .select('*, facilities(name, location, campus, capacity)')
+          .eq('user_id', currentProfile.id)
+          .order('created_at', { ascending: false });
+        data = res.data;
+      } catch (e) {
+        console.warn('Gagal fetch bookings dari Supabase:', e);
+      }
+
+      // Jika data di DB belum ada atau masih kosong, siapkan 4 item default sesuai gambar dasboard.png
+      if (!data || data.length === 0) {
+        data = [
+          {
+            id: 'bk-1',
+            ticket_id: '#REQ-2025-1012',
+            activity_name: 'Workshop Nasional UI/UX & Green Tech',
+            organization: 'DEMA FITK',
+            pic_name: 'Ahmad Fauzi',
+            facility_id: 'fac-1',
+            facilities: { name: 'Auditorium Kampus 3', location: 'Gedung ISDB Kampus 3', campus: 'Kampus 3', capacity: 1200 },
+            start_time: '2026-10-16T13:00:00+07:00',
+            end_time: '2026-10-16T16:30:00+07:00',
+            attendees: 120,
+            status: 'menunggu_verifikasi',
+            created_at: '2026-10-12T09:00:00+07:00'
+          },
+          {
+            id: 'bk-2',
+            ticket_id: '#REQ-2025-1002',
+            activity_name: 'Rapat Kerja Tahunan Ormawa 2026',
+            organization: 'DEMA FITK',
+            pic_name: 'Ahmad Fauzi',
+            facility_id: 'fac-3',
+            facilities: { name: 'Ruang Teater FST lt.4', location: 'Gedung FST Lt. 4', campus: 'Kampus 3', capacity: 150 },
+            start_time: '2026-10-20T09:00:00+07:00',
+            end_time: '2026-10-20T15:00:00+07:00',
+            attendees: 80,
+            status: 'disetujui',
+            epass_token: 'PASS-ORM-2026-X9',
+            reviewed_at: '2026-10-11T14:30:00+07:00',
+            created_at: '2026-10-10T11:20:00+07:00'
+          },
+          {
+            id: 'bk-3',
+            ticket_id: '#REQ-2025-0988',
+            activity_name: 'Latihan Rutin Futsal',
+            organization: 'UKM Olahraga',
+            pic_name: 'Ahmad Fauzi',
+            facility_id: 'fac-2',
+            facilities: { name: 'GOR Kampus 1', location: 'Kampus 1', campus: 'Kampus 1', capacity: 500 },
+            start_time: '2026-10-08T16:00:00+07:00',
+            end_time: '2026-10-08T18:00:00+07:00',
+            attendees: 30,
+            status: 'selesai',
+            created_at: '2026-10-01T08:15:00+07:00'
+          },
+          {
+            id: 'bk-4',
+            ticket_id: '#REQ-2025-0950',
+            activity_name: 'Malam Keakraban Angkatan 2026',
+            organization: 'Himpunan Mahasiswa',
+            pic_name: 'Ahmad Fauzi',
+            facility_id: 'fac-5',
+            facilities: { name: 'Hall KH. Sholeh Darat', location: 'Kampus 1', campus: 'Kampus 1', capacity: 350 },
+            start_time: '2026-10-04T18:00:00+07:00',
+            end_time: '2026-10-04T22:00:00+07:00',
+            attendees: 200,
+            status: 'ditolak',
+            rejection_reason: 'Jadwal bertabrakan dengan agenda resmi universitas (Dies Natalis UIN Walisongo). Silakan pilih tanggal alternatif.',
+            created_at: '2026-09-28T10:00:00+07:00'
+          }
+        ];
+      }
+
+      bookingsList = data || [];
+      updateDashboardStats();
+      renderDashboardList();
+      renderPengajuanAktifList();
+      renderRiwayatList();
+      refreshIcons();
+    }
+
+    // ── 4. Update Angka Statistik ─────────────────────────────────
+    function updateDashboardStats() {
+      const aktif = bookingsList.filter(b => b.status === 'menunggu_verifikasi');
+      const disetujui = bookingsList.filter(b => b.status === 'disetujui');
+      const ditolak = bookingsList.filter(b => b.status === 'ditolak');
+      const selesai = bookingsList.filter(b => b.status === 'selesai');
+
+      // Dashboard
+      document.getElementById('stat-aktif-count').textContent = aktif.length;
+      document.getElementById('stat-aktif-sub').textContent = `${aktif.length} ruang sedang diverifikasi`;
+
+      document.getElementById('stat-setuju-count').textContent = disetujui.length + selesai.length;
+      const totalVerif = disetujui.length + selesai.length + ditolak.length;
+      const rate = totalVerif > 0 ? Math.round(((disetujui.length + selesai.length) / totalVerif) * 100) : 100;
+      document.getElementById('stat-setuju-sub').textContent = `Tingkat persetujuan ${rate}%`;
+
+      document.getElementById('stat-revisi-count').textContent = ditolak.length;
+      document.getElementById('stat-revisi-sub').textContent = ditolak.length > 0 ? `${ditolak.length} pengajuan butuh tindakan` : 'Tidak ada revisi dokumen';
+
+      // Pengajuan Aktif
+      document.getElementById('stat-pa-total').textContent = aktif.length + disetujui.length;
+      document.getElementById('stat-pa-sub1').textContent = `${aktif.length} Menunggu · ${disetujui.length} Siap Pakai`;
+      document.getElementById('stat-pa-wait').textContent = aktif.length;
+      document.getElementById('stat-pa-ready').textContent = disetujui.length;
+
+      // Riwayat
+      const totalHist = selesai.length + ditolak.length + bookingsList.filter(b => b.status === 'dibatalkan').length;
+      document.getElementById('stat-rw-total').textContent = totalHist;
+      document.getElementById('stat-rw-selesai').textContent = selesai.length;
+      const suksesRate = totalHist > 0 ? Math.round((selesai.length / totalHist) * 100) : 100;
+      document.getElementById('stat-rw-persen').textContent = `${suksesRate}% Sukses`;
+      document.getElementById('stat-rw-batal').textContent = ditolak.length;
+      const batalRate = totalHist > 0 ? Math.round((ditolak.length / totalHist) * 100) : 0;
+      document.getElementById('stat-rw-batal-persen').textContent = `${batalRate}% Batal`;
+    }
+
+    // ── 5. Render Daftar Pengajuan (Dashboard) ─────────────────────
+    function renderDashboardList() {
+      const container = document.getElementById('list-pengajuan-dashboard');
+      let filtered = bookingsList.filter(item => {
+        const matchSearch = item.activity_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                            (item.ticket_id && item.ticket_id.toLowerCase().includes(searchQuery.toLowerCase()));
+        if (!matchSearch) return false;
+
+        if (activeFilter === 'semua') return true;
+        if (activeFilter === 'menunggu') return item.status === 'menunggu_verifikasi';
+        if (activeFilter === 'disetujui') return item.status === 'disetujui';
+        if (activeFilter === 'ditolak') return item.status === 'ditolak';
+        return true;
+      });
+
+      document.getElementById('pagination-info-dash').textContent = `Menampilkan ${filtered.length} dari total ${bookingsList.length} pengajuan`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 48px 24px; color: #94A3B8;">
+            <i data-lucide="inbox" style="width: 48px; height: 48px; margin: 0 auto 12px; stroke-width: 1.5;"></i>
+            <p style="font-weight: 600; color: #475569;">Belum ada pengajuan peminjaman</p>
+            <p style="font-size: 12px;">Gunakan tombol "Ajukan Peminjaman Baru" untuk memulai reservasi fasilitas.</p>
+          </div>
+        `;
+        refreshIcons();
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        let borderClass = 'border-warning';
+        let statusBadgeClass = 'warning';
+        let statusText = 'Sedang Diproses Bag. Umum';
+        let actionBtnHtml = `<button class="btn-card-detail btn-view-detail" data-id="${item.id}">Lihat Detail <i data-lucide="chevron-right"></i></button>`;
+
+        if (item.status === 'disetujui') {
+          borderClass = 'border-success';
+          statusBadgeClass = 'success';
+          statusText = 'Disetujui (Surat Izin Terbit)';
+          actionBtnHtml = `
+            <button class="btn-primary-action btn-open-surat" data-id="${item.id}">
+              <i data-lucide="download"></i>
+              <span>Unduh E-Pass / Surat Izin (PDF)</span>
+            </button>
+            <button class="btn-card-detail btn-open-epass" data-id="${item.id}">
+              <i data-lucide="qr-code"></i>
+              <span>E-Pass QR</span>
+            </button>
+          `;
+        } else if (item.status === 'ditolak') {
+          borderClass = 'border-danger';
+          statusBadgeClass = 'danger';
+          statusText = 'Ditolak (Bentrok / Syarat Belum Lengkap)';
+          actionBtnHtml = `
+            <button class="btn-primary-action btn-ajukan-ulang" data-id="${item.id}" style="background: #0F172A;">
+              <i data-lucide="rotate-ccw"></i>
+              <span>Ajukan Ulang Jadwal Lain</span>
+            </button>
+          `;
+        } else if (item.status === 'selesai') {
+          borderClass = 'border-neutral';
+          statusBadgeClass = 'neutral';
+          statusText = 'Selesai Digunakan';
+        }
+
+        const facName = item.facilities ? item.facilities.name : 'Ruangan Kampus';
+        const tglText = `${formatTanggal(item.start_time)} (${formatJam(item.start_time)} - ${formatJam(item.end_time)})`;
+
+        return `
+          <div class="booking-item-card ${borderClass}">
+            <div class="booking-card-top">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <span class="status-badge ${statusBadgeClass}">
+                  <span class="status-badge-dot"></span>
+                  <span>${statusText}</span>
+                </span>
+                <span class="ticket-tag">Tiket: ${item.ticket_id || '-'}</span>
+              </div>
+              <span class="booking-time-info">Diajukan: ${formatTanggal(item.created_at)}</span>
+            </div>
+
+            <div class="booking-card-middle">
+              <div>
+                <h3 class="booking-activity-name">${item.activity_name}</h3>
+                <div class="booking-meta-row">
+                  <span class="booking-meta-item"><i data-lucide="building"></i> Ruang: <strong>${facName}</strong></span>
+                  <span class="booking-meta-item"><i data-lucide="calendar"></i> Jadwal: ${tglText}</span>
+                  <span class="booking-meta-item"><i data-lucide="users"></i> Estimasi: ${item.attendees || 0} Peserta</span>
+                </div>
+              </div>
+              <div class="booking-actions-group">
+                ${actionBtnHtml}
+              </div>
+            </div>
+
+            ${item.status === 'ditolak' && item.rejection_reason ? `
+              <div class="rejection-note-box">
+                <i data-lucide="alert-circle"></i>
+                <div>
+                  <strong>Catatan Petugas:</strong> ${item.rejection_reason}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      attachCardEventListeners();
+      refreshIcons();
+    }
+
+    // ── 6. Render Pengajuan Aktif (Dengan Stepper 4 Tahap) ────────
+    function renderPengajuanAktifList() {
+      const container = document.getElementById('list-pengajuan-aktif');
+      const aktifList = bookingsList.filter(b => b.status === 'menunggu_verifikasi' || b.status === 'disetujui');
+
+      if (aktifList.length === 0) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 48px; color: #94A3B8;">
+            <i data-lucide="check-circle" style="width: 44px; height: 44px; margin-bottom: 8px;"></i>
+            <p style="font-weight: 600; color: #475569;">Tidak ada pengajuan aktif saat ini</p>
+          </div>
+        `;
+        refreshIcons();
+        return;
+      }
+
+      container.innerHTML = aktifList.map(item => {
+        const isApproved = item.status === 'disetujui';
+        const facName = item.facilities ? item.facilities.name : 'Ruangan Kampus';
+        const tglText = `${formatTanggal(item.start_time)} (${formatJam(item.start_time)} - ${formatJam(item.end_time)})`;
+
+        return `
+          <div class="booking-item-card ${isApproved ? 'border-success' : 'border-warning'}">
+            <div class="booking-card-top">
+              <span class="status-badge ${isApproved ? 'success' : 'warning'}">
+                <span class="status-badge-dot"></span>
+                <span>${isApproved ? 'Disetujui (Surat Izin & E-Pass Terbit)' : 'Sedang Diproses Biro Sarpas'}</span>
+              </span>
+              <span class="ticket-tag">Tiket: ${item.ticket_id}</span>
+              <span class="booking-time-info">Diajukan: ${formatTanggal(item.created_at)}</span>
+            </div>
+
+            <div class="booking-card-middle">
+              <div>
+                <h3 class="booking-activity-name">${item.activity_name}</h3>
+                <div class="booking-meta-row">
+                  <span class="booking-meta-item"><i data-lucide="building"></i> Ruang: <strong>${facName}</strong></span>
+                  <span class="booking-meta-item"><i data-lucide="calendar"></i> Jadwal: ${tglText}</span>
+                  <span class="booking-meta-item"><i data-lucide="users"></i> ${item.attendees} Peserta</span>
+                </div>
+              </div>
+              <div class="booking-actions-group">
+                ${isApproved ? `
+                  <button class="btn-primary-action btn-open-epass" data-id="${item.id}">
+                    <i data-lucide="qr-code"></i>
+                    <span>Tampilkan E-Pass QR</span>
+                  </button>
+                  <button class="btn-card-detail btn-open-surat" data-id="${item.id}">
+                    <i data-lucide="file-text"></i>
+                    <span>Unduh Surat Izin (PDF)</span>
+                  </button>
+                ` : `
+                  <a href="https://wa.me/6281234567890" target="_blank" class="btn-card-detail" style="text-decoration:none;">
+                    <i data-lucide="message-circle"></i>
+                    <span>Hubungi Verifikator</span>
+                  </a>
+                `}
+              </div>
+            </div>
+
+            <!-- Progress Stepper 4 Tahap -->
+            <div style="font-size: 11px; font-weight: 700; color: #64748B; margin-top: 6px;">Alur Verifikasi Bertingkat:</div>
+            <div class="stepper-container">
+              <div class="step-box completed">
+                <span class="step-num">✓</span>
+                <span>1. Pengajuan Masuk</span>
+              </div>
+              <div class="step-box completed">
+                <span class="step-num">✓</span>
+                <span>2. Validasi Fakultas</span>
+              </div>
+              <div class="step-box ${isApproved ? 'completed' : 'active'}">
+                <span class="step-num">${isApproved ? '✓' : '3'}</span>
+                <span>3. Biro Sarpras</span>
+              </div>
+              <div class="step-box ${isApproved ? 'completed' : ''}">
+                <span class="step-num">${isApproved ? '✓' : '4'}</span>
+                <span>4. Terbit E-Pass</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      attachCardEventListeners();
+      refreshIcons();
+    }
+
+    // ── 7. Render Riwayat & Arsip ─────────────────────────────────
+    function renderRiwayatList() {
+      const container = document.getElementById('list-riwayat-container');
+      const riwayatList = bookingsList.filter(b => b.status === 'selesai' || b.status === 'ditolak' || b.status === 'dibatalkan');
+
+      if (riwayatList.length === 0) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 48px; color: #94A3B8;">
+            <p>Belum ada arsip riwayat peminjaman.</p>
+          </div>
+        `;
+        refreshIcons();
+        return;
+      }
+
+      container.innerHTML = riwayatList.map(item => {
+        const isSelesai = item.status === 'selesai';
+        const facName = item.facilities ? item.facilities.name : 'Ruangan Kampus';
+        const tglText = `${formatTanggal(item.start_time)} (${formatJam(item.start_time)} - ${formatJam(item.end_time)})`;
+
+        return `
+          <div class="booking-item-card ${isSelesai ? 'border-neutral' : 'border-danger'}">
+            <div class="booking-card-top">
+              <span class="status-badge ${isSelesai ? 'neutral' : 'danger'}">
+                <span class="status-badge-dot"></span>
+                <span>${isSelesai ? 'Selesai Digunakan' : 'Ditolak (Bentrok Jadwal / Revisi)'}</span>
+              </span>
+              <span class="ticket-tag">Tiket: ${item.ticket_id}</span>
+              <span class="booking-time-info">Diajukan: ${formatTanggal(item.created_at)}</span>
+            </div>
+
+            <div class="booking-card-middle">
+              <div>
+                <h3 class="booking-activity-name">${item.activity_name}</h3>
+                <div class="booking-meta-row">
+                  <span class="booking-meta-item"><i data-lucide="building"></i> Ruang: <strong>${facName}</strong></span>
+                  <span class="booking-meta-item"><i data-lucide="calendar"></i> Jadwal: ${tglText}</span>
+                  <span class="booking-meta-item"><i data-lucide="check"></i> Status: ${isSelesai ? 'Selesai ✓' : 'Tidak terlaksana'}</span>
+                </div>
+              </div>
+              <div class="booking-actions-group">
+                ${isSelesai ? `
+                  <button class="btn-card-detail btn-open-surat" data-id="${item.id}">
+                    <i data-lucide="file-check"></i>
+                    <span>Arsip Berkas Izin</span>
+                  </button>
+                ` : `
+                  <button class="btn-primary-action btn-ajukan-ulang" data-id="${item.id}" style="background: #0F172A;">
+                    <i data-lucide="rotate-ccw"></i>
+                    <span>Ajukan Ulang</span>
+                  </button>
+                `}
+              </div>
+            </div>
+
+            ${item.rejection_reason ? `
+              <div class="rejection-note-box">
+                <i data-lucide="alert-circle"></i>
+                <div><strong>Alasan Penolakan:</strong> ${item.rejection_reason}</div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      attachCardEventListeners();
+      refreshIcons();
+    }
+
+    // ── 8. Render Jadwal Saya (Kalender) ──────────────────────────
+    function renderCalendar() {
+      const container = document.getElementById('calendar-cells-container');
+      const now = new Date();
+      const currentYear = now.getFullYear();
+      const currentMonth = now.getMonth();
+
+      const monthNames = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+      document.getElementById('cal-month-title').textContent = `${monthNames[currentMonth]} ${currentYear}`;
+
+      // Hitung hari awal dan jumlah hari
+      const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+      let cellsHtml = '';
+
+      // Blank cells untuk padding awal bulan
+      for (let i = 0; i < firstDay; i++) {
+        cellsHtml += `<div class="calendar-cell different-month"></div>`;
+      }
+
+      // Cells hari
+      for (let day = 1; day <= daysInMonth; day++) {
+        const isToday = day === now.getDate();
+        
+        // Cek apakah ada booking user di tanggal ini
+        const thisDateBookings = bookingsList.filter(b => {
+          if (!b.start_time) return false;
+          const bDate = new Date(b.start_time);
+          return bDate.getFullYear() === currentYear &&
+                 bDate.getMonth() === currentMonth &&
+                 bDate.getDate() === day;
+        });
+
+        let eventPills = '';
+        thisDateBookings.forEach(ev => {
+          const isAppr = ev.status === 'disetujui';
+          eventPills += `
+            <div class="calendar-event-pill ${isAppr ? 'event-primary' : 'event-warning'} btn-view-detail" data-id="${ev.id}" title="${ev.activity_name}">
+              ${formatJam(ev.start_time).split(' ')[0]} ${ev.activity_name}
+            </div>
+          `;
+        });
+
+        cellsHtml += `
+          <div class="calendar-cell ${isToday ? 'today' : ''}">
+            <span class="calendar-date-number">${day}</span>
+            ${eventPills}
+          </div>
+        `;
+      }
+
+      container.innerHTML = cellsHtml;
+      attachCardEventListeners();
+      refreshIcons();
+    }
+
+    // ── 9. Notifikasi Digital ─────────────────────────────────────
+    async function loadNotifications() {
+      const { data, error } = await supabase
+        .from('notifications')
+        .select('*')
+        .eq('user_id', currentProfile.id)
+        .order('created_at', { ascending: false });
+
+      const container = document.getElementById('list-notifikasi-container');
+      const badge = document.getElementById('topbar-notif-badge');
+
+      if (!data || data.length === 0) {
+        badge.style.display = 'none';
+        container.innerHTML = `
+          <div style="text-align: center; padding: 48px; color: #94A3B8;">
+            <i data-lucide="bell-off" style="width: 44px; height: 44px; margin-bottom: 8px;"></i>
+            <p>Tidak ada notifikasi baru.</p>
+          </div>
+        `;
+        refreshIcons();
+        return;
+      }
+
+      const unreadCount = data.filter(n => !n.is_read).length;
+      badge.style.display = unreadCount > 0 ? 'block' : 'none';
+
+      container.innerHTML = data.map(n => {
+        let iconType = 'info';
+        let lucideIcon = 'info';
+        let tagText = 'Pemberitahuan';
+
+        if (n.type === 'surat_izin_terbit') {
+          iconType = 'success';
+          lucideIcon = 'file-check-2';
+          tagText = 'Surat Izin Terbit';
+        } else if (n.type === 'pengajuan_ditolak') {
+          iconType = 'warning';
+          lucideIcon = 'alert-triangle';
+          tagText = 'Verifikasi Catatan';
+        }
+
+        return `
+          <div class="notif-item-card ${n.is_read ? '' : 'unread'}">
+            <div class="notif-type-icon ${iconType}">
+              <i data-lucide="${lucideIcon}"></i>
+            </div>
+            <div class="notif-body">
+              <div class="notif-meta-row">
+                <span class="notif-tag ${iconType}">${tagText}</span>
+                <span class="notif-time">${formatTanggal(n.created_at)}</span>
+              </div>
+              <h4 class="notif-title">${n.title}</h4>
+              <p class="notif-desc">${n.body || ''}</p>
+              ${n.booking_id ? `
+                <button class="btn-outline-action btn-open-surat" data-id="${n.booking_id}">
+                  <i data-lucide="eye"></i>
+                  <span>Buka Lembar Surat Izin</span>
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      attachCardEventListeners();
+      refreshIcons();
+    }
+
+    // ── 10. Logika Form Ajukan Peminjaman & Anti-Bentrok ───────────
+    const modalAjukan = document.getElementById('modal-ajukan');
+    const formAjukan = document.getElementById('form-ajukan-peminjaman');
+    const conflictAlert = document.getElementById('form-conflict-alert');
+    const conflictMsg = document.getElementById('form-conflict-msg');
+
+    function openModalAjukan(prefill = {}) {
+      conflictAlert.classList.remove('active');
+      formAjukan.reset();
+      document.getElementById('file-chosen-text').textContent = 'Klik atau tarik file proposal PDF ke sini';
+
+      if (prefill.activity_name) document.getElementById('in-activity-name').value = prefill.activity_name;
+      if (prefill.facility_id) document.getElementById('in-facility-id').value = prefill.facility_id;
+      if (currentProfile) {
+        document.getElementById('in-organization').value = currentProfile.organisasi || '';
+        document.getElementById('in-pic-name').value = currentProfile.full_name || '';
+      }
+
+      modalAjukan.classList.add('active');
+      refreshIcons();
+    }
+
+    document.getElementById('btn-open-ajukan-dash').addEventListener('click', () => openModalAjukan());
+    document.getElementById('btn-open-ajukan-aktif').addEventListener('click', () => openModalAjukan());
+    document.getElementById('btn-ajukan-dari-jadwal').addEventListener('click', () => openModalAjukan());
+    document.getElementById('close-modal-ajukan').addEventListener('click', () => modalAjukan.classList.remove('active'));
+    document.getElementById('cancel-ajukan-btn').addEventListener('click', () => modalAjukan.classList.remove('active'));
+
+    // Handle File Dropzone & Pick
+    const dropzone = document.getElementById('dropzone-proposal');
+    const fileInput = document.getElementById('in-proposal-file');
+
+    dropzone.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        if (file.size > 5 * 1024 * 1024) {
+          alert('Ukuran file melebihi batas maksimal 5 MB.');
+          fileInput.value = '';
+          document.getElementById('file-chosen-text').textContent = 'Klik atau tarik file proposal PDF ke sini';
+          return;
+        }
+        document.getElementById('file-chosen-text').textContent = `File terpilih: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+      }
+    });
+
+    // SUBMIT PENGAJUAN DENGAN VALIDASI H-3 & CEK BENTROK
+    formAjukan.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      conflictAlert.classList.remove('active');
+
+      const submitBtn = document.getElementById('submit-ajukan-btn');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = 'Memproses...';
+
+      try {
+        const facilityId = document.getElementById('in-facility-id').value;
+        const startTimeStr = document.getElementById('in-start-time').value;
+        const endTimeStr = document.getElementById('in-end-time').value;
+
+        const startTime = new Date(startTimeStr);
+        const endTime = new Date(endTimeStr);
+        const now = new Date();
+
+        // Validasi 1: End time harus setelah start time
+        if (endTime <= startTime) {
+          conflictMsg.textContent = 'Waktu selesai harus lebih lambat daripada waktu mulai kegiatan.';
+          conflictAlert.classList.add('active');
+          return;
+        }
+
+        // Validasi 2: H-3 (minimal 3 hari dari sekarang)
+        const diffDays = (startTime - now) / (1000 * 60 * 60 * 24);
+        if (diffDays < 2.9) {
+          conflictMsg.textContent = 'Sesuai SOP SIM-FAS UIN Walisongo, pengajuan ruangan wajib diajukan minimal H-3 sebelum pelaksanaan.';
+          conflictAlert.classList.add('active');
+          return;
+        }
+
+        // Validasi 3: Cek Bentrok Jadwal secara real-time di Database
+        const { data: existingBookings, error: checkErr } = await supabase
+          .from('bookings')
+          .select('id, activity_name, start_time, end_time')
+          .eq('facility_id', facilityId)
+          .in('status', ['disetujui', 'menunggu_verifikasi'])
+          .lte('start_time', endTime.toISOString())
+          .gte('end_time', startTime.toISOString());
+
+        if (existingBookings && existingBookings.length > 0) {
+          const bnt = existingBookings[0];
+          conflictMsg.textContent = `BENTROK JADWAL: Ruangan ini sudah dibooking untuk kegiatan "${bnt.activity_name}" pada rentang jam tersebut. Silakan pilih ruangan atau jam lain.`;
+          conflictAlert.classList.add('active');
+          return;
+        }
+
+        // Upload Proposal ke Bucket 'dokumen-pengajuan'
+        let uploadedUrl = null;
+        const file = fileInput.files[0];
+        if (file) {
+          const fileExt = file.name.split('.').pop();
+          const fileName = `${currentProfile.id}/${Date.now()}_proposal.${fileExt}`;
+          
+          const { data: uploadData, error: uploadErr } = await supabase
+            .storage
+            .from('dokumen-pengajuan')
+            .upload(fileName, file, { upsert: true });
+
+          if (!uploadErr && uploadData) {
+            const { data: publicUrlData } = supabase
+              .storage
+              .from('dokumen-pengajuan')
+              .getPublicUrl(fileName);
+            uploadedUrl = publicUrlData ? publicUrlData.publicUrl : null;
+          }
+        }
+
+        // Simpan Record Pengajuan ke Supabase
+        const newBooking = {
+          user_id: currentProfile.id,
+          facility_id: facilityId,
+          activity_name: document.getElementById('in-activity-name').value,
+          organization: document.getElementById('in-organization').value,
+          pic_name: document.getElementById('in-pic-name').value,
+          start_time: startTime.toISOString(),
+          end_time: endTime.toISOString(),
+          attendees: parseInt(document.getElementById('in-attendees').value, 10) || 1,
+          extra_facilities: document.getElementById('in-extra').value ? [document.getElementById('in-extra').value] : [],
+          proposal_url: uploadedUrl,
+          status: 'menunggu_verifikasi',
+          epass_token: 'PASS-' + Math.random().toString(36).substring(2, 9).toUpperCase()
+        };
+
+        const { data: insertData, error: insertErr } = await supabase
+          .from('bookings')
+          .insert([newBooking])
+          .select();
+
+        if (insertErr) {
+          throw insertErr;
+        }
+
+        // Buat Notifikasi Konfirmasi
+        await supabase.from('notifications').insert([{
+          user_id: currentProfile.id,
+          type: 'info_sarpas',
+          title: 'Pengajuan Berhasil Dikirim',
+          body: `Permohonan untuk kegiatan "${newBooking.activity_name}" telah kami terima dan diteruskan ke Biro Sarpras.`
+        }]);
+
+        // Berhasil!
+        modalAjukan.classList.remove('active');
+        await loadBookings();
+        await loadNotifications();
+        alert('Pengajuan peminjaman ruangan berhasil dikirim! Anda dapat memantau statusnya di Pengajuan Aktif.');
+
+      } catch (err) {
+        console.error('Error saat submit:', err);
+        conflictMsg.textContent = 'Terjadi kesalahan sistem: ' + (err.message || err);
+        conflictAlert.classList.add('active');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i data-lucide="send"></i><span>Kirim Pengajuan</span>';
+        refreshIcons();
+      }
+    });
+
+    // ── 11. Modal E-Pass QR Code (QRCode.js) ──────────────────────
+    const modalEpass = document.getElementById('modal-epass');
+    const qrcodeCanvas = document.getElementById('epass-qrcode-canvas');
+    let qrInstance = null;
+
+    function openModalEpass(bookingId) {
+      const booking = bookingsList.find(b => b.id === bookingId);
+      if (!booking) return;
+
+      document.getElementById('epass-modal-ticket').textContent = booking.ticket_id || 'REQ-UIN';
+      document.getElementById('epass-modal-activity').textContent = booking.activity_name;
+      document.getElementById('epass-modal-room').textContent = booking.facilities ? booking.facilities.name : 'Ruangan Kampus';
+
+      // Hasilkan QR Code via QRCode.js
+      qrcodeCanvas.innerHTML = '';
+      const qrData = JSON.stringify({
+        ticket: booking.ticket_id,
+        activity: booking.activity_name,
+        room: booking.facilities ? booking.facilities.name : '',
+        time: booking.start_time,
+        token: booking.epass_token,
+        uin_auth: 'VERIFIED_SARPRAS_UIN_WALISONGO'
+      });
+
+      qrInstance = new QRCode(qrcodeCanvas, {
+        text: qrData,
+        width: 190,
+        height: 190,
+        colorDark: "#0F172A",
+        colorLight: "#FFFFFF",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+
+      modalEpass.classList.add('active');
+      refreshIcons();
+    }
+
+    document.getElementById('close-modal-epass').addEventListener('click', () => modalEpass.classList.remove('active'));
+
+    // ── 12. Modal Surat Izin Resmi & Download PDF (html2pdf.js) ────
+    const modalSurat = document.getElementById('modal-surat');
+
+    function openModalSurat(bookingId) {
+      const booking = bookingsList.find(b => b.id === bookingId);
+      if (!booking) return;
+
+      const facName = booking.facilities ? booking.facilities.name : 'Ruang Kampus';
+      const jadwalStr = `${formatTanggal(booking.start_time)}, Pukul ${formatJam(booking.start_time)} - ${formatJam(booking.end_time)}`;
+
+      document.getElementById('surat-no-surat').textContent = `Nomor: B-${(booking.ticket_id || '1042').replace('#REQ-', '')}/Un.10.3/R.3/KS.01/10/2026`;
+      document.getElementById('surat-val-pemohon').textContent = `: ${booking.organization || currentProfile.organisasi || currentProfile.full_name}`;
+      document.getElementById('surat-val-pic').textContent = `: ${booking.pic_name || currentProfile.full_name} (NIM: ${currentProfile.nim_nip || '-'})`;
+      document.getElementById('surat-val-kegiatan').textContent = `: ${booking.activity_name}`;
+      document.getElementById('surat-val-ruangan').textContent = `: ${facName}`;
+      document.getElementById('surat-val-jadwal').textContent = `: ${jadwalStr}`;
+      document.getElementById('surat-val-peserta').textContent = `: ${booking.attendees} Orang`;
+      document.getElementById('surat-val-tiket').textContent = `: ${booking.ticket_id || '-'}`;
+      document.getElementById('surat-tgl-terbit').textContent = formatTanggal(booking.reviewed_at || booking.created_at);
+
+      // QR Tanda Tangan Digital pada Surat
+      const suratQrContainer = document.getElementById('surat-qr-code');
+      suratQrContainer.innerHTML = '';
+      new QRCode(suratQrContainer, {
+        text: `TTE-UIN-WALISONGO:${booking.ticket_id}:VERIFIED:KABAG-SARPRAS`,
+        width: 76,
+        height: 76,
+        colorDark: "#000000",
+        colorLight: "#FFFFFF",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+
+      modalSurat.classList.add('active');
+      refreshIcons();
+    }
+
+    document.getElementById('close-modal-surat').addEventListener('click', () => modalSurat.classList.remove('active'));
+
+    // Cetak Surat
+    document.getElementById('btn-print-surat').addEventListener('click', () => {
+      window.print();
+    });
+
+    // Unduh Surat Izin PDF via html2pdf.js
+    document.getElementById('btn-download-pdf-surat').addEventListener('click', () => {
+      const element = document.getElementById('surat-dokumen-cetak');
+      const opt = {
+        margin:       [10, 10, 10, 10],
+        filename:     `Surat_Izin_SIMFAS_${Date.now()}.pdf`,
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2 },
+        jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+      html2pdf().set(opt).from(element).save();
+    });
+
+    // ── 13. Ekspor Data ke Excel & CSV (SheetJS) ───────────────────
+    function exportBookingsToExcel(filename) {
+      if (bookingsList.length === 0) {
+        alert('Tidak ada data pengajuan untuk diekspor.');
+        return;
+      }
+
+      const rows = bookingsList.map((b, idx) => ({
+        'No': idx + 1,
+        'Nomor Tiket': b.ticket_id || '-',
+        'Nama Kegiatan': b.activity_name,
+        'Organisasi': b.organization || '-',
+        'Penanggung Jawab': b.pic_name || '-',
+        'Ruangan / Gedung': b.facilities ? b.facilities.name : '-',
+        'Kampus': b.facilities ? b.facilities.campus : '-',
+        'Waktu Mulai': b.start_time,
+        'Waktu Selesai': b.end_time,
+        'Estimasi Peserta': b.attendees,
+        'Status': b.status
+      }));
+
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Rekap Peminjaman');
+      XLSX.writeFile(wb, `${filename}_${Date.now()}.xlsx`);
+    }
+
+    document.getElementById('btn-ekspor-dashboard').addEventListener('click', () => exportBookingsToExcel('Rekap_SIMFAS_Dashboard'));
+    document.getElementById('btn-ekspor-aktif').addEventListener('click', () => exportBookingsToExcel('Rekap_Pengajuan_Aktif'));
+    document.getElementById('btn-ekspor-riwayat').addEventListener('click', () => exportBookingsToExcel('Arsip_Peminjaman_Fasilitas'));
+
+    // ── 14. Event Listener Tombol Kartu Dinamis ───────────────────
+    function attachCardEventListeners() {
+      // Buka E-Pass
+      document.querySelectorAll('.btn-open-epass').forEach(btn => {
+        btn.onclick = () => openModalEpass(btn.dataset.id);
+      });
+
+      // Buka Surat Izin PDF
+      document.querySelectorAll('.btn-open-surat').forEach(btn => {
+        btn.onclick = () => openModalSurat(btn.dataset.id);
+      });
+
+      // Ajukan Ulang
+      document.querySelectorAll('.btn-ajukan-ulang').forEach(btn => {
+        btn.onclick = () => {
+          const booking = bookingsList.find(b => b.id === btn.dataset.id);
+          if (booking) {
+            openModalAjukan({
+              activity_name: booking.activity_name + ' (Jadwal Baru)',
+              facility_id: booking.facility_id
+            });
+          }
+        };
+      });
+    }
+
+    // ── 15. Tab Filtering & Search ────────────────────────────────
+    document.querySelectorAll('#filter-tabs-dashboard .filter-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#filter-tabs-dashboard .filter-tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        renderDashboardList();
+      });
+    });
+
+    document.getElementById('search-dashboard').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderDashboardList();
+    });
+
+    // ── 16. Navigasi Sidebar View Switcher ─────────────────────────
+    const navItems = document.querySelectorAll('.nav-item[data-view]');
+    const viewSections = document.querySelectorAll('.view-section');
+
+    function switchView(viewName) {
+      navItems.forEach(item => {
+        item.classList.toggle('active', item.dataset.view === viewName);
+      });
+      viewSections.forEach(sec => {
+        sec.classList.toggle('active', sec.id === `view-${viewName}`);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      refreshIcons();
+    }
+
+    navItems.forEach(item => {
+      item.addEventListener('click', () => switchView(item.dataset.view));
+    });
+
+    document.getElementById('topbar-notif-btn').addEventListener('click', () => switchView('notifikasi'));
+    document.getElementById('user-profile-btn').addEventListener('click', () => switchView('pengaturan'));
+
+    // Logout Handler
+    document.getElementById('btn-logout').addEventListener('click', async () => {
+      if (confirm('Apakah Anda yakin ingin keluar dari SIM-FAS?')) {
+        await supabase.auth.signOut();
+        window.location.href = 'index.html';
+      }
+    });
+
+    // Simpan Profil
+    document.getElementById('btn-save-profile').addEventListener('click', async () => {
+      const fullName = document.getElementById('set-full-name').value.trim();
+      const phone = document.getElementById('set-phone').value.trim();
+      const organisasi = document.getElementById('set-organisasi').value.trim();
+
+      const { error } = await supabase
+        .from('profiles')
+        .update({ full_name: fullName, phone, organisasi })
+        .eq('id', currentProfile.id);
+
+      if (error) {
+        alert('Gagal menyimpan profil: ' + error.message);
+      } else {
+        alert('Profil berhasil diperbarui!');
+        await initApp();
+      }
+    });
+
+    // Jalankan aplikasi
+    initApp();
+  </script>
+</body>
+</html>

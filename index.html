@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk — SIM-FAS UIN Walisongo</title>
+  <link rel="stylesheet" href="css/auth.css" />
+  <!-- Lucide Icons — R-04: dipakai untuk ikon fungsional (email, kunci, dsb), bukan dekoratif semata -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+</head>
+<body>
+
+<div class="auth-layout">
+
+  <!-- ══ Panel Kiri: Branding ══════════════════════════════════ -->
+  <aside class="auth-brand" role="complementary" aria-label="Informasi SIM-FAS">
+    <!-- Logo -->
+    <div class="auth-logo">
+      <div class="auth-logo-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+      </div>
+      <div class="auth-logo-text">
+        <strong>SIM-FAS</strong>
+        <span>UIN Walisongo Semarang</span>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <div class="auth-brand-hero">
+      <p class="auth-eyebrow">Terhubung untuk Berkarya</p>
+      <h1 class="auth-headline">Setiap kegiatan hebat berawal dari ruang yang tepat.</h1>
+      <p class="auth-subline">Satu pintu untuk menemukan, meminjam, dan mengelola fasilitas UIN Walisongo Semarang.</p>
+      <div class="auth-brand-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Aman, transparan, dan terintegrasi.
+      </div>
+    </div>
+
+    <!-- Stats bawah -->
+    <div class="auth-brand-stats">
+      <p class="auth-brand-stats-label">Ruang untuk seluruh sivitas.</p>
+      <p class="auth-brand-stats-items">48 fasilitas · 3 kampus · 1 akses terintegrasi</p>
+      <div class="auth-brand-stats-divider" aria-hidden="true"></div>
+      <p class="auth-brand-stats-org">UIN Walisongo Semarang<br>Universitas Islam Negeri Walisongo</p>
+    </div>
+  </aside>
+
+  <!-- ══ Panel Kanan: Form Login ════════════════════════════════ -->
+  <main class="auth-form-panel" id="main-content">
+    <div class="auth-form-panel-inner">
+
+      <!-- Back link -->
+      <a href="#" class="auth-back-link" id="back-link" aria-label="Kembali ke beranda">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        Kembali ke beranda
+      </a>
+
+      <!-- Sub-brand -->
+      <p class="auth-subbrand" aria-hidden="true">SIM-FAS · UIN Walisongo</p>
+      <h2 class="auth-title">Selamat datang kembali</h2>
+      <p class="auth-subtitle">Masuk untuk melanjutkan kegiatan kampusmu.</p>
+
+      <!-- Pilih Peran -->
+      <fieldset style="border:none;padding:0;margin:0 0 0 0;">
+        <legend style="font-size:.85rem;font-weight:600;color:var(--text);margin-bottom:10px;">Pilih peran Anda</legend>
+        <div class="role-selector">
+          <!-- Pengguna -->
+          <label class="role-card active" id="role-user-card" for="role-user">
+            <input type="radio" id="role-user" name="role" value="user" checked />
+            <span class="role-card-dot" aria-hidden="true"></span>
+            <span class="role-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </span>
+            <span class="role-card-label">Pengguna</span>
+            <span class="role-card-desc">Mahasiswa,</span>
+          </label>
+          <!-- Admin -->
+          <label class="role-card" id="role-admin-card" for="role-admin">
+            <input type="radio" id="role-admin" name="role" value="admin" />
+            <span class="role-card-dot" aria-hidden="true"></span>
+            <span class="role-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <span class="role-card-label">Admin</span>
+            <span class="role-card-desc">Pengelola fasilitas · akses terverifikasi</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Info box admin (muncul saat pilih admin) -->
+      <div class="auth-info-box" id="admin-info-box" role="status" aria-live="polite">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <span>Khusus Admin yang telah disetujui. Memilih Admin tidak memberi hak akses otomatis. Gunakan akun dengan undangan terverifikasi dan persetujuan pengelola universitas.</span>
+      </div>
+
+      <!-- Form -->
+      <form id="login-form" novalidate>
+        <!-- Error banner — R-27: error state -->
+        <div class="form-error-banner" id="form-error" role="alert" aria-live="assertive">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+          <span id="form-error-text">Email atau kata sandi salah. Silakan coba lagi.</span>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label class="form-label" for="email">Email</label>
+          <div class="form-input-wrap">
+            <input
+              class="form-input"
+              type="email"
+              id="email"
+              name="email"
+              placeholder="nama@gmail.com"
+              autocomplete="email"
+              required
+              aria-required="true"
+              aria-describedby="email-error"
+            />
+            <span class="form-input-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </span>
+          </div>
+          <span class="field-error" id="email-error" role="alert">Masukkan alamat email yang valid.</span>
+        </div>
+
+        <!-- Kata Sandi -->
+        <div class="form-group">
+          <label class="form-label" for="password">Kata sandi</label>
+          <div class="form-input-wrap">
+            <input
+              class="form-input"
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Masukkan kata sandi"
+              autocomplete="current-password"
+              required
+              aria-required="true"
+              aria-describedby="password-error"
+            />
+            <button
+              type="button"
+              class="form-input-toggle"
+              id="toggle-password"
+              aria-label="Tampilkan kata sandi"
+              aria-pressed="false"
+            >
+              <svg id="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg id="eye-off-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+            </button>
+          </div>
+          <span class="field-error" id="password-error" role="alert">Kata sandi tidak boleh kosong.</span>
+        </div>
+
+        <!-- Ingat saya + Lupa kata sandi -->
+        <div class="form-meta">
+          <label class="form-meta-remember">
+            <input type="checkbox" id="remember-me" name="remember" />
+            Ingat saya
+          </label>
+          <a href="lupa-kata-sandi.html" class="form-meta-forgot">Lupa kata sandi?</a>
+        </div>
+
+        <!-- Tombol Masuk -->
+        <button type="submit" class="btn-primary" id="btn-login">
+          <span class="btn-spinner" aria-hidden="true"></span>
+          <span class="btn-text" style="display:flex;align-items:center;gap:8px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><path d="m9 18 6-6-6-6"/></svg>
+            Masuk
+          </span>
+        </button>
+
+        <!-- Link daftar -->
+        <p class="auth-alt-link">
+          Belum memiliki akun? <a href="register.html">Daftar</a>
+        </p>
+      </form>
+    </div>
+
+    <!-- Footer panel kanan -->
+    <footer class="auth-form-footer">
+      <span>© 2026 UIN Walisongo Semarang</span>
+      <div class="auth-form-footer-links">
+        <a href="#">Privasi</a>
+        <a href="#">Bantuan</a>
+      </div>
+    </footer>
+  </main>
+</div><!-- .auth-layout -->
+
+<script type="module">
+  import { supabase, getCurrentProfile } from './js/supabase-config.js';
+
+  // ── Redirect jika sudah login ─────────────────────────────────
+  (async () => {
+    const profile = await getCurrentProfile();
+    if (profile) {
+      window.location.href = profile.role === 'admin'
+        ? 'dashboard-admin.html'
+        : 'dashboard-user.html';
+    }
+  })();
+
+  // ── Pilih Peran ───────────────────────────────────────────────
+  const roleUserCard  = document.getElementById('role-user-card');
+  const roleAdminCard = document.getElementById('role-admin-card');
+  const adminInfoBox  = document.getElementById('admin-info-box');
+
+  document.querySelectorAll('input[name="role"]').forEach(radio => {
+    radio.addEventListener('change', () => {
+      const isAdmin = radio.value === 'admin';
+      roleUserCard.classList.toggle('active', !isAdmin);
+      roleAdminCard.classList.toggle('active', isAdmin);
+      adminInfoBox.classList.toggle('visible', isAdmin);
+    });
+  });
+
+  // ── Toggle password visibility ────────────────────────────────
+  const toggleBtn  = document.getElementById('toggle-password');
+  const passwordIn = document.getElementById('password');
+  const eyeIcon    = document.getElementById('eye-icon');
+  const eyeOffIcon = document.getElementById('eye-off-icon');
+
+  toggleBtn.addEventListener('click', () => {
+    const shown = passwordIn.type === 'text';
+    passwordIn.type    = shown ? 'password' : 'text';
+    eyeIcon.style.display    = shown ? ''     : 'none';
+    eyeOffIcon.style.display = shown ? 'none' : '';
+    toggleBtn.setAttribute('aria-pressed', String(!shown));
+    toggleBtn.setAttribute('aria-label', shown ? 'Tampilkan kata sandi' : 'Sembunyikan kata sandi');
+  });
+
+  // ── Form Submit ───────────────────────────────────────────────
+  const form       = document.getElementById('login-form');
+  const btnLogin   = document.getElementById('btn-login');
+  const errorBanner = document.getElementById('form-error');
+  const errorText  = document.getElementById('form-error-text');
+
+  function showError(msg) {
+    errorText.textContent = msg;
+    errorBanner.classList.add('visible');
+    btnLogin.classList.remove('loading');
+    btnLogin.disabled = false;
+  }
+
+  function clearError() {
+    errorBanner.classList.remove('visible');
+    document.querySelectorAll('.form-input.error').forEach(el => el.classList.remove('error'));
+    document.querySelectorAll('.field-error.visible').forEach(el => el.classList.remove('visible'));
+  }
+
+  function validateForm() {
+    let valid = true;
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+
+    if (!email.value.trim() || !/\S+@\S+\.\S+/.test(email.value)) {
+      email.classList.add('error');
+      document.getElementById('email-error').classList.add('visible');
+      valid = false;
+    }
+    if (!password.value) {
+      password.classList.add('error');
+      document.getElementById('password-error').classList.add('visible');
+      valid = false;
+    }
+    return valid;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearError();
+    if (!validateForm()) return;
+
+    btnLogin.classList.add('loading');
+    btnLogin.disabled = true;
+
+    const email    = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const role     = document.querySelector('input[name="role"]:checked').value;
+
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+
+    if (error) {
+      showError('Email atau kata sandi salah. Silakan coba lagi.');
+      return;
+    }
+
+    // Ambil profil untuk verifikasi role
+    const profile = await getCurrentProfile();
+    if (!profile) {
+      showError('Gagal memuat profil. Coba lagi dalam beberapa saat.');
+      await supabase.auth.signOut();
+      return;
+    }
+
+    // Validasi role yang dipilih sesuai role di DB
+    if (profile.role !== role) {
+      await supabase.auth.signOut();
+      showError(
+        role === 'admin'
+          ? 'Akun ini terdaftar sebagai Pengguna, bukan Admin. Pilih peran Pengguna.'
+          : 'Akun ini terdaftar sebagai Admin. Pilih peran Admin atau gunakan akun Pengguna.'
+      );
+      return;
+    }
+
+    // Admin: cek apakah sudah disetujui
+    if (profile.role === 'admin' && !profile.is_approved) {
+      await supabase.auth.signOut();
+      showError('Akun Admin Anda sedang menunggu persetujuan pengelola universitas.');
+      return;
+    }
+
+    // Redirect sesuai role
+    window.location.href = profile.role === 'admin'
+      ? 'dashboard-admin.html'
+      : 'dashboard-user.html';
+  });
+</script>
+
+</body>
+</html>

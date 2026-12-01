@@ -1,0 +1,4 @@
+impeccable
+test driven development
+caveman
+superpowers
